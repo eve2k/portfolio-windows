@@ -250,6 +250,7 @@ button, a {
 }
 
 .desktop-content {
+  position: relative;
   display: grid;
   align-content: start;
   justify-items: start;
@@ -272,6 +273,10 @@ button, a {
   color: inherit;
   text-decoration: none;
   font-size: 0.8125rem;
+}
+
+.about-shortcut, .about-app {
+  background: transparent;
 }
 
 .shortcut:hover, .shortcut:focus-visible {
@@ -326,8 +331,9 @@ button, a {
 
 .taskbar {
   position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   min-height: 3.25rem;
   padding: 0.25rem 0.75rem calc(0.25rem + env(safe-area-inset-bottom));
@@ -339,7 +345,6 @@ button, a {
 }
 
 .taskbar-center {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
@@ -370,6 +375,30 @@ button, a {
 
 .taskbar .shortcut-icon {
   width: 1.45rem;
+}
+
+.running-app {
+  position: relative;
+}
+
+.running-app::after {
+  content: '';
+  position: absolute;
+  bottom: 0.1rem;
+  width: 0.45rem;
+  height: 0.16rem;
+  border-radius: 1rem;
+  background: var(--panel-muted);
+}
+
+.running-app[aria-pressed='true'] {
+  border-color: var(--panel-edge);
+  background: var(--panel-raised);
+}
+
+.running-app[aria-pressed='true']::after {
+  width: 0.9rem;
+  background: var(--accent);
 }
 
 .desktop-mark {
@@ -458,7 +487,7 @@ button, a {
 .start-panel {
   position: absolute;
   z-index: 1;
-  bottom: calc(100% + 0.75rem);
+  bottom: calc(100% + 0.45rem);
   left: 50%;
   transform: translateX(-50%);
   width: min(clamp(23rem, 35vw, 33rem), calc(100vw - 1rem));
@@ -611,6 +640,267 @@ button, a {
   border-radius: 2px;
   background: currentColor;
   transform: translateX(-50%);
+}
+
+.document-icon {
+  --document-size: 1.7rem;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--document-size);
+  aspect-ratio: 0.85;
+  border: 1px solid var(--panel-edge);
+  border-radius: 25% 25% 18% 18%;
+  background: linear-gradient(160deg, #fff7f5, #edb9c5);
+  color: var(--accent);
+}
+
+.document-icon span {
+  width: 52%;
+  height: 38%;
+  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px);
+}
+
+.about-shortcut .document-icon {
+  --document-size: 2.175rem;
+  box-shadow: 0 5px 12px rgb(32 10 20 / 32%);
+}
+
+.taskbar .document-icon, .window-title .document-icon {
+  --document-size: 1.075rem;
+}
+
+.desktop-window {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--panel-edge);
+  border-radius: 0.75rem;
+  background: var(--panel-raised);
+  color: var(--panel-ink);
+  box-shadow: 0 19px 65px rgb(29 8 18 / 60%);
+}
+
+.desktop-window[hidden] {
+  display: none;
+}
+
+.desktop-window:focus-visible {
+  outline-offset: -2px;
+}
+
+.desktop-window.is-maximized {
+  inset: 0;
+  border-radius: 0;
+}
+
+.window-titlebar, .window-title, .window-controls {
+  display: flex;
+  align-items: center;
+}
+
+.window-titlebar {
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding-inline-start: 0.85rem;
+  border-bottom: 1px solid var(--panel-edge);
+  background: var(--panel-footer);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.is-maximized .window-titlebar {
+  cursor: default;
+}
+
+.window-title {
+  min-width: 0;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.window-title > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-controls {
+  flex: none;
+}
+
+.window-controls button {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+
+.window-controls button:focus-visible {
+  outline-offset: -3px;
+}
+
+.window-controls button:hover {
+  background: var(--panel-hover);
+}
+
+.window-controls .window-close:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.window-control-icon {
+  display: block;
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
+.minimize-icon {
+  border-bottom: 1px solid currentColor;
+}
+
+.maximize-icon {
+  border: 1px solid currentColor;
+}
+
+.restore-icon {
+  position: relative;
+  border: 1px solid currentColor;
+}
+
+.restore-icon::before {
+  content: '';
+  position: absolute;
+  inset: -0.2rem -0.2rem 0.12rem 0.12rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+}
+
+.close-icon {
+  width: auto;
+  height: auto;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.window-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.window-resize {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+}
+
+.resize-n, .resize-s {
+  right: 0.85rem;
+  left: 0.85rem;
+  height: 0.35rem;
+  cursor: ns-resize;
+}
+
+.resize-e, .resize-w {
+  top: 0.85rem;
+  bottom: 0.85rem;
+  width: 0.35rem;
+  cursor: ew-resize;
+}
+
+.resize-n, .resize-ne, .resize-nw { top: 0; }
+.resize-e, .resize-ne, .resize-se { right: 0; }
+.resize-s, .resize-se, .resize-sw { bottom: 0; }
+.resize-w, .resize-nw, .resize-sw { left: 0; }
+
+.resize-ne, .resize-se, .resize-sw, .resize-nw {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.resize-ne, .resize-sw { cursor: nesw-resize; }
+.resize-se, .resize-nw { cursor: nwse-resize; }
+
+.resize-se::after {
+  content: '';
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-right: 1px solid var(--panel-muted);
+  border-bottom: 1px solid var(--panel-muted);
+}
+
+.about-document {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: clamp(1.2rem, 4vw, 2rem);
+}
+
+.about-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.about-profile .avatar {
+  width: 3.5rem;
+  flex: none;
+  box-shadow: none;
+}
+
+.about-label {
+  margin: 0 0 0.25rem;
+  color: var(--panel-muted);
+  font-size: 0.875rem;
+}
+
+.about-profile h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 5vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+}
+
+.about-intro {
+  margin: 1.1rem 0;
+  line-height: 1.6;
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: 0.45rem;
+  background: var(--panel-surface);
+  color: var(--panel-ink);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.about-link:hover {
+  background: var(--panel-hover);
+}
+
+.about-link .shortcut-icon {
+  width: 1rem;
 }
 
 .settings-window {
@@ -854,9 +1144,16 @@ button, a {
   }
 
   .taskbar-center {
-    position: static;
     grid-column: 1;
     justify-self: start;
+  }
+
+  .taskbar-button {
+    min-width: 2.5rem;
+  }
+
+  .search-button {
+    width: 2.5rem;
   }
 
   .taskbar-clock {

@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
+import { DesktopWindow, DocumentIcon } from './desktop-window';
 import { Avatar, SettingsWindow, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
 import './styles.css';
 
@@ -100,7 +101,7 @@ function Clock({ lockScreen = false }) {
   );
 }
 
-function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc }) {
+function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, about }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const containerRef = useRef(null);
@@ -113,6 +114,7 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc })
     [name.toLowerCase(), ...keywords].some((term) => term.includes(filter)),
   );
   const showSettings = ['settings', 'wallpaper', 'picture', 'personalization'].some((term) => term.includes(filter));
+  const showAbout = ['about me', 'profile', 'eve2k'].some((term) => term.includes(filter));
 
   useEffect(() => {
     if (!isOpen) return;
@@ -178,6 +180,19 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc })
         {shortcuts.map((shortcut) => (
           <ShortcutLink key={shortcut.name} shortcut={shortcut} className="taskbar-button" iconOnly />
         ))}
+        {about.status !== 'closed' && (
+          <button
+            type="button"
+            className="taskbar-button running-app"
+            aria-label="About Me"
+            aria-pressed={about.status === 'open'}
+            title={about.status === 'open' ? 'Minimize About Me' : 'Restore About Me'}
+            ref={about.taskButtonRef}
+            onClick={about.onToggle}
+          >
+            <DocumentIcon />
+          </button>
+        )}
 
         <div className="start-panel" id="start-panel" role="region" aria-label="Start panel" ref={panelRef} tabIndex={-1} hidden={!isOpen}>
           <div className="start-content">
@@ -188,11 +203,20 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc })
             </label>
             <section className="start-apps" aria-labelledby="start-apps-title">
               <h2 id="start-apps-title">{filter ? 'Search results' : 'Pinned'}</h2>
-              {visibleShortcuts.length > 0 || showSettings ? (
+              {visibleShortcuts.length > 0 || showSettings || showAbout ? (
                 <div className="start-app-list">
                   {visibleShortcuts.map((shortcut) => (
                     <ShortcutLink key={shortcut.name} shortcut={shortcut} className="start-app" />
                   ))}
+                  {showAbout && (
+                    <button className="start-app about-app" type="button" onClick={() => {
+                      setIsOpen(false);
+                      about.onOpen();
+                    }}>
+                      <DocumentIcon />
+                      About Me
+                    </button>
+                  )}
                   {showSettings && (
                     <button className="start-app settings-app" type="button" onClick={() => {
                       setIsOpen(false);
@@ -220,28 +244,90 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc })
   );
 }
 
+function AboutMe({ avatarSrc }) {
+  return (
+    <div className="about-document">
+      <div className="about-profile">
+        <Avatar src={avatarSrc} />
+        <div>
+          <p className="about-label">Personal portfolio</p>
+          <h2>Hi, I’m eve2k.</h2>
+        </div>
+      </div>
+      <p className="about-intro">Welcome to my portfolio. Find my public repositories on GitHub or join my server on Discord.</p>
+      <div className="about-links">
+        {shortcuts.map((shortcut) => (
+          <ShortcutLink key={shortcut.name} shortcut={shortcut} className="about-link" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Desktop({ onReturnToLogin, headingRef, settings }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [aboutStatus, setAboutStatus] = useState('closed');
   const startButtonRef = useRef(null);
+  const areaRef = useRef(null);
+  const aboutWindowRef = useRef(null);
+  const aboutShortcutRef = useRef(null);
+  const aboutTaskButtonRef = useRef(null);
 
   function closeSettings() {
     setSettingsOpen(false);
     startButtonRef.current?.focus();
   }
 
+  function openAbout() {
+    if (aboutStatus === 'open') aboutWindowRef.current?.focus({ preventScroll: true });
+    setAboutStatus('open');
+  }
+
+  function minimizeAbout() {
+    setAboutStatus('minimized');
+    aboutTaskButtonRef.current?.focus();
+  }
+
+  function closeAbout() {
+    setAboutStatus('closed');
+    aboutShortcutRef.current?.focus();
+  }
+
   return (
     <main className="screen desktop-screen" aria-labelledby="desktop-title">
-      <div className="desktop-content">
+      <div className="desktop-content" ref={areaRef}>
         <h1 className="sr-only" id="desktop-title" ref={headingRef} tabIndex={-1}>eve2k’s desktop</h1>
         {shortcuts.map((shortcut) => (
           <ShortcutLink key={shortcut.name} shortcut={shortcut} className="shortcut" />
         ))}
+        <button className="shortcut about-shortcut" type="button" ref={aboutShortcutRef} onClick={openAbout}>
+          <DocumentIcon />
+          <span className="shortcut-label">About Me</span>
+        </button>
+        {aboutStatus !== 'closed' && (
+          <DesktopWindow
+            title="About Me"
+            areaRef={areaRef}
+            windowRef={aboutWindowRef}
+            minimized={aboutStatus === 'minimized'}
+            onMinimize={minimizeAbout}
+            onClose={closeAbout}
+          >
+            <AboutMe avatarSrc={settings.avatarSrc} />
+          </DesktopWindow>
+        )}
       </div>
       <Taskbar
         onReturnToLogin={onReturnToLogin}
         onOpenSettings={() => setSettingsOpen(true)}
         startButtonRef={startButtonRef}
         avatarSrc={settings.avatarSrc}
+        about={{
+          status: aboutStatus,
+          taskButtonRef: aboutTaskButtonRef,
+          onOpen: openAbout,
+          onToggle: aboutStatus === 'open' ? minimizeAbout : openAbout,
+        }}
       />
       {settingsOpen && <SettingsWindow {...settings} onClose={closeSettings} />}
     </main>
