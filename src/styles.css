@@ -70,6 +70,35 @@ button, a {
   background-size: cover;
 }
 
+.boot-screen {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3.5rem;
+  background-color: #0a0d18;
+  color: #e2eaff;
+}
+
+.boot-screen .desktop-mark {
+  --mark-size: 1.6rem;
+}
+
+.loading-ring {
+  display: inline-block;
+  flex: none;
+  width: var(--ring-size, 1rem);
+  aspect-ratio: 1;
+  border: 2px solid rgb(226 234 255 / 30%);
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.boot-screen .loading-ring {
+  --ring-size: 1.65rem;
+}
+
 .lock-screen {
   position: relative;
   isolation: isolate;
@@ -213,6 +242,10 @@ button, a {
 }
 
 .login-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
   min-width: 10.75rem;
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
@@ -225,8 +258,12 @@ button, a {
   transition: background 150ms ease;
 }
 
-.login-button:hover {
+.login-button:not(:disabled):hover {
   background: rgb(235 240 255 / 25%);
+}
+
+.login-button:disabled {
+  cursor: progress;
 }
 
 .desktop-screen {
@@ -234,6 +271,7 @@ button, a {
   flex-direction: column;
   background-color: #627ba4;
   background-image: var(--desktop-wallpaper);
+  animation: desktop-reveal 360ms ease-out;
 }
 
 .desktop-content {
@@ -355,15 +393,16 @@ button, a {
 }
 
 .desktop-mark {
+  --mark-size: 0.6rem;
   display: grid;
-  grid-template-columns: repeat(2, 0.6rem);
-  grid-template-rows: repeat(2, 0.6rem);
-  gap: 0.14rem;
+  grid-template-columns: repeat(2, var(--mark-size));
+  grid-template-rows: repeat(2, var(--mark-size));
+  gap: calc(var(--mark-size) * 0.24);
   transform: rotate(-8deg);
 }
 
 .desktop-mark span {
-  border-radius: 0.2rem;
+  border-radius: calc(var(--mark-size) * 0.33);
   background: #4966d0;
 }
 
@@ -576,6 +615,15 @@ button, a {
 @keyframes appear {
   from { opacity: 0; transform: translateY(0.35rem); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes desktop-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 38rem) {

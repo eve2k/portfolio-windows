@@ -34,6 +34,16 @@ function GitHubLink({ className, iconOnly = false }) {
   );
 }
 
+function BootScreen() {
+  return (
+    <main className="screen boot-screen" aria-label="Startup screen">
+      <DesktopMark />
+      <span className="loading-ring" aria-hidden="true" />
+      <span className="sr-only" role="status">Starting portfolio…</span>
+    </main>
+  );
+}
+
 function LockScreen({ onContinue }) {
   return (
     <main className="screen lock-screen" aria-label="Lock screen">
@@ -45,15 +55,24 @@ function LockScreen({ onContinue }) {
   );
 }
 
-function LoginScreen({ onLogin, loginRef }) {
+function LoginScreen({ onLogin, loginRef, isSigningIn }) {
   return (
     <main className="screen login-screen" aria-labelledby="login-title">
       <div className="login-content">
         <Avatar />
         <h1 id="login-title">eve2k</h1>
-        <button className="login-button" onClick={onLogin} ref={loginRef} type="button">
-          Sign in
+        <button
+          className="login-button"
+          onClick={onLogin}
+          ref={loginRef}
+          type="button"
+          disabled={isSigningIn}
+          aria-busy={isSigningIn}
+        >
+          {isSigningIn && <span className="loading-ring" aria-hidden="true" />}
+          {isSigningIn ? 'Signing in…' : 'Sign in'}
         </button>
+        <span className="sr-only" role="status">{isSigningIn ? 'Signing in…' : ''}</span>
       </div>
     </main>
   );
@@ -192,10 +211,23 @@ function Desktop({ onReturnToLogin, headingRef }) {
 }
 
 function App() {
-  const [screen, setScreen] = useState('lock');
+  const [screen, setScreen] = useState('boot');
   const loginRef = useRef(null);
   const headingRef = useRef(null);
   const shouldMoveFocus = useRef(false);
+
+  useEffect(() => {
+    const isBoot = screen === 'boot';
+    if (!isBoot && screen !== 'signing-in') return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = isBoot ? 950 : 650;
+    const timer = window.setTimeout(() => {
+      shouldMoveFocus.current = !isBoot;
+      setScreen(isBoot ? 'lock' : 'desktop');
+    }, reducedMotion ? 180 : duration);
+    return () => window.clearTimeout(timer);
+  }, [screen]);
 
   useEffect(() => {
     if (!shouldMoveFocus.current) return;
@@ -211,8 +243,11 @@ function App() {
 
   return (
     <div className="workspace">
+      {screen === 'boot' && <BootScreen />}
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
-      {screen === 'login' && <LoginScreen onLogin={() => changeScreen('desktop')} loginRef={loginRef} />}
+      {(screen === 'login' || screen === 'signing-in') && (
+        <LoginScreen onLogin={() => setScreen('signing-in')} loginRef={loginRef} isSigningIn={screen === 'signing-in'} />
+      )}
       {screen === 'desktop' && <Desktop onReturnToLogin={() => changeScreen('login')} headingRef={headingRef} />}
     </div>
   );
