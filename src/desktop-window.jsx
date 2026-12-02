@@ -23,15 +23,15 @@ function fitFrame(frame, limits) {
   };
 }
 
-function initialFrame(limits) {
-  const width = clamp(limits.width - 20, limits.minWidth, Math.min(550, limits.width));
-  const height = clamp(limits.height - 20, limits.minHeight, Math.min(355, limits.height));
-  return {
-    x: Math.round((limits.width - width) / 2),
-    y: Math.round((limits.height - height) / 2),
+function initialFrame(limits, size) {
+  const width = clamp(limits.width - 20, limits.minWidth, Math.min(size.width, limits.width));
+  const height = clamp(limits.height - 20, limits.minHeight, Math.min(size.height, limits.height));
+  return fitFrame({
+    x: Math.round((limits.width - width) / 2) + (size.offsetX || 0),
+    y: Math.round((limits.height - height) / 2) + (size.offsetY || 0),
     width,
     height,
-  };
+  }, limits);
 }
 
 function resizeFrame(frame, edge, dx, dy, limits) {
@@ -48,28 +48,38 @@ export function DocumentIcon() {
   return <span className="document-icon" aria-hidden="true"><span /></span>;
 }
 
-export function DesktopWindow({ title, areaRef, windowRef, minimized, onMinimize, onClose, children }) {
+export function SettingsIcon() {
+  return <span className="settings-app-icon" aria-hidden="true">⚙</span>;
+}
+
+const defaultSize = { width: 550, height: 355 };
+
+export function DesktopWindow({
+  id, title, Icon = DocumentIcon, size = defaultSize, areaRef, active, layer, minimized,
+  closeOnEscape, onActivate, onMinimize, onClose, children,
+}) {
   const [frame, setFrame] = useState(null);
   const [maximized, setMaximized] = useState(false);
   const interaction = useRef(null);
+  const windowRef = useRef(null);
   const isVisible = Boolean(frame) && !minimized;
 
   useLayoutEffect(() => {
     const area = areaRef.current;
     function updateFrame() {
       const limits = frameLimits(area);
-      setFrame((current) => current ? fitFrame(current, limits) : initialFrame(limits));
+      setFrame((current) => current ? fitFrame(current, limits) : initialFrame(limits, size));
     }
 
     updateFrame();
     const observer = new ResizeObserver(updateFrame);
     observer.observe(area);
     return () => observer.disconnect();
-  }, [areaRef]);
+  }, [areaRef, size]);
 
   useLayoutEffect(() => {
     if (isVisible) windowRef.current?.focus({ preventScroll: true });
-  }, [isVisible, windowRef]);
+  }, [isVisible]);
 
   function startInteraction(event, edge) {
     if (maximized || event.button !== 0 || event.target.closest('button') || interaction.current) return;
@@ -97,19 +107,27 @@ export function DesktopWindow({ title, areaRef, windowRef, minimized, onMinimize
     if (interaction.current?.pointerId === event.pointerId) interaction.current = null;
   }
 
-  const style = frame && !maximized && { left: frame.x, top: frame.y, width: frame.width, height: frame.height };
+  const position = frame && !maximized ? { left: frame.x, top: frame.y, width: frame.width, height: frame.height } : {};
 
   return (
     <article
+      id={id}
       className={maximized ? 'desktop-window is-maximized' : 'desktop-window'}
       aria-label={title}
+      role="dialog"
+      data-active={active}
       hidden={!isVisible}
+      onFocusCapture={onActivate}
+      onPointerDownCapture={onActivate}
       onPointerMove={moveInteraction}
       onPointerUp={stopInteraction}
       onPointerCancel={stopInteraction}
       onLostPointerCapture={stopInteraction}
+      onKeyDown={(event) => {
+        if (closeOnEscape && event.key === 'Escape') onClose();
+      }}
       ref={windowRef}
-      style={style || undefined}
+      style={{ ...position, zIndex: layer }}
       tabIndex={-1}
     >
       <header
@@ -119,7 +137,7 @@ export function DesktopWindow({ title, areaRef, windowRef, minimized, onMinimize
           if (!event.target.closest('button')) setMaximized((current) => !current);
         }}
       >
-        <div className="window-title"><DocumentIcon /><span>{title}</span></div>
+        <div className="window-title"><Icon /><span>{title}</span></div>
         <div className="window-controls">
           <button type="button" aria-label={`Minimize ${title}`} title="Minimize" onClick={onMinimize}>
             <span className="window-control-icon minimize-icon" aria-hidden="true" />

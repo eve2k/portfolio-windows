@@ -251,6 +251,7 @@ button, a {
 
 .desktop-content {
   position: relative;
+  isolation: isolate;
   display: grid;
   align-content: start;
   justify-items: start;
@@ -567,15 +568,20 @@ button, a {
 }
 
 .settings-app-icon {
+  --settings-icon-size: 2rem;
   display: grid;
-  width: 2rem;
+  width: var(--settings-icon-size);
   aspect-ratio: 1;
   place-items: center;
   border-radius: 0.6rem;
   background: #eed0d5;
   color: #7e3046;
-  font-size: 1.4rem;
+  font-size: calc(var(--settings-icon-size) * 0.7);
   line-height: 1;
+}
+
+.taskbar .settings-app-icon, .window-title .settings-app-icon {
+  --settings-icon-size: 1.25rem;
 }
 
 .start-apps p {
@@ -711,6 +717,11 @@ button, a {
   cursor: move;
   touch-action: none;
   user-select: none;
+}
+
+.desktop-window[data-active='false'] .window-titlebar {
+  background: var(--panel-surface);
+  color: var(--panel-muted);
 }
 
 .is-maximized .window-titlebar {
@@ -903,61 +914,9 @@ button, a {
   width: 1rem;
 }
 
-.settings-window {
-  width: min(43rem, calc(100% - 1.5rem));
-  max-height: calc(100dvh - 1.5rem);
-  padding: 0;
-  overflow: auto;
-  border: 1px solid var(--panel-edge);
-  border-radius: 0.95rem;
-  background: var(--panel-surface);
-  color: var(--panel-ink);
-  box-shadow: 0 24px 90px rgb(30 9 18 / 58%);
-}
-
-.settings-window::backdrop {
-  background: rgb(26 11 18 / 46%);
-  backdrop-filter: blur(3px);
-}
-
-.settings-header {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  min-height: 3rem;
-  padding: 0 0.4rem 0 1.1rem;
-  border-bottom: 1px solid var(--panel-edge);
-  background: var(--panel-footer);
-}
-
-.settings-header h2 {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 650;
-}
-
-.settings-close {
-  width: 2.5rem;
-  min-height: 2.5rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: transparent;
-  font-size: 1.375rem;
-  line-height: 1;
-}
-
-.settings-close:hover {
-  background: #a43d58;
-  color: #fff;
-}
-
 .settings-body {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 0.9rem;
   padding: 1.1rem;
 }
@@ -1086,7 +1045,6 @@ button, a {
   }
 
   .settings-body {
-    grid-template-columns: 1fr;
     padding: 0.85rem;
   }
 
@@ -1154,6 +1112,12 @@ button, a {
 
   .search-button {
     width: 2.5rem;
+  }
+
+  .taskbar.has-multiple-apps .taskbar-button {
+    width: 2.25rem;
+    min-width: 2.25rem;
+    padding-inline: 0.25rem;
   }
 
   .taskbar-clock {

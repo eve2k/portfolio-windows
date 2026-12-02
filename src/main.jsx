@@ -1,13 +1,25 @@
-import { StrictMode, useEffect, useRef, useState } from 'react';
+import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
-import { DesktopWindow, DocumentIcon } from './desktop-window';
-import { Avatar, SettingsWindow, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
+import { DesktopWindow, DocumentIcon, SettingsIcon } from './desktop-window';
+import { Avatar, SettingsContent, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
 import './styles.css';
 
 const shortcuts = [
   { name: 'GitHub', href: 'https://github.com/eve2k', icon: '/github-mark.png', keywords: ['eve2k', 'profile'] },
   { name: 'Discord', href: 'https://discord.gg/cGdxUmAC4', icon: '/discord-mark.png', keywords: ['server', 'community', 'invite'] },
+];
+const desktopApps = [
+  { id: 'about', title: 'About Me', Icon: DocumentIcon, Content: AboutMe, keywords: ['profile', 'eve2k'] },
+  {
+    id: 'settings',
+    title: 'Settings',
+    Icon: SettingsIcon,
+    Content: SettingsContent,
+    keywords: ['wallpaper', 'picture', 'personalization'],
+    size: { width: 690, height: 460, offsetX: 140, offsetY: 90 },
+    closeOnEscape: true,
+  },
 ];
 const timeFormat = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
@@ -101,7 +113,7 @@ function Clock({ lockScreen = false }) {
   );
 }
 
-function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, about }) {
+function Taskbar({ onReturnToLogin, avatarSrc, windows, activeId, onOpenApp, onToggleApp }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const containerRef = useRef(null);
@@ -113,8 +125,9 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, a
   const visibleShortcuts = shortcuts.filter(({ name, keywords }) =>
     [name.toLowerCase(), ...keywords].some((term) => term.includes(filter)),
   );
-  const showSettings = ['settings', 'wallpaper', 'picture', 'personalization'].some((term) => term.includes(filter));
-  const showAbout = ['about me', 'profile', 'eve2k'].some((term) => term.includes(filter));
+  const visibleApps = desktopApps.filter(({ title, keywords }) =>
+    [title.toLowerCase(), ...keywords].some((term) => term.includes(filter)),
+  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -151,7 +164,7 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, a
   }
 
   return (
-    <div className="taskbar" role="group" aria-label="Taskbar">
+    <div className={windows.length > 1 ? 'taskbar has-multiple-apps' : 'taskbar'} role="group" aria-label="Taskbar">
       <div className="taskbar-center" ref={containerRef} onBlur={handleBlur} onKeyDown={handleKeyDown}>
         <button
           aria-label="Start"
@@ -159,7 +172,7 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, a
           aria-expanded={isOpen}
           className="taskbar-button start-button"
           onClick={isOpen ? () => setIsOpen(false) : openPanel}
-          ref={startButtonRef}
+          id="start-button"
           title="Start"
           type="button"
         >
@@ -180,19 +193,28 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, a
         {shortcuts.map((shortcut) => (
           <ShortcutLink key={shortcut.name} shortcut={shortcut} className="taskbar-button" iconOnly />
         ))}
-        {about.status !== 'closed' && (
-          <button
-            type="button"
-            className="taskbar-button running-app"
-            aria-label="About Me"
-            aria-pressed={about.status === 'open'}
-            title={about.status === 'open' ? 'Minimize About Me' : 'Restore About Me'}
-            ref={about.taskButtonRef}
-            onClick={about.onToggle}
-          >
-            <DocumentIcon />
-          </button>
-        )}
+        {desktopApps.map(({ id, title, Icon }) => {
+          const entry = windows.find((window) => window.id === id);
+          if (!entry) return null;
+          const active = id === activeId;
+          const action = active ? 'Minimize' : entry.minimized ? 'Restore' : 'Switch to';
+
+          return (
+            <button
+              key={id}
+              id={`${id}-task-button`}
+              type="button"
+              className="taskbar-button running-app"
+              aria-label={title}
+              aria-controls={`${id}-window`}
+              aria-pressed={active}
+              title={`${action} ${title}`}
+              onClick={() => onToggleApp(id)}
+            >
+              <Icon />
+            </button>
+          );
+        })}
 
         <div className="start-panel" id="start-panel" role="region" aria-label="Start panel" ref={panelRef} tabIndex={-1} hidden={!isOpen}>
           <div className="start-content">
@@ -203,29 +225,25 @@ function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc, a
             </label>
             <section className="start-apps" aria-labelledby="start-apps-title">
               <h2 id="start-apps-title">{filter ? 'Search results' : 'Pinned'}</h2>
-              {visibleShortcuts.length > 0 || showSettings || showAbout ? (
+              {visibleShortcuts.length > 0 || visibleApps.length > 0 ? (
                 <div className="start-app-list">
                   {visibleShortcuts.map((shortcut) => (
                     <ShortcutLink key={shortcut.name} shortcut={shortcut} className="start-app" />
                   ))}
-                  {showAbout && (
-                    <button className="start-app about-app" type="button" onClick={() => {
-                      setIsOpen(false);
-                      about.onOpen();
-                    }}>
-                      <DocumentIcon />
-                      About Me
+                  {visibleApps.map(({ id, title, Icon }) => (
+                    <button
+                      key={id}
+                      className={`start-app ${id}-app`}
+                      type="button"
+                      onClick={() => {
+                        setIsOpen(false);
+                        onOpenApp(id);
+                      }}
+                    >
+                      <Icon />
+                      {title}
                     </button>
-                  )}
-                  {showSettings && (
-                    <button className="start-app settings-app" type="button" onClick={() => {
-                      setIsOpen(false);
-                      onOpenSettings();
-                    }}>
-                      <span className="settings-app-icon" aria-hidden="true">⚙</span>
-                      Settings
-                    </button>
-                  )}
+                  ))}
                 </div>
               ) : <p role="status">No shortcuts found.</p>}
             </section>
@@ -265,32 +283,42 @@ function AboutMe({ avatarSrc }) {
 }
 
 function Desktop({ onReturnToLogin, headingRef, settings }) {
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [aboutStatus, setAboutStatus] = useState('closed');
-  const startButtonRef = useRef(null);
+  const [windows, setWindows] = useState([]);
   const areaRef = useRef(null);
-  const aboutWindowRef = useRef(null);
-  const aboutShortcutRef = useRef(null);
-  const aboutTaskButtonRef = useRef(null);
+  const pendingFocus = useRef(null);
+  const activeId = windows.findLast(({ minimized }) => !minimized)?.id;
 
-  function closeSettings() {
-    setSettingsOpen(false);
-    startButtonRef.current?.focus();
+  useLayoutEffect(() => {
+    const request = pendingFocus.current;
+    if (!request) return;
+
+    pendingFocus.current = null;
+    const targetId = request.afterClose && activeId ? `${activeId}-window` : request.targetId;
+    const target = document.getElementById(targetId);
+    if (target && !target.hidden) target.focus({ preventScroll: true });
+  }, [windows, activeId]);
+
+  function openApp(id) {
+    pendingFocus.current = { targetId: `${id}-window` };
+    setWindows((current) => [...current.filter((entry) => entry.id !== id), { id, minimized: false }]);
   }
 
-  function openAbout() {
-    if (aboutStatus === 'open') aboutWindowRef.current?.focus({ preventScroll: true });
-    setAboutStatus('open');
+  function activateApp(id) {
+    setWindows((current) => {
+      if (current.findLast(({ minimized }) => !minimized)?.id === id) return current;
+      const entry = current.find((window) => window.id === id && !window.minimized);
+      return entry ? [...current.filter((window) => window.id !== id), entry] : current;
+    });
   }
 
-  function minimizeAbout() {
-    setAboutStatus('minimized');
-    aboutTaskButtonRef.current?.focus();
+  function minimizeApp(id) {
+    pendingFocus.current = { targetId: `${id}-task-button` };
+    setWindows((current) => current.map((entry) => entry.id === id ? { ...entry, minimized: true } : entry));
   }
 
-  function closeAbout() {
-    setAboutStatus('closed');
-    aboutShortcutRef.current?.focus();
+  function closeApp(id) {
+    pendingFocus.current = { afterClose: true, targetId: id === 'about' ? 'about-shortcut' : 'start-button' };
+    setWindows((current) => current.filter((entry) => entry.id !== id));
   }
 
   return (
@@ -300,36 +328,46 @@ function Desktop({ onReturnToLogin, headingRef, settings }) {
         {shortcuts.map((shortcut) => (
           <ShortcutLink key={shortcut.name} shortcut={shortcut} className="shortcut" />
         ))}
-        <button className="shortcut about-shortcut" type="button" ref={aboutShortcutRef} onClick={openAbout}>
+        <button id="about-shortcut" className="shortcut about-shortcut" type="button" onClick={() => openApp('about')}>
           <DocumentIcon />
           <span className="shortcut-label">About Me</span>
         </button>
-        {aboutStatus !== 'closed' && (
-          <DesktopWindow
-            title="About Me"
-            areaRef={areaRef}
-            windowRef={aboutWindowRef}
-            minimized={aboutStatus === 'minimized'}
-            onMinimize={minimizeAbout}
-            onClose={closeAbout}
-          >
-            <AboutMe avatarSrc={settings.avatarSrc} />
-          </DesktopWindow>
-        )}
+        {desktopApps.map(({ id, title, Icon, Content, size, closeOnEscape }) => {
+          const index = windows.findIndex((entry) => entry.id === id);
+          if (index < 0) return null;
+
+          return (
+            <DesktopWindow
+              key={id}
+              id={`${id}-window`}
+              title={title}
+              Icon={Icon}
+              size={size}
+              areaRef={areaRef}
+              active={id === activeId}
+              layer={index + 1}
+              minimized={windows[index].minimized}
+              closeOnEscape={closeOnEscape}
+              onActivate={() => activateApp(id)}
+              onMinimize={() => minimizeApp(id)}
+              onClose={() => closeApp(id)}
+            >
+              <Content {...settings} />
+            </DesktopWindow>
+          );
+        })}
       </div>
       <Taskbar
         onReturnToLogin={onReturnToLogin}
-        onOpenSettings={() => setSettingsOpen(true)}
-        startButtonRef={startButtonRef}
         avatarSrc={settings.avatarSrc}
-        about={{
-          status: aboutStatus,
-          taskButtonRef: aboutTaskButtonRef,
-          onOpen: openAbout,
-          onToggle: aboutStatus === 'open' ? minimizeAbout : openAbout,
+        windows={windows}
+        activeId={activeId}
+        onOpenApp={openApp}
+        onToggleApp={(id) => {
+          if (id === activeId) minimizeApp(id);
+          else openApp(id);
         }}
       />
-      {settingsOpen && <SettingsWindow {...settings} onClose={closeSettings} />}
     </main>
   );
 }
