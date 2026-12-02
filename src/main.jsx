@@ -1,5 +1,7 @@
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
+import { Avatar, SettingsWindow, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
 import './styles.css';
 
 const shortcuts = [
@@ -21,10 +23,6 @@ function DesktopMark() {
       <span />
     </span>
   );
-}
-
-function Avatar({ small = false }) {
-  return <div className={small ? 'avatar avatar-small' : 'avatar'} aria-hidden="true">e<span>.</span></div>;
 }
 
 function ShortcutLink({ shortcut, className, iconOnly = false }) {
@@ -58,11 +56,11 @@ function LockScreen({ onContinue }) {
   );
 }
 
-function LoginScreen({ onLogin, loginRef, isSigningIn }) {
+function LoginScreen({ onLogin, loginRef, isSigningIn, avatarSrc }) {
   return (
     <main className="screen login-screen" aria-labelledby="login-title">
       <div className="login-content">
-        <Avatar />
+        <Avatar src={avatarSrc} />
         <h1 id="login-title">eve2k</h1>
         <button
           className="login-button"
@@ -102,7 +100,7 @@ function Clock({ lockScreen = false }) {
   );
 }
 
-function Taskbar({ onReturnToLogin }) {
+function Taskbar({ onReturnToLogin, onOpenSettings, startButtonRef, avatarSrc }) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const containerRef = useRef(null);
@@ -114,6 +112,7 @@ function Taskbar({ onReturnToLogin }) {
   const visibleShortcuts = shortcuts.filter(({ name, keywords }) =>
     [name.toLowerCase(), ...keywords].some((term) => term.includes(filter)),
   );
+  const showSettings = ['settings', 'wallpaper', 'picture', 'personalization'].some((term) => term.includes(filter));
 
   useEffect(() => {
     if (!isOpen) return;
@@ -158,6 +157,7 @@ function Taskbar({ onReturnToLogin }) {
           aria-expanded={isOpen}
           className="taskbar-button start-button"
           onClick={isOpen ? () => setIsOpen(false) : openPanel}
+          ref={startButtonRef}
           title="Start"
           type="button"
         >
@@ -188,17 +188,26 @@ function Taskbar({ onReturnToLogin }) {
             </label>
             <section className="start-apps" aria-labelledby="start-apps-title">
               <h2 id="start-apps-title">{filter ? 'Search results' : 'Pinned'}</h2>
-              {visibleShortcuts.length ? (
+              {visibleShortcuts.length > 0 || showSettings ? (
                 <div className="start-app-list">
                   {visibleShortcuts.map((shortcut) => (
                     <ShortcutLink key={shortcut.name} shortcut={shortcut} className="start-app" />
                   ))}
+                  {showSettings && (
+                    <button className="start-app settings-app" type="button" onClick={() => {
+                      setIsOpen(false);
+                      onOpenSettings();
+                    }}>
+                      <span className="settings-app-icon" aria-hidden="true">⚙</span>
+                      Settings
+                    </button>
+                  )}
                 </div>
               ) : <p role="status">No shortcuts found.</p>}
             </section>
           </div>
           <div className="start-footer">
-            <div className="start-profile"><Avatar small /><span>eve2k</span></div>
+            <div className="start-profile"><Avatar src={avatarSrc} small /><span>eve2k</span></div>
             <button className="start-action" onClick={onReturnToLogin} type="button">
               <span className="power-icon" aria-hidden="true" />
               Back to sign-in
@@ -211,7 +220,15 @@ function Taskbar({ onReturnToLogin }) {
   );
 }
 
-function Desktop({ onReturnToLogin, headingRef }) {
+function Desktop({ onReturnToLogin, headingRef, settings }) {
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const startButtonRef = useRef(null);
+
+  function closeSettings() {
+    setSettingsOpen(false);
+    startButtonRef.current?.focus();
+  }
+
   return (
     <main className="screen desktop-screen" aria-labelledby="desktop-title">
       <div className="desktop-content">
@@ -220,29 +237,50 @@ function Desktop({ onReturnToLogin, headingRef }) {
           <ShortcutLink key={shortcut.name} shortcut={shortcut} className="shortcut" />
         ))}
       </div>
-      <Taskbar onReturnToLogin={onReturnToLogin} />
+      <Taskbar
+        onReturnToLogin={onReturnToLogin}
+        onOpenSettings={() => setSettingsOpen(true)}
+        startButtonRef={startButtonRef}
+        avatarSrc={settings.avatarSrc}
+      />
+      {settingsOpen && <SettingsWindow {...settings} onClose={closeSettings} />}
     </main>
   );
 }
 
 function App() {
   const [screen, setScreen] = useState('boot');
+  const [preferences, setPreferences] = useState({});
+  const [storageFailed, setStorageFailed] = useState(false);
   const loginRef = useRef(null);
   const headingRef = useRef(null);
   const shouldMoveFocus = useRef(false);
+  const appearance = { ...defaultAppearance, ...preferences };
+  const reducedMotion = useReducedMotion();
+  const avatarSrc = useObjectUrl(appearance.avatar) || defaultAvatar;
+  const wallpaper = useWallpaper(appearance.wallpaper, reducedMotion);
+
+  useEffect(() => {
+    let mounted = true;
+    loadAppearance().then((saved) => {
+      if (mounted) setPreferences((current) => ({ ...saved, ...current }));
+    }).catch(() => {
+      if (mounted) setStorageFailed(true);
+    });
+    return () => { mounted = false; };
+  }, []);
 
   useEffect(() => {
     const isBoot = screen === 'boot';
     if (!isBoot && screen !== 'signing-in') return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const duration = isBoot ? 950 : 650;
     const timer = window.setTimeout(() => {
       shouldMoveFocus.current = !isBoot;
       setScreen(isBoot ? 'lock' : 'desktop');
     }, reducedMotion ? 180 : duration);
     return () => window.clearTimeout(timer);
-  }, [screen]);
+  }, [screen, reducedMotion]);
 
   useEffect(() => {
     if (!shouldMoveFocus.current) return;
@@ -256,14 +294,26 @@ function App() {
     setScreen(nextScreen);
   }
 
+  function updateAppearance(key, value) {
+    setPreferences((current) => ({ ...current, [key]: value }));
+    saveAppearance(key, value).catch(() => setStorageFailed(true));
+  }
+
   return (
     <div className="workspace">
       {screen === 'boot' && <BootScreen />}
+      {screen !== 'boot' && <Wallpaper poster={wallpaper.poster} video={wallpaper.video} />}
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
-        <LoginScreen onLogin={() => setScreen('signing-in')} loginRef={loginRef} isSigningIn={screen === 'signing-in'} />
+        <LoginScreen onLogin={() => setScreen('signing-in')} loginRef={loginRef} isSigningIn={screen === 'signing-in'} avatarSrc={avatarSrc} />
       )}
-      {screen === 'desktop' && <Desktop onReturnToLogin={() => changeScreen('login')} headingRef={headingRef} />}
+      {screen === 'desktop' && (
+        <Desktop
+          onReturnToLogin={() => changeScreen('login')}
+          headingRef={headingRef}
+          settings={{ appearance, avatarSrc, wallpaper, reducedMotion, storageFailed, onUpdate: updateAppearance }}
+        />
+      )}
     </div>
   );
 }
