@@ -275,6 +275,11 @@ button, a {
 }
 
 .desktop-content {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  grid-template-columns: 1fr;
+  gap: 0.125rem;
   flex: 1;
   padding: 1rem 0.875rem;
 }
@@ -299,20 +304,20 @@ button, a {
   background: rgb(209 222 255 / 16%);
 }
 
-.github-icon {
+.shortcut-icon {
   display: grid;
   place-items: center;
   width: 2rem;
   aspect-ratio: 1;
 }
 
-.github-icon img {
+.shortcut-icon img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.shortcut .github-icon {
+.shortcut .shortcut-icon {
   position: relative;
   width: 2.625rem;
   padding: 0.34rem;
@@ -321,7 +326,7 @@ button, a {
   box-shadow: 0 4px 9px rgb(9 16 48 / 28%);
 }
 
-.shortcut .github-icon::after {
+.shortcut .shortcut-icon::after {
   content: '↗';
   position: absolute;
   left: -0.25rem;
@@ -337,7 +342,7 @@ button, a {
   font-weight: 700;
 }
 
-.shortcut .github-label {
+.shortcut .shortcut-label {
   padding: 0.1rem 0.3rem;
   border-radius: 0.25rem;
   background: #19224d;
@@ -388,7 +393,7 @@ button, a {
   background: #f4f6ff;
 }
 
-.taskbar .github-icon {
+.taskbar .shortcut-icon {
   width: 1.45rem;
 }
 
@@ -537,10 +542,16 @@ button, a {
   font-weight: 650;
 }
 
+.start-app-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-inline-start: -0.55rem;
+}
+
 .start-app {
   width: 4.75rem;
   min-height: 4.4rem;
-  margin-inline-start: -0.55rem;
 }
 
 .start-app:hover, .start-app:focus-visible {
@@ -672,6 +683,22 @@ button, a {
 
   .start-footer {
     padding-inline: 0.875rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .taskbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .taskbar-center {
+    position: static;
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .taskbar-clock {
+    grid-column: 2;
   }
 }
 

@@ -2,7 +2,10 @@ import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const githubProfile = 'https://github.com/eve2k';
+const shortcuts = [
+  { name: 'GitHub', href: 'https://github.com/eve2k', icon: '/github-mark.png', keywords: ['eve2k', 'profile'] },
+  { name: 'Discord', href: 'https://discord.gg/cGdxUmAC4', icon: '/discord-mark.png', keywords: ['server', 'community', 'invite'] },
+];
 const timeFormat = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
   minute: '2-digit',
@@ -24,11 +27,11 @@ function Avatar({ small = false }) {
   return <div className={small ? 'avatar avatar-small' : 'avatar'} aria-hidden="true">e<span>.</span></div>;
 }
 
-function GitHubLink({ className, iconOnly = false }) {
+function ShortcutLink({ shortcut, className, iconOnly = false }) {
   return (
-    <a className={className} href={githubProfile} target="_blank" rel="noopener noreferrer" title={iconOnly ? 'GitHub' : undefined}>
-      <span className="github-icon" aria-hidden="true"><img src="/github-mark.png" alt="" width="64" height="64" /></span>
-      <span className={iconOnly ? 'sr-only' : 'github-label'}>GitHub</span>
+    <a className={className} href={shortcut.href} target="_blank" rel="noopener noreferrer" title={iconOnly ? shortcut.name : undefined}>
+      <span className="shortcut-icon" aria-hidden="true"><img src={shortcut.icon} alt="" width="64" height="64" /></span>
+      <span className={iconOnly ? 'sr-only' : 'shortcut-label'}>{shortcut.name}</span>
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
@@ -108,7 +111,9 @@ function Taskbar({ onReturnToLogin }) {
   const searchRef = useRef(null);
   const panelRef = useRef(null);
   const filter = query.trim().toLowerCase();
-  const matchesGitHub = ['github', 'eve2k', 'profile'].some((term) => term.includes(filter));
+  const visibleShortcuts = shortcuts.filter(({ name, keywords }) =>
+    [name.toLowerCase(), ...keywords].some((term) => term.includes(filter)),
+  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -170,7 +175,9 @@ function Taskbar({ onReturnToLogin }) {
           <span className="search-icon" aria-hidden="true" />
           <span className="search-button-label">Search</span>
         </button>
-        <GitHubLink className="taskbar-button taskbar-shortcut" iconOnly />
+        {shortcuts.map((shortcut) => (
+          <ShortcutLink key={shortcut.name} shortcut={shortcut} className="taskbar-button" iconOnly />
+        ))}
 
         <div className="start-panel" id="start-panel" role="region" aria-label="Start panel" ref={panelRef} tabIndex={-1} hidden={!isOpen}>
           <div className="start-content">
@@ -181,7 +188,13 @@ function Taskbar({ onReturnToLogin }) {
             </label>
             <section className="start-apps" aria-labelledby="start-apps-title">
               <h2 id="start-apps-title">{filter ? 'Search results' : 'Pinned'}</h2>
-              {matchesGitHub ? <GitHubLink className="start-app" /> : <p role="status">No shortcuts found.</p>}
+              {visibleShortcuts.length ? (
+                <div className="start-app-list">
+                  {visibleShortcuts.map((shortcut) => (
+                    <ShortcutLink key={shortcut.name} shortcut={shortcut} className="start-app" />
+                  ))}
+                </div>
+              ) : <p role="status">No shortcuts found.</p>}
             </section>
           </div>
           <div className="start-footer">
@@ -203,7 +216,9 @@ function Desktop({ onReturnToLogin, headingRef }) {
     <main className="screen desktop-screen" aria-labelledby="desktop-title">
       <div className="desktop-content">
         <h1 className="sr-only" id="desktop-title" ref={headingRef} tabIndex={-1}>eve2k’s desktop</h1>
-        <GitHubLink className="shortcut" />
+        {shortcuts.map((shortcut) => (
+          <ShortcutLink key={shortcut.name} shortcut={shortcut} className="shortcut" />
+        ))}
       </div>
       <Taskbar onReturnToLogin={onReturnToLogin} />
     </main>
