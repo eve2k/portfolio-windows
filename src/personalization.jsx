@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { defaultAppearance, defaultPoster, defaultVideo, readAsset } from './appearance';
+import { defaultAppearance, defaultPoster, readAsset } from './appearance';
 
 export function useObjectUrl(file) {
   const [resource, setResource] = useState(null);
@@ -51,10 +51,10 @@ function LiveWallpaper({ src }) {
   );
 }
 
-export function Wallpaper({ poster, video }) {
+export function Wallpaper({ poster, video, posterRef }) {
   return (
     <div className="wallpaper-media" aria-hidden="true">
-      <img src={poster} alt="" fetchPriority="high" />
+      <img ref={posterRef} src={poster} srcSet={poster === defaultPoster ? '/wallpapers/wallpaper-640.webp 640w, /wallpapers/wallpaper-1024.webp 1024w, /wallpapers/camellya-wallpaper.webp 1600w' : undefined} sizes="100vw" alt="" fetchPriority="high" />
       {video && <LiveWallpaper key={video} src={video} />}
     </div>
   );
@@ -63,11 +63,9 @@ export function Wallpaper({ poster, video }) {
 export function useWallpaper(wallpaper, reducedMotion) {
   const assetUrl = useObjectUrl(wallpaper.asset?.file);
   const posterUrl = useObjectUrl(wallpaper.asset?.poster);
-  const isVideo = !wallpaper.asset || Boolean(wallpaper.asset.poster);
+  const isVideo = Boolean(wallpaper.asset?.poster);
   const poster = (isVideo ? posterUrl : assetUrl) || defaultPoster;
-  const source = wallpaper.asset ? assetUrl : defaultVideo;
-
-  return { isVideo, poster, video: isVideo && wallpaper.animated && !reducedMotion ? source : undefined };
+  return { isVideo, poster, video: isVideo && wallpaper.animated && !reducedMotion ? assetUrl : undefined };
 }
 
 function FilePicker({ name, accept, disabled, onSelect }) {

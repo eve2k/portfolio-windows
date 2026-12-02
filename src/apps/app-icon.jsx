@@ -6,10 +6,6 @@ export function SettingsIcon() {
   return <span className="settings-app-icon" aria-hidden="true">⚙</span>;
 }
 
-export function ProjectsIcon() {
-  return <span className="projects-app-icon" aria-hidden="true" />;
-}
-
 export function TerminalIcon() {
   return <span className="terminal-app-icon" aria-hidden="true">›_</span>;
 }

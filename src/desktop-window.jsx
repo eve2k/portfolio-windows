@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppIcon } from './apps/app-icon';
 import { useWindowManager } from './window-manager';
 import { frameLimits, moveFrame, windowMotionMs } from './window-state';
@@ -9,6 +9,13 @@ export function Window({ app, entry, layer, children }) {
   const { areaRef, focusedId, dispatch, exitWindow, reducedMotion } = useWindowManager();
   const { id, frame, maximized, status } = entry;
   const { title, icon, dialog } = app;
+  const [mobile, setMobile] = useState(() => matchMedia('(max-width: 767px)').matches);
+  useEffect(() => {
+    const media = matchMedia('(max-width: 767px)');
+    const update = () => setMobile(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const interaction = useRef(null);
   const windowRef = useRef(null);
 
@@ -58,12 +65,21 @@ export function Window({ app, entry, layer, children }) {
     <article
       id={`${id}-window`}
       className={maximized ? 'desktop-window is-maximized' : 'desktop-window'}
-      aria-label={title}
-      role={dialog ? 'dialog' : 'region'}
+      aria-labelledby={id + '-title'}
+      role="dialog"
+      aria-modal={mobile && id === focusedId ? true : undefined}
       data-active={id === focusedId}
       data-state={status}
-      hidden={status === 'minimized'}
-      inert={status !== 'open'}
+      hidden={status === 'minimized' || (mobile && id !== focusedId)}
+      inert={status !== 'open' || (mobile && id !== focusedId)}
+      onKeyDown={event => {
+        if (event.key !== 'Tab' || (!mobile && !dialog) || id !== focusedId) return;
+        const nodes = [...windowRef.current.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(node => !node.disabled && node.getClientRects().length);
+        const first = nodes[0], last = nodes[nodes.length - 1];
+        if (!first) { event.preventDefault(); return; }
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === windowRef.current)) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (document.activeElement === last || document.activeElement === windowRef.current)) { event.preventDefault(); first.focus(); }
+      }}
       onFocusCapture={activate}
       onPointerDownCapture={activate}
       onPointerMove={moveInteraction}
@@ -81,7 +97,8 @@ export function Window({ app, entry, layer, children }) {
           if (!event.target.closest('button')) toggleMaximize();
         }}
       >
-        <div className="window-title"><AppIcon icon={icon} /><span>{title}</span></div>
+        <button className="mobile-back" onClick={() => exitWindow('close', id)} aria-label="Back to home">← Back</button>
+        <div className="window-title"><AppIcon icon={icon} /><span id={id + '-title'}>{title}</span></div>
         <div className="window-controls">
           <button type="button" aria-label={`Minimize ${title}`} title="Minimize" onClick={() => exitWindow('minimize', id)}>
             <span className="window-control-icon minimize-icon" aria-hidden="true" />

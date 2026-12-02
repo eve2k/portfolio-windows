@@ -3,9 +3,8 @@ export const defaultAppearance = {
   wallpaper: { asset: null, animated: true },
 };
 
-export const defaultAvatar = '/camellya-avatar.webp';
-export const defaultPoster = '/camellya-wallpaper.webp';
-export const defaultVideo = '/camellya-wallpaper.mp4';
+export const defaultAvatar = '/images/camellya-avatar.webp';
+export const defaultPoster = '/wallpapers/camellya-wallpaper.webp';
 
 let appearanceDatabase;
 

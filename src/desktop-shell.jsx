@@ -1,16 +1,16 @@
 import { Calendar } from './calendar';
 import { dictionary } from './data/i18n';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AppIcon, AppLink } from './apps/app-icon';
-import { appRegistry, externalApps, pinnedApps } from './apps/registry';
+import { appRegistry, pinnedApps } from './apps/registry';
 import { Window } from './desktop-window';
 import { MusicPlayer } from './music-player';
 import { usePreferences } from './preferences';
-import { projects, skills, commands } from './data/content';
+import { commands } from './data/terminal';
 import { Avatar } from './personalization';
 import { useWindowManager, WindowManager } from './window-manager';
 
-export function DesktopMark() {
+function DesktopMark() {
   return <span className="desktop-mark" aria-hidden="true"><span /><span /><span /></span>;
 }
 
@@ -52,8 +52,8 @@ export function Clock({ lockScreen = false }) {
 
 }
 
-function Taskbar({ onReturnToLogin, onRestart, avatarSrc }) {
-  const { values, update } = usePreferences();
+function Taskbar({ onReturnToLogin, avatarSrc }) {
+  const { values } = usePreferences();
   const text = dictionary[values.language];
   const { windows, focusedId, openApp, exitWindow } = useWindowManager();
   const [isOpen, setIsOpen] = useState(false);
@@ -63,14 +63,8 @@ function Taskbar({ onReturnToLogin, onRestart, avatarSrc }) {
   const triggerRef = useRef(null);
   const searchRef = useRef(null);
   const filter = query.trim().toLowerCase();
-  const visibleApps = filter
-    ? appRegistry.filter(({ title, keywords }) => [title.toLowerCase(), ...keywords].some((term) => term.includes(filter)))
-    : pinnedApps;
-
   const results = [
     ...appRegistry.map(app => ({ group: 'Apps', title: app.title, app: app.id, href: app.href })),
-    ...projects.map(project => ({ group: 'Projects', title: project.title, app: 'projects', request: { project: project.id } })),
-    ...Object.values(skills).flat().map(skill => ({ group: 'Skills', title: skill, app: 'skills', request: { skill } })),
     ...commands.map(command => ({ group: 'Commands', title: command, app: 'terminal', request: { command } })),
   ].filter(item => filter && item.title.toLowerCase().includes(filter));
   function choose(result) {
@@ -126,15 +120,15 @@ function Taskbar({ onReturnToLogin, onRestart, avatarSrc }) {
           const entry = windows.find(({ id, status }) => id === app.id && status !== 'closing');
           if (!entry) return null;
           const active = focusedId === app.id;
-          const action = !entry ? 'Open' : active ? 'Minimize' : entry.status !== 'open' ? 'Restore' : 'Switch to';
+          const action = active ? 'Minimize' : entry.status !== 'open' ? 'Restore' : 'Switch to';
           return (
             <button
               key={app.id}
               id={`${app.id}-task-button`}
               type="button"
-              className={entry ? 'taskbar-button running-app' : 'taskbar-button'}
+              className="taskbar-button running-app"
               aria-label={app.title}
-              aria-controls={entry ? `${app.id}-window` : undefined}
+              aria-controls={`${app.id}-window`}
               aria-pressed={active}
               title={`${action} ${app.title}`}
               onClick={() => {
@@ -161,27 +155,22 @@ function Taskbar({ onReturnToLogin, onRestart, avatarSrc }) {
                 }} />
             </label>
             {filter && <div id="search-results" role="listbox" aria-label="Search results">{results.map((result, index) => <div key={result.group + result.title}>{index === 0 || results[index - 1].group !== result.group ? <h3>{result.group}</h3> : null}<button id={'search-result-' + index} role="option" aria-selected={activeResult === index} onClick={() => choose(result)}>{result.title}</button></div>)}{!results.length && <p>No results found.</p>}</div>}
-            <section hidden={Boolean(filter)} className="start-apps"  aria-labelledby="start-apps-title">
-              <h2 id="start-apps-title">{filter ? text.results : text.pinned}</h2>
-              {visibleApps.length ? (
-                <div className="start-app-list">
-                  {visibleApps.map((app) => app.kind === 'link' ? (
-                    <AppLink key={app.id} app={app} className="start-app" onClick={() => setIsOpen(false)} />
-                  ) : (
-                    <button key={app.id} className="start-app" type="button" onClick={() => { setIsOpen(false); openApp(app.id); }}>
-                      <AppIcon icon={app.icon} />{text[app.id] || app.title}
-                    </button>
-                  ))}
-                </div>
-              ) : <p role="status">No apps found.</p>}
+            <section hidden={Boolean(filter)} className="start-apps" aria-labelledby="start-apps-title">
+              <h2 id="start-apps-title">{text.pinned}</h2>
+              <div className="start-app-list">
+                {pinnedApps.map((app) => app.kind === 'link' ? (
+                  <AppLink key={app.id} app={app} className="start-app" onClick={() => setIsOpen(false)} />
+                ) : (
+                  <button key={app.id} className="start-app" type="button" onClick={() => { setIsOpen(false); openApp(app.id); }}>
+                    <AppIcon icon={app.icon} />{text[app.id] || app.title}
+                  </button>
+                ))}
+              </div>
             </section>
           </div>
           <div className="start-footer">
             <div className="start-profile"><Avatar src={avatarSrc} small /><span>eve2k</span></div>
-            <div className="start-power"><label className="sr-only" htmlFor="start-language">Language</label><select id="start-language" value={values.language} onChange={event => update('language', event.target.value)}><option value="en">English</option><option value="vi">Tiếng Việt</option></select>
-              <button className="start-action" onClick={onRestart} type="button"><span className="power-icon" aria-hidden="true" />{text.restart}</button>
-              <button className="start-action" onClick={onReturnToLogin} type="button">{text.signout}</button>
-            </div>
+            <button className="start-action" onClick={onReturnToLogin} type="button">{text.signout}</button>
           </div>
         </div>
       </div>
@@ -210,30 +199,40 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
     return () => document.removeEventListener('pointerdown', handleOutsidePointer);
   }, [onDismiss]);
 
-  function launch(id) {
+  function launch(id, request) {
     onDismiss();
-    openApp(id);
+    openApp(id, request);
   }
 
   return (
     <div
       ref={menuRef}
       className="desktop-context"
-      role="region"
+      role="menu"
       aria-label="Desktop context menu"
+      onKeyDown={event => {
+        const items = [...event.currentTarget.querySelectorAll('[role="menuitem"]')];
+        const index = items.indexOf(document.activeElement);
+        let next;
+        if (event.key === 'ArrowDown') next = (index + 1) % items.length;
+        if (event.key === 'ArrowUp') next = (index - 1 + items.length) % items.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = items.length - 1;
+        if (next !== undefined) { event.preventDefault(); items[next].focus(); }
+      }}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onDismiss();
       }}
     >
-      <button type="button" onClick={() => launch('settings')}>Change wallpaper</button>
-      <button type="button" onClick={() => launch('terminal')}>Open Terminal</button>
-      <button type="button" onClick={onRefresh}>Refresh</button>
-      <button type="button" onClick={() => launch('about')}>About this site</button>
+      <button role="menuitem" type="button" onClick={() => launch('settings')}>Change wallpaper</button>
+      <button role="menuitem" type="button" onClick={() => launch('terminal')}>Open Terminal</button>
+      <button role="menuitem" type="button" onClick={onRefresh}>Refresh</button>
+      <button role="menuitem" type="button" onClick={() => launch('notepad', { note: 'intro' })}>About this site</button>
     </div>
   );
 }
 
-function DesktopSurface({ onReturnToLogin, onRestart, headingRef, settings, musicAudioRef }) {
+function DesktopSurface({ onReturnToLogin, headingRef, settings, musicAudioRef }) {
   const { values } = usePreferences();
   const text = dictionary[values.language];
   const { areaRef, windows, focusedId, openApp, exitWindow } = useWindowManager();
@@ -266,7 +265,7 @@ function DesktopSurface({ onReturnToLogin, onRestart, headingRef, settings, musi
   }
 
   return (
-    <main className="screen desktop-screen" aria-labelledby="desktop-title" onKeyDown={handleKeyDown}>
+    <main className="screen desktop-screen" id="main-content" tabIndex={-1} aria-labelledby="desktop-title" onKeyDown={handleKeyDown}>
       <div
         className="desktop-content"
         ref={areaRef}
@@ -298,7 +297,7 @@ function DesktopSurface({ onReturnToLogin, onRestart, headingRef, settings, musi
               aria-pressed={selectedId === app.id}
               onClick={(event) => {
                 setSelectedId(app.id);
-                if (event.detail === 0) openApp(app.id);
+                if (event.detail === 0 || window.matchMedia('(max-width: 767px)').matches) openApp(app.id);
               }}
               onDoubleClick={() => openApp(app.id)}
             >
@@ -315,7 +314,10 @@ function DesktopSurface({ onReturnToLogin, onRestart, headingRef, settings, musi
           const Content = app.component;
           return (
             <Window key={entry.id} app={app} entry={entry} layer={index + 1}>
-              <Content {...settings} request={entry.request} links={externalApps} openApp={openApp} />
+              <Suspense fallback={<p role="status">Loading app…</p>}><Content {...settings} request={entry.request} openApp={openApp} openMusic={() => {
+                exitWindow('minimize', entry.id);
+                requestAnimationFrame(() => areaRef.current?.querySelector('.music-play, .music-compact-play')?.focus());
+              }} /></Suspense>
             </Window>
           );
         })}
@@ -333,7 +335,7 @@ function DesktopSurface({ onReturnToLogin, onRestart, headingRef, settings, musi
           />
         )}
       </div>
-      <Taskbar onReturnToLogin={onReturnToLogin} onRestart={onRestart} avatarSrc={settings.avatarSrc} />
+      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={settings.avatarSrc} />
     </main>
   );
 }
