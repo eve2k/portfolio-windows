@@ -1,17 +1,24 @@
 :root {
   font-family: 'Segoe UI', system-ui, sans-serif;
   color: #f8faff;
-  background: #151f49;
+  background: #25283d;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --panel-ink: #1d274b;
   --panel-muted: #4d587a;
   --accent: #4560cc;
+  --lock-wallpaper:
+    radial-gradient(ellipse at 67% 27%, rgb(240 160 119 / 36%), transparent 44%),
+    linear-gradient(170deg, #353448, #80575d 36%, #3a4055 61%, #1d293c 85%);
+  --sign-in-wallpaper:
+    radial-gradient(ellipse at 18% 39%, #667fc9, transparent 50%),
+    radial-gradient(ellipse at 73% 37%, #516de1, transparent 46%),
+    linear-gradient(145deg, #283d99 12%, #344cba 58%, #20264b);
   --desktop-wallpaper:
-    radial-gradient(ellipse at 78% 34%, rgb(147 139 240 / 84%), transparent 46%),
-    radial-gradient(ellipse at 61% 80%, rgb(58 100 197 / 70%), transparent 49%),
-    linear-gradient(138deg, #101936 13%, #293d81 63%, #45347a);
+    radial-gradient(ellipse at 71% 75%, #7354af 0%, transparent 46%),
+    radial-gradient(ellipse at 49% 54%, #5f8ddb 12%, transparent 56%),
+    linear-gradient(142deg, #4f6892 10%, #a5bfdc 42%, #5069ab 81%);
 }
 
 *, *::before, *::after {
@@ -55,22 +62,115 @@ button, a {
 .workspace {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: #202d62;
-  background-image: var(--desktop-wallpaper);
-  background-position: center;
-  background-size: cover;
 }
 
 .screen {
   min-height: inherit;
+  background-position: center;
+  background-size: cover;
+}
+
+.lock-screen {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: clamp(3rem, 13vh, 10rem) 1rem 4rem;
+  overflow: hidden;
+  background-color: #343249;
+  background-image: var(--lock-wallpaper);
+}
+
+.lock-screen::before, .lock-screen::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 35%;
+  height: 29%;
+  pointer-events: none;
+}
+
+.lock-screen::before {
+  background: linear-gradient(180deg, #565468, #333a4b);
+  clip-path: polygon(0 56%, 15% 50%, 27% 46%, 40% 59%, 46% 49%, 55% 20%, 60% 25%, 67% 58%, 81% 73%, 100% 48%, 100% 100%, 0 100%);
+}
+
+.lock-screen::after {
+  bottom: 0;
+  height: 42%;
+  background: linear-gradient(177deg, #3a3f50, #252b3d 40%, #1d2436 80%);
+  clip-path: polygon(0 6%, 16% 9%, 37% 3%, 57% 5%, 69% 2%, 84% 7%, 100% 3%, 100% 100%, 0 100%);
+}
+
+.lock-clock {
+  justify-items: center;
+  gap: 0.65rem;
+  text-align: center;
+  text-shadow: 0 2px 16px rgb(28 23 40 / 42%);
+}
+
+.lock-clock .clock-time {
+  font-size: clamp(4.5rem, min(10vw, 24vh), 10.5rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.lock-clock .clock-date {
+  color: inherit;
+  font-size: clamp(1.0625rem, 2vw, 1.625rem);
+  white-space: normal;
+}
+
+.lock-button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  width: 100%;
+  padding: 1rem 1rem max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
+  border: 0;
+  background: transparent;
+}
+
+.lock-button span {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(240 241 253 / 24%);
+  border-radius: 0.5rem;
+  background: rgb(34 39 56 / 74%);
+  font-size: 0.9375rem;
+}
+
+.lock-button:hover span {
+  background: #222738;
+}
+
+.lock-button:focus-visible {
+  outline-offset: -4px;
 }
 
 .login-screen {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   padding: 2rem 1rem;
-  background: linear-gradient(180deg, rgb(14 20 47 / 40%), rgb(10 15 37 / 64%));
-  backdrop-filter: blur(22px);
+  overflow: hidden;
+  background-color: #2f3c81;
+}
+
+.login-screen::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.5rem;
+  background-image: linear-gradient(rgb(18 24 57 / 12%), rgb(13 18 49 / 42%)), var(--sign-in-wallpaper);
+  background-position: center;
+  background-size: cover;
+  filter: blur(18px);
 }
 
 .login-content {
@@ -104,18 +204,12 @@ button, a {
   color: #43518b;
 }
 
-.login-identity h1 {
+.login-content h1 {
   margin: 0;
   font-size: clamp(1.75rem, 5vw, 2.25rem);
   font-weight: 650;
   line-height: 1.15;
   letter-spacing: -0.025em;
-}
-
-.login-identity p {
-  margin: 0.35rem 0 0;
-  color: #ebeeff;
-  font-size: 0.9375rem;
 }
 
 .login-button {
@@ -138,6 +232,8 @@ button, a {
 .desktop-screen {
   display: flex;
   flex-direction: column;
+  background-color: #627ba4;
+  background-image: var(--desktop-wallpaper);
 }
 
 .desktop-content {
@@ -318,12 +414,15 @@ button, a {
 
 .clock {
   display: grid;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.taskbar-clock {
   grid-column: 3;
   justify-self: end;
   justify-items: end;
   gap: 0.15rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.15;
   white-space: nowrap;
 }
 
@@ -343,7 +442,7 @@ button, a {
   bottom: calc(100% + 0.75rem);
   left: 50%;
   transform: translateX(-50%);
-  width: min(30rem, calc(100vw - 1rem));
+  width: min(clamp(23rem, 35vw, 33rem), calc(100vw - 1rem));
   max-height: min(28rem, calc(100dvh - 4.5rem - env(safe-area-inset-bottom)));
   overflow: auto;
   border: 1px solid #f6f7ff;
@@ -354,8 +453,9 @@ button, a {
 
 .start-content {
   display: grid;
+  grid-template-rows: auto 1fr;
   gap: 1.125rem;
-  min-height: 15.5rem;
+  min-height: clamp(15.5rem, 42vh, 22rem);
   padding: 1.25rem 1.5rem;
 }
 
@@ -479,8 +579,8 @@ button, a {
 }
 
 @media (max-width: 38rem) {
-  .workspace {
-    background-position: 59% center;
+  .desktop-screen {
+    background-position: 57% center;
   }
 
   .desktop-content {

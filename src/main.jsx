@@ -9,6 +9,11 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 });
 const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' });
+const lockDateFormat = new Intl.DateTimeFormat('en-US', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+});
 
 function DesktopMark() {
   return (
@@ -34,24 +39,32 @@ function GitHubLink({ className, iconOnly = false }) {
   );
 }
 
+function LockScreen({ onContinue }) {
+  return (
+    <main className="screen lock-screen" aria-label="Lock screen">
+      <Clock lockScreen />
+      <button className="lock-button" onClick={onContinue} type="button">
+        <span>Continue to sign in</span>
+      </button>
+    </main>
+  );
+}
+
 function LoginScreen({ onLogin, loginRef }) {
   return (
     <main className="screen login-screen" aria-labelledby="login-title">
       <div className="login-content">
         <Avatar />
-        <div className="login-identity">
-          <h1 id="login-title">eve2k</h1>
-          <p>Personal portfolio</p>
-        </div>
+        <h1 id="login-title">eve2k</h1>
         <button className="login-button" onClick={onLogin} ref={loginRef} type="button">
-          Login
+          Sign in
         </button>
       </div>
     </main>
   );
 }
 
-function Clock() {
+function Clock({ lockScreen = false }) {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -65,9 +78,11 @@ function Clock() {
   }, []);
 
   return (
-    <time className="clock" dateTime={now.toISOString()}>
+    <time className={lockScreen ? 'clock lock-clock' : 'clock taskbar-clock'} dateTime={now.toISOString()}>
       <span className="clock-time">{timeFormat.format(now)}</span>
-      <span className="clock-date" lang="ja">{dateFormat.format(now)}</span>
+      <span className="clock-date" lang={lockScreen ? 'en' : 'ja'}>
+        {(lockScreen ? lockDateFormat : dateFormat).format(now)}
+      </span>
     </time>
   );
 }
@@ -161,7 +176,7 @@ function Taskbar({ onReturnToLogin }) {
             <div className="start-profile"><Avatar small /><span>eve2k</span></div>
             <button className="start-action" onClick={onReturnToLogin} type="button">
               <span className="power-icon" aria-hidden="true" />
-              Back to Login
+              Back to sign-in
             </button>
           </div>
         </div>
@@ -184,28 +199,28 @@ function Desktop({ onReturnToLogin, headingRef }) {
 }
 
 function App() {
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [screen, setScreen] = useState('lock');
   const loginRef = useRef(null);
   const headingRef = useRef(null);
   const shouldMoveFocus = useRef(false);
 
   useEffect(() => {
     if (!shouldMoveFocus.current) return;
-    const target = isDesktop ? headingRef.current : loginRef.current;
+    const target = screen === 'desktop' ? headingRef.current : loginRef.current;
     target?.focus();
     shouldMoveFocus.current = false;
-  }, [isDesktop]);
+  }, [screen]);
 
-  function changeScreen(showDesktop) {
+  function changeScreen(nextScreen) {
     shouldMoveFocus.current = true;
-    setIsDesktop(showDesktop);
+    setScreen(nextScreen);
   }
 
   return (
     <div className="workspace">
-      {isDesktop
-        ? <Desktop onReturnToLogin={() => changeScreen(false)} headingRef={headingRef} />
-        : <LoginScreen onLogin={() => changeScreen(true)} loginRef={loginRef} />}
+      {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
+      {screen === 'login' && <LoginScreen onLogin={() => changeScreen('desktop')} loginRef={loginRef} />}
+      {screen === 'desktop' && <Desktop onReturnToLogin={() => changeScreen('login')} headingRef={headingRef} />}
     </div>
   );
 }
