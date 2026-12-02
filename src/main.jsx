@@ -9,11 +9,6 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 });
 const dateFormat = new Intl.DateTimeFormat('ja-JP', { dateStyle: 'long' });
-const lockDateFormat = new Intl.DateTimeFormat('en-US', {
-  weekday: 'long',
-  month: 'long',
-  day: 'numeric',
-});
 
 function DesktopMark() {
   return (
@@ -80,9 +75,7 @@ function Clock({ lockScreen = false }) {
   return (
     <time className={lockScreen ? 'clock lock-clock' : 'clock taskbar-clock'} dateTime={now.toISOString()}>
       <span className="clock-time">{timeFormat.format(now)}</span>
-      <span className="clock-date" lang={lockScreen ? 'en' : 'ja'}>
-        {(lockScreen ? lockDateFormat : dateFormat).format(now)}
-      </span>
+      <span className="clock-date" lang="ja">{dateFormat.format(now)}</span>
     </time>
   );
 }
