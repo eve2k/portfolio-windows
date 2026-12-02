@@ -1,0 +1,31 @@
+:root {
+  --panel-ink: #321f26;
+  --panel-muted: #6c454f;
+  --panel-surface: #f8e9eb;
+  --panel-raised: #fff8f7;
+  --panel-footer: #f1dadd;
+  --panel-edge: #e6bdc4;
+  --panel-hover: #f2d2d9;
+  --accent: #a43d58;
+  --radius-small: .45rem;
+  --radius-medium: .75rem;
+  --radius-large: 1rem;
+  --space-small: .25rem;
+  --space-medium: .5rem;
+  --space-large: 1rem;
+  --shadow-window: 0 19px 65px rgb(29 8 18 / 60%);
+  --shadow-popover: 0 16px 50px rgb(37 12 22 / 42%);
+  --blur-panel: 28px;
+  --layer-window: 1;
+  --layer-taskbar: 2;
+  --layer-menu: 10;
+  --label-background: #321b25;
+}
+:root[data-theme="sakura"] {
+  --panel-ink: #382433; --panel-muted: #684156; --panel-surface: #fceaf3;
+  --panel-raised: #fff8fc; --panel-footer: #f4d9e9; --panel-edge: #d8abc4; --panel-hover: #edc3db;
+}
+:root[data-theme="midnight"] {
+  --panel-ink: #f1ecff; --panel-muted: #c7bfdf; --panel-surface: #272238;
+  --panel-raised: #302a43; --panel-footer: #211c30; --panel-edge: #655a7c; --panel-hover: #49405d;
+}

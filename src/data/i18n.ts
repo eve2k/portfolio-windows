@@ -1,0 +1,5 @@
+export const dictionary = {
+  en: { start: 'Start', search: 'Search apps', pinned: 'Pinned', results: 'Search results', restart: 'Restart', signout: 'Back to sign-in', skip: 'Skip', loading: 'Loading wallpaper…', calendar: 'Calendar', previous: 'Previous month', next: 'Next month', theme: 'Theme', projects: 'Projects', terminal: 'Terminal', about: 'About Me', skills: 'Skills', resume: 'Resume', contact: 'Contact', settings: 'Settings', wallpaper: 'Change wallpaper', refresh: 'Refresh', site: 'About this site' },
+  vi: { start: 'Bắt đầu', search: 'Tìm ứng dụng', pinned: 'Đã ghim', results: 'Kết quả tìm kiếm', restart: 'Khởi động lại', signout: 'Về màn hình đăng nhập', skip: 'Bỏ qua', loading: 'Đang tải hình nền…', calendar: 'Lịch', previous: 'Tháng trước', next: 'Tháng sau', theme: 'Giao diện', projects: 'Dự án', terminal: 'Dòng lệnh', about: 'Giới thiệu', skills: 'Kỹ năng', resume: 'Hồ sơ', contact: 'Liên hệ', settings: 'Cài đặt', wallpaper: 'Đổi hình nền', refresh: 'Làm mới', site: 'Về trang web này' },
+};
+export const browserLanguage = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';

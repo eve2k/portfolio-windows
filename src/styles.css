@@ -1,3 +1,4 @@
+@import './tokens.css';
 :root {
   font-family: 'Segoe UI', system-ui, sans-serif;
   color: #fff4ef;
@@ -5,14 +6,7 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --panel-ink: #321f26;
-  --panel-muted: #6c454f;
-  --panel-surface: #f8e9eb;
-  --panel-raised: #fff8f7;
-  --panel-footer: #f1dadd;
-  --panel-edge: #e6bdc4;
-  --panel-hover: #f2d2d9;
-  --accent: #a43d58;
+
 }
 
 *, *::before, *::after {
@@ -226,7 +220,7 @@ button, a {
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
   border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 0.45rem;
+  border-radius: var(--radius-small);
   background: rgb(255 227 231 / 16%);
   color: #fff;
   font-weight: 600;
@@ -245,6 +239,9 @@ button, a {
 .desktop-screen {
   display: flex;
   flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: linear-gradient(90deg, rgb(29 13 19 / 32%), transparent 45%);
   animation: desktop-reveal 360ms ease-out;
 }
@@ -252,13 +249,21 @@ button, a {
 .desktop-content {
   position: relative;
   isolation: isolate;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 1rem 0.875rem;
+}
+
+.desktop-shortcuts {
   display: grid;
   align-content: start;
-  justify-items: start;
-  grid-template-columns: 1fr;
   gap: 0.125rem;
-  flex: 1;
-  padding: 1rem 0.875rem;
+  width: max-content;
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  animation: desktop-reveal 190ms ease-out;
 }
 
 .shortcut, .start-app {
@@ -270,19 +275,28 @@ button, a {
   min-height: 5rem;
   padding: 0.45rem 0.25rem;
   border: 1px solid transparent;
-  border-radius: 0.45rem;
+  border-radius: var(--radius-small);
   color: inherit;
   text-decoration: none;
   font-size: 0.8125rem;
 }
 
-.about-shortcut, .about-app {
+.shortcut, .start-app {
   background: transparent;
 }
 
 .shortcut:hover, .shortcut:focus-visible {
   border-color: rgb(255 224 232 / 36%);
   background: rgb(255 205 218 / 17%);
+}
+
+.shortcut:focus-visible {
+  outline-offset: -3px;
+}
+
+.shortcut[data-selected='true'] {
+  border-color: #ffb8cd;
+  background: rgb(185 85 117 / 45%);
 }
 
 .shortcut-icon {
@@ -326,22 +340,24 @@ button, a {
 .shortcut .shortcut-label {
   padding: 0.1rem 0.3rem;
   border-radius: 0.25rem;
-  background: #321b25;
+  background: var(--label-background);
   color: #fff;
+  text-shadow: 0 1px 3px #160b10;
 }
 
 .taskbar {
   position: relative;
-  z-index: 2;
+  z-index: var(--layer-taskbar);
   display: grid;
+  flex: none;
   grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   min-height: 3.25rem;
   padding: 0.25rem 0.75rem calc(0.25rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--panel-edge);
-  background: rgb(249 224 228 / 92%);
+  background: var(--panel-footer);
   color: var(--panel-ink);
-  backdrop-filter: blur(28px) saturate(130%);
+  backdrop-filter: blur(var(--blur-panel)) saturate(130%);
   box-shadow: 0 -2px 16px rgb(43 12 23 / 15%);
 }
 
@@ -362,7 +378,7 @@ button, a {
   min-height: 2.75rem;
   padding: 0.45rem;
   border: 1px solid transparent;
-  border-radius: 0.45rem;
+  border-radius: var(--radius-small);
   background: transparent;
   color: inherit;
   text-decoration: none;
@@ -386,9 +402,9 @@ button, a {
   content: '';
   position: absolute;
   bottom: 0.1rem;
-  width: 0.45rem;
-  height: 0.16rem;
-  border-radius: 1rem;
+  width: 0.25rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-large);
   background: var(--panel-muted);
 }
 
@@ -398,7 +414,6 @@ button, a {
 }
 
 .running-app[aria-pressed='true']::after {
-  width: 0.9rem;
   background: var(--accent);
 }
 
@@ -492,12 +507,12 @@ button, a {
   left: 50%;
   transform: translateX(-50%);
   width: min(clamp(23rem, 35vw, 33rem), calc(100vw - 1rem));
-  max-height: min(28rem, calc(100dvh - 4.5rem - env(safe-area-inset-bottom)));
+  max-height: min(28rem, calc(100dvh - 7rem - env(safe-area-inset-bottom)));
   overflow: auto;
   border: 1px solid var(--panel-edge);
-  border-radius: 1rem;
+  border-radius: var(--radius-large);
   background: var(--panel-surface);
-  box-shadow: 0 16px 50px rgb(37 12 22 / 42%);
+  box-shadow: var(--shadow-popover);
 }
 
 .start-content {
@@ -563,10 +578,6 @@ button, a {
   background: var(--panel-hover);
 }
 
-.settings-app {
-  background: transparent;
-}
-
 .settings-app-icon {
   --settings-icon-size: 2rem;
   display: grid;
@@ -592,6 +603,13 @@ button, a {
 .start-footer, .start-profile, .start-action {
   display: flex;
   align-items: center;
+}
+
+.start-power {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0.15rem;
 }
 
 .start-footer {
@@ -668,13 +686,47 @@ button, a {
   background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px);
 }
 
-.about-shortcut .document-icon {
+.shortcut .document-icon {
   --document-size: 2.175rem;
   box-shadow: 0 5px 12px rgb(32 10 20 / 32%);
 }
 
 .taskbar .document-icon, .window-title .document-icon {
   --document-size: 1.075rem;
+}
+
+.projects-app-icon, .terminal-app-icon {
+  --app-icon-size: 2rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--app-icon-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-small);
+}
+
+.projects-app-icon {
+  background: #f4c4d1;
+  color: #7e3046;
+}
+
+.projects-app-icon::before {
+  content: '';
+  width: 65%;
+  aspect-ratio: 1.25;
+  background: currentColor;
+  clip-path: polygon(0 0, 42% 0, 54% 23%, 100% 23%, 100% 100%, 0 100%);
+}
+
+.terminal-app-icon {
+  background: #462634;
+  color: #ffe0e8;
+  font: 700 calc(var(--app-icon-size) * 0.53)/1 monospace;
+}
+
+.taskbar .projects-app-icon, .taskbar .terminal-app-icon,
+.window-title .projects-app-icon, .window-title .terminal-app-icon {
+  --app-icon-size: 1.25rem;
 }
 
 .desktop-window {
@@ -684,10 +736,35 @@ button, a {
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid var(--panel-edge);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-medium);
   background: var(--panel-raised);
   color: var(--panel-ink);
-  box-shadow: 0 19px 65px rgb(29 8 18 / 60%);
+  box-shadow: var(--shadow-window);
+}
+
+.desktop-window[data-state='open'] {
+  animation: window-enter var(--window-motion) ease-out;
+}
+
+.desktop-window[data-state='closing'] {
+  animation: window-exit var(--window-motion) ease-in forwards;
+}
+
+.desktop-window[data-state='minimizing'] {
+  transform-origin: center bottom;
+  animation: window-minimize var(--window-motion) ease-in forwards;
+}
+
+@keyframes window-enter {
+  from { opacity: 0; transform: translateY(0.5rem) scale(0.98); }
+}
+
+@keyframes window-exit {
+  to { opacity: 0; transform: translateY(0.35rem) scale(0.98); }
+}
+
+@keyframes window-minimize {
+  to { opacity: 0; transform: translateY(1.5rem) scale(0.9); }
 }
 
 .desktop-window[hidden] {
@@ -806,6 +883,63 @@ button, a {
   overscroll-behavior: contain;
 }
 
+.desktop-context {
+  position: absolute;
+  z-index: var(--layer-menu);
+  width: min(13rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 0.25rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: 0.6rem;
+  background: var(--panel-raised);
+  color: var(--panel-ink);
+  box-shadow: 0 10px 32px rgb(29 8 18 / 40%);
+}
+
+.desktop-context button {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  text-align: start;
+}
+
+.desktop-context button:hover, .desktop-context button:focus-visible {
+  background: var(--panel-hover);
+  outline-offset: -2px;
+}
+
+.terminal-session {
+  min-height: 100%;
+  padding: 1rem;
+  background: #2a1922;
+  color: #ffecf1;
+  font: 0.875rem/1.6 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.terminal-session p {
+  margin: 0 0 0.75rem;
+  color: #edbccc;
+}
+
+.terminal-session form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terminal-session input {
+  width: 100%;
+  height: 2rem;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+}
+
 .window-resize {
   position: absolute;
   touch-action: none;
@@ -899,7 +1033,7 @@ button, a {
   min-height: 2.5rem;
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--panel-edge);
-  border-radius: 0.45rem;
+  border-radius: var(--radius-small);
   background: var(--panel-surface);
   color: var(--panel-ink);
   font-size: 0.875rem;
@@ -924,7 +1058,7 @@ button, a {
 .settings-card {
   overflow: hidden;
   border: 1px solid var(--panel-edge);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-medium);
   background: var(--panel-raised);
 }
 
@@ -993,7 +1127,7 @@ button, a {
   min-height: 2.5rem;
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--panel-edge);
-  border-radius: 0.45rem;
+  border-radius: var(--radius-small);
   background: var(--panel-raised);
   color: var(--panel-ink);
   font-size: inherit;
@@ -1023,6 +1157,161 @@ button, a {
 .settings-button:disabled, .settings-file:has(input:disabled) {
   opacity: 0.6;
   cursor: progress;
+}
+
+.music-widget {
+  --music-highlight: #ffc0d0;
+  --music-muted: #e6bcc7;
+  position: absolute;
+  inset: 1rem 1rem auto auto;
+  display: grid;
+  gap: 0.4rem;
+  width: min(21rem, calc(100% - 6.25rem));
+  padding: 0.85rem;
+  border: 1px solid #784753;
+  border-radius: var(--radius-large);
+  color: #fff4ef;
+  color-scheme: dark;
+  background: linear-gradient(140deg, #3d2330, #271620 70%);
+  box-shadow: 0 12px 30px rgb(28 9 18 / 42%);
+}
+
+.music-widget-track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.music-widget-track img {
+  display: block;
+  border: 1px solid #94616f;
+  border-radius: 0.65rem;
+  object-fit: cover;
+}
+
+.music-widget h2 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.music-widget p {
+  margin: 0.15rem 0 0;
+  color: var(--music-muted);
+  font-size: 0.8125rem;
+}
+
+.music-transport {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 2.75rem));
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.music-transport button {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.music-transport button:hover,
+.music-repeat[aria-pressed='true'] {
+  background: #5f3546;
+  color: var(--music-highlight);
+}
+
+.music-transport .music-play {
+  background: var(--music-highlight);
+  color: #321f26;
+}
+
+.music-transport .music-play:hover {
+  background: #ffe0e8;
+}
+
+.music-play-icon, .music-pause-icon, .music-skip-icon {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.music-play-icon, .music-skip-icon::before {
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.music-pause-icon {
+  background: linear-gradient(to right, currentColor 35%, transparent 35% 65%, currentColor 65%);
+}
+
+.music-skip-icon {
+  position: relative;
+}
+
+.music-skip-icon::before, .music-skip-icon::after {
+  position: absolute;
+  inset: 0 0 auto auto;
+  height: 100%;
+  content: '';
+}
+
+.music-skip-icon::before {
+  inset-inline: 0 0.2rem;
+}
+
+.music-skip-icon::after {
+  width: 0.125rem;
+  background: currentColor;
+}
+
+.music-previous .music-skip-icon {
+  transform: scaleX(-1);
+}
+
+.music-repeat {
+  font-size: 1.25rem;
+}
+
+.music-progress, .music-volume {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--music-muted);
+  font-size: 0.75rem;
+}
+
+.music-progress {
+  grid-template-columns: minmax(2.15rem, auto) minmax(0, 1fr) minmax(2.15rem, auto);
+  font-variant-numeric: tabular-nums;
+}
+
+.music-progress span:last-child {
+  text-align: end;
+}
+
+.music-volume {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-top: 0.25rem;
+  border-top: 1px solid #66404f;
+}
+
+.music-widget input {
+  width: 100%;
+  min-height: 1.75rem;
+  margin: 0;
+  accent-color: var(--music-highlight);
+}
+
+@media (pointer: coarse) {
+  .music-widget input {
+    min-height: 2.75rem;
+  }
 }
 
 @keyframes appear {
@@ -1056,6 +1345,11 @@ button, a {
     padding: 0.625rem 0.375rem;
   }
 
+  .music-widget {
+    inset: 0.625rem 0.5rem auto auto;
+    padding: 0.65rem;
+  }
+
   .taskbar {
     min-height: 2.875rem;
     padding: 0.0625rem 0.375rem calc(0.0625rem + env(safe-area-inset-bottom));
@@ -1071,7 +1365,7 @@ button, a {
     min-height: 2.75rem;
     padding: 0.45rem;
     border-color: transparent;
-    border-radius: 0.45rem;
+    border-radius: var(--radius-small);
     background: transparent;
   }
 
@@ -1096,7 +1390,7 @@ button, a {
   }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 32rem) {
   .taskbar {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -1104,20 +1398,7 @@ button, a {
   .taskbar-center {
     grid-column: 1;
     justify-self: start;
-  }
-
-  .taskbar-button {
-    min-width: 2.5rem;
-  }
-
-  .search-button {
-    width: 2.5rem;
-  }
-
-  .taskbar.has-multiple-apps .taskbar-button {
-    width: 2.25rem;
-    min-width: 2.25rem;
-    padding-inline: 0.25rem;
+    flex-wrap: wrap;
   }
 
   .taskbar-clock {
@@ -1130,4 +1411,84 @@ button, a {
     animation: none !important;
     transition: none !important;
   }
+}
+
+.content-app { padding: 1.25rem; display: grid; gap: 1rem; }
+.content-app h2, .content-app h3, .content-app p { margin: 0; }
+.content-app label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.content-app button, .content-app select, #search-results button { font: inherit; color: inherit; padding: .5rem; border: 1px solid var(--panel-edge); border-radius: .4rem; background: var(--panel-raised); }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.project-card { border: 1px solid var(--panel-edge); border-radius: .6rem; overflow: hidden; padding: .6rem; }
+.project-card > button { display: grid; gap: .5rem; width: 100%; text-align: left; border: 0; }
+.project-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; }
+.content-chips { display: flex; flex-wrap: wrap; gap: .4rem; padding-block: .5rem; }
+.content-chips span { padding: .25rem .6rem; border-radius: var(--radius-large); background: var(--panel-hover); }
+.cv-preview { width: 100%; height: 28rem; border: 1px solid var(--panel-edge); }
+#search-results button { width: 100%; text-align: left; margin-block: .2rem; }
+#search-results [aria-selected="true"] { background: var(--panel-hover); }
+.taskbar { grid-template-columns: minmax(0, 1fr) auto; }
+.taskbar-center { grid-column: 1; justify-self: center; flex-wrap: wrap; }
+.taskbar-clock { grid-column: 2; }
+:root[data-animations="false"] *, :root[data-animations="false"] *::before, :root[data-animations="false"] *::after { animation: none !important; transition: none !important; }
+
+.music-widget { padding-top: 2rem; }
+.music-drag-handle { position: absolute; top: .2rem; left: .5rem; right: 2.5rem; cursor: move; touch-action: none; user-select: none; }
+.music-collapse { position: absolute; right: .25rem; top: .15rem; min-width: 2rem; min-height: 1.75rem; border: 0; border-radius: 50%; background: transparent; color: inherit; }
+.music-transport { grid-template-columns: repeat(5, minmax(0, 2.75rem)); }
+.music-transport [aria-pressed="true"] { background: #5f3546; color: var(--music-highlight); }
+.music-repeat[data-repeat="one"] { box-shadow: inset 0 0 0 2px var(--music-highlight); }
+.music-repeat[data-repeat="off"] { opacity: .65; }
+.music-volume button { border: 0; border-radius: .4rem; min-width: 2.75rem; min-height: 2.75rem; background: transparent; color: inherit; }
+.music-widget.is-collapsed { width: 5rem; height: 6.5rem; padding: 1.5rem .4rem .4rem; border-radius: 2.5rem; }
+.music-compact-play { position: relative; padding: 0; width: 4rem; height: 4rem; border: 0; border-radius: 50%; overflow: hidden; }
+.music-compact-play img { width: 100%; height: 100%; object-fit: cover; }
+.music-compact-play span { position: absolute; inset: 0; display: grid; place-items: center; background: #210e2280; color: white; }
+.music-widget[data-hidden-tab="true"], .music-widget[data-hidden-tab="true"] * { animation-play-state: paused !important; }
+
+.clock-container { grid-column: 2; justify-self: end; }
+.clock-trigger { border: 0; border-radius: var(--radius-small); padding: var(--space-medium); color: var(--panel-ink); background: transparent; }
+.calendar-panel { position: absolute; z-index: var(--layer-menu); right: .5rem; bottom: calc(100% + .5rem); width: min(20rem, calc(100vw - 1rem)); padding: var(--space-large); border-radius: var(--radius-large); border: 1px solid var(--panel-edge); background: var(--panel-raised); color: var(--panel-ink); box-shadow: var(--shadow-popover); }
+.calendar-panel header { display: flex; align-items: center; justify-content: space-between; }
+.calendar-panel h2 { font-size: 1rem; }
+.calendar-panel button { min-width: 2.75rem; min-height: 2.75rem; background: transparent; color: inherit; border: 0; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: .15rem; }
+.calendar-grid > * { padding-block: .4rem; font-size: .8125rem; }
+.calendar-grid [aria-current="date"] { background: var(--accent); color: #fff; border-radius: var(--radius-small); }
+.shortcut { transition: transform 160ms ease, background 160ms ease; }
+.shortcut:hover { transform: translateY(-3px); }
+.running-app { animation: taskbar-open 190ms ease-out; }
+@keyframes taskbar-open { 50% { transform: translateY(-4px); } }
+.lock-clock .clock-date { color: #fff; background: var(--label-background); padding: .25rem .6rem; border-radius: var(--radius-small); }
+.start-power select { background: var(--panel-raised); color: var(--panel-ink); border: 1px solid var(--panel-edge); border-radius: var(--radius-small); }
+
+/* Music widget polish */
+.music-widget { padding-top: 2.75rem; }
+.music-drag-handle { top: .25rem; left: .5rem; right: 2.75rem; min-height: 32px; display: grid; align-items: center; cursor: grab; }
+.music-widget[data-dragging="true"] .music-drag-handle { cursor: grabbing; }
+.music-collapse { top: .25rem; right: .25rem; width: 32px; height: 32px; min-height: 32px; z-index: 2; }
+.music-repeat, .music-shuffle { position: relative; }
+.music-transport .music-repeat, .music-transport .music-shuffle { background: transparent; box-shadow: none; opacity: 1; }
+.music-transport .music-repeat[aria-pressed="true"], .music-transport .music-shuffle[aria-pressed="true"] { background: transparent; color: var(--music-highlight); }
+.music-repeat[aria-pressed="true"]::after, .music-shuffle[aria-pressed="true"]::after { content: ''; position: absolute; bottom: 2px; left: calc(50% - 2px); width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
+.music-one-badge { position: absolute; top: 11px; left: calc(50% - 4px); width: 8px; font-size: 9px; line-height: 12px; background: #271620; color: inherit; }
+.music-sliders { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; align-items: center; gap: 0 .5rem; }
+.music-sliders .music-progress, .music-sliders .music-volume { display: contents; }
+.music-progress > span:first-child { grid-column: 1; }
+.music-progress > input, .music-volume > input { grid-column: 2; }
+.music-progress > span:last-child { grid-column: 3; }
+.music-volume > button { grid-column: 1; }
+.music-widget.is-collapsed { width: 7rem; height: 7rem; padding: 0; border-radius: 50%; display: grid; place-items: center; overflow: visible; }
+.music-widget.is-collapsed .music-drag-handle { left: 1rem; right: 2.5rem; top: 0; }
+.music-widget.is-collapsed .music-collapse { right: 0; top: 0; background: #271620; }
+.music-compact-play { width: 4rem; height: 4rem; overflow: visible; background: transparent; }
+.music-compact-play img { border-radius: 50%; }
+.music-compact-play .music-compact-symbol { inset: 25%; border-radius: 50%; background: rgb(0 0 0 / 65%); }
+.music-progress-ring { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); transform: rotate(-90deg); pointer-events: none; fill: none; stroke: rgb(255 255 255 / 25%); stroke-width: 2; }
+.music-progress-ring circle:last-child { stroke: var(--music-highlight); }
+@media (pointer: coarse) {
+  .music-drag-handle { min-height: 44px; }
+  .music-collapse { width: 44px; height: 44px; }
+  .music-widget:not(.is-collapsed) { padding-top: 3.5rem; }
+  .music-widget.is-collapsed { width: 9rem; height: 9rem; }
+  .music-widget.is-collapsed .music-drag-handle { right: 3rem; }
 }
