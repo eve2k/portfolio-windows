@@ -20,14 +20,28 @@ function DesktopMark() {
   );
 }
 
+function Avatar({ small = false }) {
+  return <div className={small ? 'avatar avatar-small' : 'avatar'} aria-hidden="true">e<span>.</span></div>;
+}
+
+function GitHubLink({ className, iconOnly = false }) {
+  return (
+    <a className={className} href={githubProfile} target="_blank" rel="noopener noreferrer" title={iconOnly ? 'GitHub' : undefined}>
+      <span className="github-icon" aria-hidden="true"><img src="/github-mark.png" alt="" width="64" height="64" /></span>
+      <span className={iconOnly ? 'sr-only' : 'github-label'}>GitHub</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 function LoginScreen({ onLogin, loginRef }) {
   return (
     <main className="screen login-screen" aria-labelledby="login-title">
-      <div className="login-card">
-        <div className="avatar" aria-hidden="true">e<span>.</span></div>
+      <div className="login-content">
+        <Avatar />
         <div className="login-identity">
-          <p>Personal portfolio</p>
           <h1 id="login-title">eve2k</h1>
+          <p>Personal portfolio</p>
         </div>
         <button className="login-button" onClick={onLogin} ref={loginRef} type="button">
           Login
@@ -58,16 +72,22 @@ function Clock() {
   );
 }
 
-function Start({ onReturnToLogin }) {
+function Taskbar({ onReturnToLogin }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const containerRef = useRef(null);
-  const buttonRef = useRef(null);
-  const actionRef = useRef(null);
+  const triggerRef = useRef(null);
+  const searchButtonRef = useRef(null);
+  const searchRef = useRef(null);
+  const panelRef = useRef(null);
+  const filter = query.trim().toLowerCase();
+  const matchesGitHub = ['github', 'eve2k', 'profile'].some((term) => term.includes(filter));
 
   useEffect(() => {
     if (!isOpen) return;
 
-    actionRef.current?.focus();
+    const target = triggerRef.current === searchButtonRef.current ? searchRef.current : panelRef.current;
+    target?.focus();
     function handleOutsidePointer(event) {
       if (!containerRef.current?.contains(event.target)) setIsOpen(false);
     }
@@ -79,37 +99,74 @@ function Start({ onReturnToLogin }) {
   function handleKeyDown(event) {
     if (!isOpen || event.key !== 'Escape') return;
     event.preventDefault();
-    buttonRef.current?.focus();
+    triggerRef.current?.focus();
     setIsOpen(false);
   }
 
+  function openPanel(event) {
+    triggerRef.current = event.currentTarget;
+    if (isOpen) {
+      searchRef.current?.focus();
+      return;
+    }
+    setQuery('');
+    setIsOpen(true);
+  }
+
   function handleBlur(event) {
-    if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
   }
 
   return (
-    <div className="start" ref={containerRef} onBlur={handleBlur} onKeyDown={handleKeyDown}>
-      <button
-        aria-controls="start-panel"
-        aria-expanded={isOpen}
-        className="start-button"
-        onClick={() => setIsOpen(!isOpen)}
-        ref={buttonRef}
-        type="button"
-      >
-        <DesktopMark />
-        <span>Start</span>
-      </button>
-      <div className="start-panel" id="start-panel" hidden={!isOpen}>
-        <div className="start-profile">
-          <div className="avatar avatar-small" aria-hidden="true">e<span>.</span></div>
-          <span>eve2k</span>
-        </div>
-        <button className="start-action" onClick={onReturnToLogin} ref={actionRef} type="button">
-          <span className="power-icon" aria-hidden="true" />
-          Back to Login
+    <div className="taskbar" role="group" aria-label="Taskbar">
+      <div className="taskbar-center" ref={containerRef} onBlur={handleBlur} onKeyDown={handleKeyDown}>
+        <button
+          aria-label="Start"
+          aria-controls="start-panel"
+          aria-expanded={isOpen}
+          className="taskbar-button start-button"
+          onClick={isOpen ? () => setIsOpen(false) : openPanel}
+          title="Start"
+          type="button"
+        >
+          <DesktopMark />
         </button>
+        <button
+          aria-label="Search"
+          aria-controls="start-panel"
+          aria-expanded={isOpen}
+          className="taskbar-button search-button"
+          onClick={openPanel}
+          ref={searchButtonRef}
+          type="button"
+        >
+          <span className="search-icon" aria-hidden="true" />
+          <span className="search-button-label">Search</span>
+        </button>
+        <GitHubLink className="taskbar-button taskbar-shortcut" iconOnly />
+
+        <div className="start-panel" id="start-panel" role="region" aria-label="Start panel" ref={panelRef} tabIndex={-1} hidden={!isOpen}>
+          <div className="start-content">
+            <label className="start-search">
+              <span className="search-icon" aria-hidden="true" />
+              <span className="sr-only">Search shortcuts</span>
+              <input ref={searchRef} type="search" value={query} placeholder="Search shortcuts" onChange={(event) => setQuery(event.target.value)} />
+            </label>
+            <section className="start-apps" aria-labelledby="start-apps-title">
+              <h2 id="start-apps-title">{filter ? 'Search results' : 'Pinned'}</h2>
+              {matchesGitHub ? <GitHubLink className="start-app" /> : <p role="status">No shortcuts found.</p>}
+            </section>
+          </div>
+          <div className="start-footer">
+            <div className="start-profile"><Avatar small /><span>eve2k</span></div>
+            <button className="start-action" onClick={onReturnToLogin} type="button">
+              <span className="power-icon" aria-hidden="true" />
+              Back to Login
+            </button>
+          </div>
+        </div>
       </div>
+      <Clock />
     </div>
   );
 }
@@ -119,17 +176,9 @@ function Desktop({ onReturnToLogin, headingRef }) {
     <main className="screen desktop-screen" aria-labelledby="desktop-title">
       <div className="desktop-content">
         <h1 className="sr-only" id="desktop-title" ref={headingRef} tabIndex={-1}>eve2k’s desktop</h1>
-        <a className="shortcut" href={githubProfile} target="_blank" rel="noopener noreferrer">
-          <span className="shortcut-icon" aria-hidden="true">&gt;_</span>
-          <span className="shortcut-label">GitHub</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <GitHubLink className="shortcut" />
       </div>
-
-      <div className="taskbar" role="group" aria-label="Taskbar">
-        <Start onReturnToLogin={onReturnToLogin} />
-        <Clock />
-      </div>
+      <Taskbar onReturnToLogin={onReturnToLogin} />
     </main>
   );
 }
