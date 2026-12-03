@@ -435,9 +435,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796291042.7702227,
-    "seen": 1796291083.1580544,
-    "ast_hash": "23740e69217b4070aa6b368e325754f8",
+    "mtime": 1796306166.2149332,
+    "seen": 1796306191.5676706,
+    "ast_hash": "b65f0bfd45d283ef5d144b797778ebc9",
     "semantic_hash": ""
   },
   "index.html": {
@@ -573,9 +573,9 @@
     "semantic_hash": ""
   },
   "scripts/check-api.mjs": {
-    "mtime": 1796291010.6180093,
-    "seen": 1796291083.1579807,
-    "ast_hash": "b98eec8fad0a9df23cc066c49f895e59",
+    "mtime": 1796306166.2149332,
+    "seen": 1796306191.567608,
+    "ast_hash": "d9e9d90563ec4686f7d78d12bbbfb454",
     "semantic_hash": ""
   },
   "shared/game-profile.ts": {

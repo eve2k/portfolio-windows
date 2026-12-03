@@ -62,7 +62,7 @@ The ZZZ adapter uses the documented [Enka showcase format and catalogue](https:/
 
 Run `npm run build`, `npm test` (Vitest), `npm run check:api`, and `git diff --check`. There is no configured lint command.
 
-`npm run check:api` transpiles the API and shared TypeScript without bundling, then runs the emitted handler in Node ESM with synthetic Enka data. It checks that imports resolve and the response has no upstream identifiers. Use explicit `.js` extensions on relative imports in `api/` and its shared dependencies, including when the source file is `.ts`.
+`npm run check:api` transpiles the API and shared TypeScript without bundling, then runs the emitted handler in Node ESM with synthetic Enka data. It verifies that imports resolve, the response excludes upstream identifiers, and a missing adapter returns `{ "fallback": true }`. Use explicit `.js` extensions on relative imports in `api/` and its shared dependencies, including when the source file is `.ts`.
 
 For reproducible Lighthouse reports, run the production preview then:
 

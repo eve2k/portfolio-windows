@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -53,7 +54,24 @@ try {
   assert.equal(profile.characters[0].name, 'Sample Agent');
   assert.ok(!/"uid"\s*:/i.test(body) && !body.includes(fakeAccount) && !body.includes('FAKE-'),
     'The response includes an upstream identifier');
-  console.log('API check passed: Node ESM loaded the handler and the response passed the privacy check.');
+
+  // Use a fresh Node process so the successful import above cannot cache the adapter.
+  await unlink(join(output, 'api/_lib/zzz.js'));
+  execFileSync(process.execPath, ['--input-type=module', '-e', `
+    import assert from 'node:assert/strict';
+
+    const { default: handler } = await import(process.argv[1]);
+    let upstreamCalled = false;
+    globalThis.fetch = () => {
+      upstreamCalled = true;
+      throw new Error('Unexpected upstream request');
+    };
+    const response = await handler.fetch(new Request(process.argv[2]));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { fallback: true });
+    assert.equal(upstreamCalled, false);
+  `, pathToFileURL(join(output, 'api/games/[game].js')).href, request.url], { stdio: 'inherit' });
+  console.log('API check passed: Node ESM loaded the handler, filtered private data, and returned a safe fallback when the adapter was missing.');
 } finally {
   await rm(output, { recursive: true, force: true });
 }
