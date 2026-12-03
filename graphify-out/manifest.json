@@ -435,15 +435,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796308995.9145176,
-    "seen": 1796309662.7515926,
-    "ast_hash": "6774dbbb125bad0a68e3ba2da7bd1690",
+    "mtime": 1796314019.095404,
+    "seen": 1796315045.4796693,
+    "ast_hash": "3a7fc6e5a273b449e367065d7566539e",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796215848.916417,
-    "seen": 1796275786.1283956,
-    "ast_hash": "a43bcefdde68067a890388ff95c73b61",
+    "mtime": 1796313586.3701193,
+    "seen": 1796315045.4796705,
+    "ast_hash": "26a08214d65f8d7f919da8626659c4d2",
     "semantic_hash": ""
   },
   "specs/001-visual-foundation/plan.md": {
@@ -615,9 +615,9 @@
     "semantic_hash": ""
   },
   "src/apps/games/zzz/zzz-theme.css": {
-    "mtime": 1796312251.3561103,
-    "seen": 1796312308.760499,
-    "ast_hash": "d2d459113a6cf1512141b029e826edd8",
+    "mtime": 1796315021.8136973,
+    "seen": 1796315045.4796007,
+    "ast_hash": "4827126576181018001e81fcdb7be5e5",
     "semantic_hash": ""
   },
   "src/data/games.ts": {
@@ -681,9 +681,9 @@
     "semantic_hash": ""
   },
   "src/apps/games/zzz/zzz-window.css": {
-    "mtime": 1796312251.3551104,
-    "seen": 1796312308.760501,
-    "ast_hash": "78aaa5dea269caab43143cf763da8ecf",
+    "mtime": 1796315021.8126972,
+    "seen": 1796315045.479602,
+    "ast_hash": "124f861368b32de8a0383765ba5cd676",
     "semantic_hash": ""
   },
   "package-lock.json": {
