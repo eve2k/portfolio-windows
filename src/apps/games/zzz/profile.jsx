@@ -19,7 +19,7 @@ function Overview({ game, profile, text, language }) {
       </div>
       <div className="zzz-pass-body">
         <span>{text.profile}</span>
-        <h3>{game.showNickname ? profile.displayName : game.name}</h3>
+        <h3>{game.publicInGameName ?? (game.showNickname ? profile.displayName : game.name)}</h3>
         <p>{title || text.noTitle}</p>
         {game.showStatusMessage && profile.statusMessage && <p className="zzz-signature">{profile.statusMessage}</p>}
       </div>

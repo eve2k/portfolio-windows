@@ -609,9 +609,9 @@
     "semantic_hash": ""
   },
   "src/apps/games/zzz/profile.jsx": {
-    "mtime": 1796308124.7867937,
-    "seen": 1796308133.2399528,
-    "ast_hash": "4d14f49a46509c6103d3634af77a9a8a",
+    "mtime": 1796308948.2260997,
+    "seen": 1796308953.7694523,
+    "ast_hash": "cc187c1112d696da5d864bfb053009af",
     "semantic_hash": ""
   },
   "src/apps/games/zzz/zzz-theme.css": {
@@ -621,9 +621,9 @@
     "semantic_hash": ""
   },
   "src/data/games.ts": {
-    "mtime": 1796307697.8548684,
-    "seen": 1796308091.6400907,
-    "ast_hash": "c7cce8c4fa0ee8e1e4759e4293567b5c",
+    "mtime": 1796308948.2260997,
+    "seen": 1796308953.769464,
+    "ast_hash": "a852275bb52e88bddd4f71e9be1845de",
     "semantic_hash": ""
   },
   "tests/zzz-discs.test.ts": {
