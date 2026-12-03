@@ -1,0 +1,47 @@
+.zzz-theme,
+#games-window {
+  --zzz-base: #111410;
+  --zzz-panel: #222720;
+  --zzz-edge: #545d4e;
+  --zzz-ink: #f5f7ed;
+  --zzz-muted: #c0c8b7;
+  --zzz-lime: #d9fa57;
+  --zzz-focus: #a5eaff;
+  --zzz-data: ui-monospace, "Cascadia Mono", monospace;
+}
+
+#games-window {
+  border-color: var(--zzz-edge);
+  color: var(--zzz-ink);
+  outline-color: var(--zzz-focus);
+}
+
+#games-window :is(.window-titlebar, .window-content) { background: var(--zzz-base); }
+
+#games-window .window-titlebar {
+  border-bottom-color: var(--zzz-edge);
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #0004 3px 4px), var(--zzz-panel);
+  box-shadow: inset 0 2px var(--zzz-edge);
+  color: var(--zzz-muted);
+  backdrop-filter: none;
+}
+
+#games-window[data-active="true"] .window-titlebar {
+  box-shadow: inset 0 2px var(--zzz-lime);
+  color: var(--zzz-ink);
+}
+
+#games-window .window-title { font-family: var(--zzz-data); }
+#games-window .window-titlebar button { color: inherit; }
+#games-window .window-titlebar button:focus-visible {
+  outline: 2px solid var(--zzz-focus);
+  outline-offset: -3px;
+}
+#games-window .window-titlebar button:hover {
+  background: var(--zzz-lime);
+  color: var(--zzz-base);
+}
+#games-window .window-titlebar .window-close:hover {
+  background: #ff9b83;
+  color: var(--zzz-base);
+}

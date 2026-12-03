@@ -164,15 +164,15 @@ function Agents({ characters, source, text, language }) {
             }
             setSelection({ id: item.id, source });
           }}>
-            <span className="zzz-initial" aria-hidden="true">
-              {art ? <img src={`/images/zzz/${item.agentId}.webp`} alt="" loading="lazy" decoding="async"
-                width={art.width} height={art.height} /> : name.match(/\p{L}/u)?.[0] || index + 1}
+            <span className="zzz-agent-portrait">
+              {art ? <img src={`/images/zzz/${item.agentId}-portrait.webp`} alt="" loading="lazy" decoding="async"
+                width="192" height="192" /> : <span aria-hidden="true">{name.match(/\p{L}/u)?.[0] || index + 1}</span>}
+              {item.rarity && <span className="zzz-agent-rank" data-rank={item.rarity} role="img"
+                aria-label={`${text.rarity} ${item.rarity}`}>{item.rarity}</span>}
             </span>
-            <strong>{name}</strong>
-            <span className="zzz-agent-meta">
+            <span className="zzz-agent-caption">
+              <strong>{name}</strong>
               <span>{text.level} {item.level ?? '—'}</span>
-              {item.rank != null && <span>Mindscape {item.rank}</span>}
-              {item.rarity && <span className="zzz-rarity" aria-label={`${text.rarity} ${item.rarity}`}>{item.rarity}</span>}
             </span>
           </button>
         </li>;

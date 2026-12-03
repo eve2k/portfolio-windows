@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppIcon } from './apps/app-icon';
 import { useWindowManager } from './window-manager';
 import { frameLimits, moveFrame, windowMotionMs } from './window-state';
+import './apps/games/zzz/zzz-window.css';
 
 const resizeEdges = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 

@@ -10,15 +10,8 @@ export function TerminalIcon() {
   return <span className="terminal-app-icon" aria-hidden="true">›_</span>;
 }
 
-export function GamesIcon() {
-  return (
-    <svg className="games-app-icon" viewBox="0 0 28 24" width="28" height="24" fill="none" aria-hidden="true">
-      <path d="M8 5h12c3 0 4.5 2 5 5l1 6c.5 3-2.5 4.5-4.5 2.5L18 15H10l-3.5 3.5C4.5 20.5 1.5 19 2 16l1-6c.5-3 2-5 5-5Z" fill="currentColor" />
-      <path d="M9 8v5m-2.5-2.5h5" stroke="var(--panel-raised)" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="19" cy="9" r="1.1" fill="var(--panel-raised)" />
-      <circle cx="21.5" cy="11.5" r="1.1" fill="var(--panel-raised)" />
-    </svg>
-  );
+export function ZzzIcon() {
+  return <img className="zzz-app-icon" src="/icons/zenless-zone-zero.webp" alt="" width="128" height="128" />;
 }
 
 export function AppIcon({ icon: Icon }) {

@@ -1,14 +1,6 @@
 .zzz-theme {
-  --zzz-base: #111410;
-  --zzz-panel: #222720;
-  --zzz-edge: #545d4e;
-  --zzz-ink: #f5f7ed;
-  --zzz-muted: #c0c8b7;
-  --zzz-lime: #d9fa57;
-  --zzz-focus: #a5eaff;
   --zzz-unit: .75rem;
   --zzz-display: "Arial Black", system-ui, sans-serif;
-  --zzz-data: ui-monospace, "Cascadia Mono", monospace;
   --zzz-cut: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
   min-height: 100%;
   display: flex;
@@ -156,15 +148,14 @@
 .zzz-theme .zzz-agents button {
   width: 100%;
   height: 100%;
-  min-height: 7rem;
   display: grid;
-  gap: .35rem;
-  align-content: start;
-  text-align: start;
-  padding: var(--zzz-unit);
+  grid-template-rows: auto 1fr;
+  text-align: center;
+  padding: 0;
   border: 1px solid var(--zzz-edge);
-  border-radius: 0;
-  background: var(--zzz-panel);
+  border-radius: .65rem;
+  overflow: hidden;
+  background: #10110f;
   color: var(--zzz-ink);
   font: inherit;
   cursor: pointer;
@@ -172,29 +163,50 @@
 .zzz-theme .zzz-agents button:hover { border-color: var(--zzz-lime); }
 .zzz-theme .zzz-agents button[aria-current="true"] {
   border-color: var(--zzz-lime);
-  box-shadow: inset 3px 0 var(--zzz-lime);
+  box-shadow: 0 0 0 1px var(--zzz-lime);
 }
 .zzz-theme .zzz-roster > .zzz-agents {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(8rem, 24cqi, 11rem);
+  grid-auto-columns: clamp(5.65rem, 23cqi, 7rem);
   grid-template-columns: none;
   overflow-x: auto;
   padding: .35rem .4rem .65rem;
   margin: 0 -.4rem var(--zzz-unit);
   scroll-padding-inline: .4rem;
 }
-.zzz-theme .zzz-agents button { min-height: 0; }
-.zzz-theme .zzz-initial {
-  width: 2.8rem;
-  height: 2.65rem;
+.zzz-theme .zzz-agent-portrait {
+  position: relative;
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
-  clip-path: var(--zzz-cut);
-  color: var(--zzz-base);
-  background: var(--zzz-lime);
-  font: italic 900 1.55rem / 1 var(--zzz-display);
+  overflow: hidden;
+  color: var(--zzz-ink);
+  background: repeating-linear-gradient(135deg, #ffffff0c 0 1px, transparent 1px 6px), radial-gradient(at 75% 15%, #536356, #242b28 75%);
+  font: italic 900 2rem / 1 var(--zzz-display);
 }
+.zzz-theme .zzz-agent-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.zzz-theme .zzz-agent-rank {
+  position: absolute;
+  inset: .25rem auto auto .24rem;
+  min-width: 1.4rem;
+  padding: .1rem .23rem;
+  border-radius: .2rem;
+  background: #10110f;
+  color: #e6f0cf;
+  text-shadow: 0 1px #000;
+  font: italic 900 1rem / 1 var(--zzz-display);
+}
+.zzz-theme .zzz-agent-rank[data-rank="S"] { color: #ffae44; }
+.zzz-theme .zzz-agent-rank[data-rank="A"] { color: #d9aaff; }
+.zzz-theme .zzz-agent-caption {
+  display: grid;
+  gap: .1rem;
+  align-content: center;
+  padding: .3rem .24rem .38rem;
+  font-size: .82rem;
+}
+.zzz-theme .zzz-agent-caption > span { color: var(--zzz-muted); font: .76rem / 1.3 var(--zzz-data); }
 .zzz-theme .zzz-agent-meta,
 .zzz-theme .zzz-disc-heading {
   display: flex;
@@ -204,14 +216,11 @@
   color: var(--zzz-muted);
   font: 650 .8rem / 1.4 var(--zzz-data);
 }
-.zzz-theme .zzz-rarity,
 .zzz-theme .zzz-disc-slot { color: var(--zzz-lime); }
 .zzz-theme .zzz-agent-detail h3 {
   margin: var(--zzz-unit) 0 .3rem;
   font: 900 clamp(1.35rem, 5cqi, 2.3rem) / 1.1 var(--zzz-display);
 }
-.zzz-theme .zzz-agents .zzz-initial { width: 100%; height: 3.15rem; }
-.zzz-theme .zzz-initial img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 20%; }
 .zzz-theme .zzz-agent-feature {
   display: grid;
   gap: var(--zzz-unit);
