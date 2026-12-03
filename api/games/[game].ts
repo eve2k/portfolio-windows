@@ -1,3 +1,5 @@
+declare const process: { env: Record<string, string | undefined> };
+
 const adapters = new Map([
   ['enka-zzz', async () => (await import('../_lib/zzz.js')).loadZzz],
 ]);
