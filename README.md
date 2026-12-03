@@ -43,24 +43,26 @@ Import this repository into Vercel, choose Vite and deploy. vercel.json sets the
 
 ## Games
 
-The desktop's **Games** app lists enabled games from `src/data/games.ts`. Each game shows its manual profile immediately and checks `/api/games/{game}` for a live showcase. If the server is unconfigured or a source is unavailable, the manual profile stays visible.
+The desktop's **Games** app and the Vercel function use the same game list in `shared/games.ts`. Each game shows its manual profile immediately and checks `/api/games/{game}` for a live showcase. If the server is unconfigured or a source is unavailable, the manual profile stays visible.
 
 - **Local:** copy `.env.example` to the ignored `.env.local`, set `ZZZ_UID` there, then run `vercel dev` from the project root. `npm run dev` only serves Vite; use it to preview the manual profile. Do not use a `VITE_` prefix for this setting.
 - **Vercel:** go to **Settings → Environment Variables**, add `ZZZ_UID` to the environment you deploy to, then **Redeploy**. Only the function reads the value. Do not commit it or put it in screenshots, test data, links, or logs.
-- **Manual profile:** edit `src/data/profiles/zzz.ts`. Replace the `[TÊN]` examples and set `updatedAt` to an ISO date if known. Use local keys such as `character-1`, never an account or item identifier. Everything in this file is public.
+- **Manual profile:** edit `shared/profiles/zzz.ts`. Replace the `[TÊN]` examples and set `updatedAt` to an ISO date if known. Use local keys such as `character-1`, never an account or item identifier. Everything in this file is public.
 
 The ZZZ adapter uses the documented [Enka showcase format and catalogue](https://github.com/EnkaNetwork/API-docs/blob/master/docs/zzz/api.md). It resolves public catalogue names and rarities server-side. A live profile describes the public showcase, not the full account roster. An unlisted name or rarity appears as unknown; derived combat stats are not calculated. The update time is when the portfolio fetched the showcase. Nicknames stay hidden unless `showNickname` is explicitly enabled for that game; signatures are never included.
 
 ### Add another game
 
 1. **Adapter:** add a file under `api/_lib/` and register it by key in `api/games/[game].ts`. Explicitly map only intended public fields into `GameProfile`, e.g. return `{ profile: { gameId: game.id, displayName: game.name, level, characters, updatedAt, source: 'api' }, ttl }`. Assign your own character keys rather than copying account or item keys.
-2. **Configuration:** add the game to `src/data/games.ts` with its adapter key, name, badge, accent, server environment variable name, and `enabled` flag. Games generates the tab automatically.
+2. **Configuration:** add the game to `shared/games.ts` with its adapter key, name, badge, accent, server environment variable name, and `enabled` flag. Games generates the tab automatically.
 3. **Environment variable:** add the server variable locally and on Vercel; leave its value blank in `.env.example`.
-4. **Fallback:** add a manual profile under `src/data/profiles/`, connect it in `games.ts`, and test that it stays visible when the source fails.
+4. **Fallback:** add a manual profile under `shared/profiles/`, connect it in `shared/games.ts`, and test that it stays visible when the source fails.
 
 ## Verification
 
-Run `npm run build`, `npm test` (Vitest), and `git diff --check`. There is no configured lint command.
+Run `npm run build`, `npm test` (Vitest), `npm run check:api`, and `git diff --check`. There is no configured lint command.
+
+`npm run check:api` transpiles the API and shared TypeScript without bundling, then runs the emitted handler in Node ESM with synthetic Enka data. It checks that imports resolve and the response has no upstream identifiers. Use explicit `.js` extensions on relative imports in `api/` and its shared dependencies, including when the source file is `.ts`.
 
 For reproducible Lighthouse reports, run the production preview then:
 
