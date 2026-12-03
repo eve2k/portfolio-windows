@@ -1,12 +1,14 @@
-import { DocumentIcon, SettingsIcon, TerminalIcon } from './app-icon';
+import { DocumentIcon, GamesIcon, SettingsIcon, TerminalIcon } from './app-icon';
 import { lazy } from 'react';
 const Notepad = lazy(() => import('./notepad'));
 const Terminal = lazy(() => import('./terminal'));
+const Games = lazy(() => import('./games'));
 const Settings = lazy(() => import('./portfolio-apps'));
 
 export const appRegistry = [
   { id: 'terminal', title: 'Terminal', kind: 'window', icon: TerminalIcon, component: Terminal, pinned: true },
   { id: 'notepad', title: 'Notepad', kind: 'window', icon: DocumentIcon, component: Notepad, pinned: true, size: { width: 760, height: 520 } },
+  { id: 'games', title: 'Games', kind: 'window', icon: GamesIcon, component: Games, pinned: true, size: { width: 860, height: 580 } },
   { id: 'github', title: 'GitHub', kind: 'link', icon: '/icons/github-mark.png', href: 'https://github.com/eve2k', pinned: true },
   { id: 'discord', title: 'Discord', kind: 'link', icon: '/icons/discord-mark.png', href: 'https://discord.gg/cGdxUmAC4', pinned: true },
   {
