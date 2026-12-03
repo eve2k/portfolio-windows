@@ -1,9 +1,9 @@
 # Graph Report - portfolio  (2026-12-03)
 
 ## Corpus Check
-- 66 files · ~61,583 words
+- 67 files · ~61,950 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 5 file(s) not represented in the graph (top: (none) 2, .example 1, .ico 1)
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 2, .example 1, .zip 1)
 
 ## Summary
 - 381 nodes · 762 edges · 14 communities (13 shown, 1 thin omitted)
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f14d272a`
+- Built from commit: `222a3e05`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,8 +43,8 @@
 10. `adaptZzz()` - 10 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Desktop()` --calls--> `WindowManager()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/window-manager.jsx
+- `LockScreen()` --calls--> `Clock()`  [EXTRACTED]
+  src/main.jsx → src/desktop-shell.jsx
 - `launch()` --calls--> `openApp()`  [EXTRACTED]
   src/desktop-shell.jsx → src/window-manager.jsx
 - `DesktopSurface()` --calls--> `MusicPlayer()`  [EXTRACTED]
@@ -93,7 +93,7 @@ Nodes (23): dependencies, react@^19.3.1, react-dom@^19.3.1, devDependencies, vit
 
 ### Community 8 - "profile.jsx"
 Cohesion: 0.13
-Nodes (19): GamePanel(), Games(), Tabs(), themes, discSetEffects(), discSlots, AgentDetail(), Agents() (+11 more)
+Nodes (18): GamePanel(), Games(), Tabs(), themes, discSetEffects(), discSlots, AgentDetail(), Agents() (+10 more)
 
 ### Community 9 - "MusicPlayer"
 Cohesion: 0.21

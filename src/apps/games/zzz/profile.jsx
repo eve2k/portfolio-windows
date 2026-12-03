@@ -1,15 +1,11 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { Tabs } from '../tabs';
 import { discSetEffects, discSlots } from './discs';
+import splashArt from './splash-art.json';
 import { StatIcon } from './stat-icon';
 import './zzz-theme.css';
 
 const sections = ['overview', 'characters'];
-const splashArt = {
-  1211: { width: 812, height: 800 },
-  1261: { width: 426, height: 800 },
-  1551: { width: 847, height: 800 },
-};
 
 function localized(item, language) {
   return (language === 'vi' && item.nameVi) || item.name;
