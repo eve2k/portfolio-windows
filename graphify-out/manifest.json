@@ -121,9 +121,9 @@
     "semantic_hash": "10b5be694d8f9088906440cca5bfd456"
   },
   "src/apps/app-icon.jsx": {
-    "mtime": 1796307471.705649,
-    "seen": 1796308091.6400597,
-    "ast_hash": "5b73e29ec64c80ca96aedfb87b9698a0",
+    "mtime": 1796312207.1598787,
+    "seen": 1796312218.9857364,
+    "ast_hash": "aab8595ee19e6cd18f1049ac2537fb7a",
     "semantic_hash": ""
   },
   "src/apps/notepad-state.js": {
@@ -145,9 +145,9 @@
     "semantic_hash": "b94413e29517c320562e6971542ff894"
   },
   "src/apps/registry.ts": {
-    "mtime": 1796307471.705649,
-    "seen": 1796308091.6400795,
-    "ast_hash": "f37faf149c6bfcd37e0414cba7a1673f",
+    "mtime": 1796312207.1598787,
+    "seen": 1796312218.9857485,
+    "ast_hash": "81b101656586dfb4e09e61bbf9b80409",
     "semantic_hash": ""
   },
   "src/apps/terminal-files.js": {
@@ -175,9 +175,9 @@
     "semantic_hash": "004a9bb324b92f8b5a79b6ee42556ac3"
   },
   "src/data/i18n.ts": {
-    "mtime": 1796309598.0382462,
-    "seen": 1796309662.751543,
-    "ast_hash": "7906c14b8ad824ada72b02d9d3188d3c",
+    "mtime": 1796312207.1598787,
+    "seen": 1796312218.9857547,
+    "ast_hash": "43a677849b3c8dd36873a41f01853572",
     "semantic_hash": ""
   },
   "src/data/notes.js": {
@@ -217,10 +217,10 @@
     "semantic_hash": "fbc861d15b78ec1575de9b7e493792a9"
   },
   "src/desktop-window.jsx": {
-    "mtime": 1796209902.3935397,
-    "seen": 1796275666.3407338,
-    "ast_hash": "2be8eae008fe01b2586412e8d79dd099",
-    "semantic_hash": "2be8eae008fe01b2586412e8d79dd099"
+    "mtime": 1796312251.3561103,
+    "seen": 1796312308.7605252,
+    "ast_hash": "76612e219cd15e8bf9bf12e83346c8fe",
+    "semantic_hash": ""
   },
   "src/main.jsx": {
     "mtime": 1796215710.080782,
@@ -260,9 +260,9 @@
     "semantic_hash": "e8f9026dedaf631f1ddc9e8a0f86f201"
   },
   "src/styles.css": {
-    "mtime": 1796308995.9171808,
-    "seen": 1796309662.751558,
-    "ast_hash": "cd40345a8dc2be9e7da846f4c692e89e",
+    "mtime": 1796312207.1598787,
+    "seen": 1796312218.985769,
+    "ast_hash": "6d2378db0711a325c97701e1b08a5553",
     "semantic_hash": ""
   },
   "src/tokens.css": {
@@ -609,15 +609,15 @@
     "semantic_hash": ""
   },
   "src/apps/games/zzz/profile.jsx": {
-    "mtime": 1796310393.9353554,
-    "seen": 1796310397.5325718,
-    "ast_hash": "8066f132e0c6a193efa06f27ddcee556",
+    "mtime": 1796312017.0088818,
+    "seen": 1796312039.774939,
+    "ast_hash": "25b7c9a14664018eb9824310dd8ff3fb",
     "semantic_hash": ""
   },
   "src/apps/games/zzz/zzz-theme.css": {
-    "mtime": 1796310359.472173,
-    "seen": 1796310397.5325754,
-    "ast_hash": "5db6e60e936c9852a6ed01e1207808ad",
+    "mtime": 1796312251.3561103,
+    "seen": 1796312308.760499,
+    "ast_hash": "d2d459113a6cf1512141b029e826edd8",
     "semantic_hash": ""
   },
   "src/data/games.ts": {
@@ -654,6 +654,36 @@
     "mtime": 1796310341.6320784,
     "seen": 1796310397.5325737,
     "ast_hash": "0bf6dc4908c592fc46812e65fbc740bb",
+    "semantic_hash": ""
+  },
+  "public/images/zzz/1211-portrait.webp": {
+    "mtime": 1796311970.5186381,
+    "seen": 1796312039.7750366,
+    "ast_hash": "8362ca27055671028856a61d0f211c86",
+    "semantic_hash": ""
+  },
+  "public/images/zzz/1261-portrait.webp": {
+    "mtime": 1796311971.232642,
+    "seen": 1796312039.7750394,
+    "ast_hash": "97b6d16b4125b232e4866890fe890529",
+    "semantic_hash": ""
+  },
+  "public/images/zzz/1551-portrait.webp": {
+    "mtime": 1796311971.9096456,
+    "seen": 1796312039.7750418,
+    "ast_hash": "4889d22cece22904d917841a91749d2f",
+    "semantic_hash": ""
+  },
+  "public/icons/zenless-zone-zero.webp": {
+    "mtime": 1796312182.0157468,
+    "seen": 1796312218.9858117,
+    "ast_hash": "0639b18c9798d5bf1f036c3acfdea287",
+    "semantic_hash": ""
+  },
+  "src/apps/games/zzz/zzz-window.css": {
+    "mtime": 1796312251.3551104,
+    "seen": 1796312308.760501,
+    "ast_hash": "78aaa5dea269caab43143cf763da8ecf",
     "semantic_hash": ""
   },
   "package-lock.json": {
