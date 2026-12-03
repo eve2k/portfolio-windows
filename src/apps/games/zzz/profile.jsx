@@ -121,20 +121,24 @@ function AgentDetail({ agent, language, text, titleRef, onBack }) {
 function Agents({ characters, source, text, language }) {
   const [selection, setSelection] = useState(null);
   const titleRef = useRef(null);
+  const rosterRef = useRef(null);
   const returnFocus = useRef(null);
   const agent = selection?.source === source && characters.find(item => item.id === selection.id);
 
   useLayoutEffect(() => {
     if (agent && returnFocus.current) titleRef.current?.focus();
     if (!agent && returnFocus.current) {
-      returnFocus.current.focus();
+      const target = returnFocus.current.isConnected
+        ? returnFocus.current
+        : rosterRef.current?.querySelector('button') ?? rosterRef.current?.closest('[role="tabpanel"]');
+      target?.focus();
       returnFocus.current = null;
     }
   }, [agent]);
 
-  if (!characters.length) return <p>{text.emptyCharacters}</p>;
+  if (!characters.length) return <p ref={rosterRef}>{text.emptyCharacters}</p>;
   return <>
-    <ul className="zzz-grid zzz-agents" hidden={Boolean(agent)}>
+    <ul className="zzz-grid zzz-agents" ref={rosterRef} hidden={Boolean(agent)}>
       {characters.map((item, index) => {
         const name = localized(item, language) || text.unnamed;
         return <li key={item.id}>

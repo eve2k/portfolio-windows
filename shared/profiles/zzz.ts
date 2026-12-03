@@ -4,8 +4,6 @@ export const zzzProfile: GameProfile = {
   gameId: 'zzz',
   displayName: 'Zenless Zone Zero',
   level: null,
-  title: 'Example showcase',
-  titleVi: 'Hồ sơ trưng bày mẫu',
   updatedAt: '2026-12-03T14:24:52Z',
   source: 'manual',
   characters: [
