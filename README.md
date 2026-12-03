@@ -1,6 +1,9 @@
-# eve2k Portfolio
+# eve2k
 
-React and Vite portfolio with desktop windows, a mobile home screen and a recruiter-friendly Simple view.
+A personal site built with React and Vite. The Windows-inspired desktop includes a Terminal, Notepad, music player, and a Zenless Zone Zero showcase. A simpler scrolling view includes projects, skills, and contact details.
+
+- [Desktop](https://eve2k.vercel.app/)
+- [Simple view](https://eve2k.vercel.app/?simple=1)
 
 ## Setup
 
@@ -17,7 +20,7 @@ Visit /?simple=1 for the scrolling portfolio.
 
 ## Edit content
 
-- src/data/content.ts holds profile, projects, timeline, skills, contact and terminal text.
+- `src/data/content.ts` holds the profile, projects, skills, and contact details shared by the desktop and Simple view.
 - Put MP3 files in `public/audio/music/` and add their metadata and URLs in `src/data/tracks.ts`.
 - src/data/wallpapers.ts holds wallpaper presets.
 - src/data/i18n.ts and settings.ts hold language and settings labels.
@@ -39,11 +42,13 @@ This creates 640px and 1024px responsive WebP copies, an original 1200x630 previ
 
 ## Deploy with Vercel
 
-Import this repository into Vercel, choose Vite and deploy. vercel.json sets the build command and dist output. Both / and /?simple=1 use the same entry point. Set the social metadata image URL in index.html to an absolute production URL when the deployment domain is known. Confirm asset permissions and complete CREDITS.md before publication.
+Push to `main` to deploy Production through the Vercel Git integration. `vercel.json` sets the Vite build command and `dist` output. Both `/` and `/?simple=1` use the same entry point. Social metadata is in `index.html`, and the installed app name is in `public/site.webmanifest`. See [asset credits](CREDITS.md) before reusing site artwork.
 
-## Games
+## Zenless Zone Zero
 
-The desktop's **Games** app and the Vercel function use the same game list in `shared/games.ts`. Each game shows its manual profile immediately and checks `/api/games/{game}` for a live showcase. If the server is unconfigured or a source is unavailable, the manual profile stays visible.
+Open **Zenless Zone Zero** from the desktop or Start menu to view the profile and Agent builds. The app shows its manual profile immediately, then checks `/api/games/zzz` for the live showcase. If the server is unconfigured or the source is unavailable, the manual profile stays visible.
+
+The launcher icon is in `public/icons/zenless-zone-zero.webp`. The Agent cards use local WebP portraits from `public/images/zzz/`; Agent details use separate splash art. Agents without artwork fall back to a letter.
 
 - **Local:** copy `.env.example` to the ignored `.env.local`, set `ZZZ_UID` there, then run `vercel dev` from the project root. `npm run dev` only serves Vite; use it to preview the manual profile. Do not use a `VITE_` prefix for this setting.
 - **Vercel:** go to **Settings → Environment Variables**, add `ZZZ_UID` to the environment you deploy to, then **Redeploy**. Only the function reads the value. Do not commit it or put it in screenshots, test data, links, or logs.
@@ -53,7 +58,7 @@ The ZZZ adapter uses the documented [Enka showcase format and catalogue](https:/
 
 Drive Disc main stats use Enka's approximate rarity formula (`base + base × level × scale`, S/A/B: `0.20/0.25/0.30`); substats use `base × rolls`. The UI counts distinct equipped slots and displays the highest active two- or four-piece threshold per set. No total combat stats are calculated.
 
-`showNickname` and `showStatusMessage` in `shared/games.ts` independently opt into Enka's profile nickname and signature. Both default to `false`; the API uses the game name as the display name when the nickname is hidden. The adapter also rejects account-like numeric text in those opt-in fields.
+`showNickname` and `showStatusMessage` in `shared/games.ts` independently opt into Enka's profile nickname and signature. Both default to `false`; the API uses the game name as the display name when the nickname is hidden. The adapter also rejects account-like numeric text in those opt-in fields. An explicitly approved public name can be configured separately in `src/data/games.ts` for display in the frontend.
 
 ### Add another game
 
