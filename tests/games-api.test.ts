@@ -49,7 +49,8 @@ describe('game profile API', () => {
     const upstream = vi.fn((url: string) => {
       const path = new URL(url).pathname;
       if (path.startsWith('/api/zzz/')) return Promise.resolve(Response.json(zzzFixture));
-      const names = { avatars: zzzCatalog.avatars, weapons: zzzCatalog.weapons, equipments: zzzCatalog.equipment, locs: zzzCatalog.locs };
+      const names = { avatars: zzzCatalog.avatars, weapons: zzzCatalog.weapons, equipments: zzzCatalog.equipment,
+        locs: zzzCatalog.locs, property: zzzCatalog.property, titles: zzzCatalog.titles };
       const file = path.split('/').at(-1)?.replace('.json', '') as keyof typeof names;
       return Promise.resolve(Response.json(names[file]));
     });

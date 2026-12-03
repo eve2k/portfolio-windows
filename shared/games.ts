@@ -6,11 +6,12 @@ export const games = [
     id: 'zzz',
     name: 'Zenless Zone Zero',
     badge: 'ZZZ',
-    accent: '#b7d557',
+    themeId: 'zzz',
     envKey: 'ZZZ_UID',
     adapter: 'enka-zzz',
     enabled: true,
     showNickname: false,
+    showStatusMessage: false,
     manualProfile: zzzProfile,
   },
 ] satisfies GameConfig[];
