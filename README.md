@@ -47,14 +47,18 @@ The desktop's **Games** app and the Vercel function use the same game list in `s
 
 - **Local:** copy `.env.example` to the ignored `.env.local`, set `ZZZ_UID` there, then run `vercel dev` from the project root. `npm run dev` only serves Vite; use it to preview the manual profile. Do not use a `VITE_` prefix for this setting.
 - **Vercel:** go to **Settings → Environment Variables**, add `ZZZ_UID` to the environment you deploy to, then **Redeploy**. Only the function reads the value. Do not commit it or put it in screenshots, test data, links, or logs.
-- **Manual profile:** edit `shared/profiles/zzz.ts`. Replace the `[TÊN]` examples and set `updatedAt` to an ISO date if known. Use local keys such as `character-1`, never an account or item identifier. Everything in this file is public.
+- **Manual profile:** edit `shared/profiles/zzz.ts`. Replace the clearly labeled examples and set `updatedAt` to an ISO date if known. Use local keys such as `character-1`, never an account or item identifier. Everything in this file is public; don't store private names or signatures there.
 
-The ZZZ adapter uses the documented [Enka showcase format and catalogue](https://github.com/EnkaNetwork/API-docs/blob/master/docs/zzz/api.md). It resolves public catalogue names and rarities server-side. A live profile describes the public showcase, not the full account roster. An unlisted name or rarity appears as unknown; derived combat stats are not calculated. The update time is when the portfolio fetched the showcase. Nicknames stay hidden unless `showNickname` is explicitly enabled for that game; signatures are never included.
+The ZZZ adapter uses the documented [Enka showcase format and catalogue](https://github.com/EnkaNetwork/API-docs/blob/master/docs/zzz/api.md). It returns the public showcase: Inter-Knot level, title, documented badge types, and showcased Agents with promotion, Mindscape, skills, W-Engines, and Drive Discs. The update time is when the portfolio fetched the showcase. Catalogue names use Vietnamese when available, with English as a fallback. Optional fields are omitted when Enka or its catalogue cannot supply them.
+
+Drive Disc main stats use Enka's approximate rarity formula (`base + base × level × scale`, S/A/B: `0.20/0.25/0.30`); substats use `base × rolls`. The UI counts distinct equipped slots and displays the highest active two- or four-piece threshold per set. No total combat stats are calculated.
+
+`showNickname` and `showStatusMessage` in `shared/games.ts` independently opt into Enka's profile nickname and signature. Both default to `false`; the API uses the game name as the display name when the nickname is hidden. The adapter also rejects account-like numeric text in those opt-in fields.
 
 ### Add another game
 
 1. **Adapter:** add a file under `api/_lib/` and register it by key in `api/games/[game].ts`. Explicitly map only intended public fields into `GameProfile`, e.g. return `{ profile: { gameId: game.id, displayName: game.name, level, characters, updatedAt, source: 'api' }, ttl }`. Assign your own character keys rather than copying account or item keys.
-2. **Configuration:** add the game to `shared/games.ts` with its adapter key, name, badge, accent, server environment variable name, and `enabled` flag. Games generates the tab automatically.
+2. **Configuration and theme:** add the game to `shared/games.ts` with its adapter key, name, badge, `themeId`, server environment variable name, and `enabled` flag. `src/data/games.ts` exposes the enabled entries to the browser. Register the new theme's profile component and root class under its `themeId` in `src/apps/games.jsx`; scope its stylesheet to that class. The Games app reuses its loading and fallback flow for the new profile.
 3. **Environment variable:** add the server variable locally and on Vercel; leave its value blank in `.env.example`.
 4. **Fallback:** add a manual profile under `shared/profiles/`, connect it in `shared/games.ts`, and test that it stays visible when the source fails.
 

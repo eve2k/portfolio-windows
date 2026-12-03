@@ -33,6 +33,8 @@ try {
     ['weapons.json', zzzCatalog.weapons],
     ['equipments.json', zzzCatalog.equipment],
     ['locs.json', zzzCatalog.locs],
+    ['property.json', zzzCatalog.property],
+    ['titles.json', zzzCatalog.titles],
   ]);
   const fakeAccount = '0'.repeat(10);
   process.env.ZZZ_UID = fakeAccount;
@@ -52,7 +54,11 @@ try {
   const profile = JSON.parse(body);
   assert.equal(profile.source, 'api', 'Node did not load the handler dependencies or normalize the fixture');
   assert.equal(profile.characters[0].name, 'Sample Agent');
-  assert.ok(!/"uid"\s*:/i.test(body) && !body.includes(fakeAccount) && !body.includes('FAKE-'),
+  assert.equal(profile.level, 45);
+  assert.equal(profile.title, 'Sample Title');
+  assert.equal(profile.characters[0].equipment.gear[0].subStats[0].value, 0.072);
+  assert.ok(!/"uid"\s*:/i.test(body) && !body.includes(fakeAccount) && !body.includes('FAKE-') &&
+    !body.includes('Example Proxy') && !body.includes('Private signature'),
     'The response includes an upstream identifier');
 
   // Use a fresh Node process so the successful import above cannot cache the adapter.

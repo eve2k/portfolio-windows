@@ -15,16 +15,27 @@ describe('Enka ZZZ adapter', () => {
         displayName: 'Zenless Zone Zero',
         level: 45,
         source: 'api',
+        title: 'Sample Title',
+        titleVi: 'Danh hiệu mẫu',
+        badges: [{ type: 1, value: 7 }],
         updatedAt,
         characters: [{
           id: 'character-1',
+          agentId: 91,
           name: 'Sample Agent',
           level: 50,
           rarity: 'S',
-          rank: 2,
+          rank: 3,
+          promotion: 4,
+          coreSkill: 2,
+          skills: [{ index: 0, level: 10 }],
           equipment: {
-            weapon: { name: 'Sample Engine', level: 50, rarity: 'A', rank: 1 },
-            gear: [{ name: 'Sample Set', level: 12, rarity: 'S', slot: 1 }],
+            weapon: { name: 'Sample Engine', level: 50, rarity: 'A', rank: 1, modification: 4 },
+            gear: [{
+              name: 'Sample Set', level: 12, rarity: 'S', slot: 1,
+              mainStat: { name: 'HP', value: expect.closeTo(1870) },
+              subStats: [{ name: 'CRIT Rate', nameVi: 'Tỷ lệ bạo kích', value: 0.072, percent: true, increases: 2 }],
+            }],
           },
         }],
       },
@@ -32,12 +43,39 @@ describe('Enka ZZZ adapter', () => {
     expect(JSON.stringify(result)).not.toMatch(/uid|FAKE-|Example Proxy|Private signature/i);
   });
 
-  it('shows a safe nickname only on opt-in and never returns the signature', () => {
+  it('maps Inter-Knot level independently from Agent level and resolves title variants', () => {
+    const input = structuredClone(zzzFixture);
+    Object.assign(input.PlayerInfo.SocialDetail.ProfileDetail, { TitleInfo: { Title: 97 } });
+    const profile = adaptZzz(input, zzzCatalog, games[0])?.profile;
+    expect(profile?.level).toBe(45);
+    expect(profile?.characters[0].level).toBe(50);
+    expect(profile?.title).toBe('Sample Variant');
+  });
+
+  it('opts in separately for nickname and status, and rejects obscured account numbers', () => {
     const game = { ...games[0], showNickname: true };
     expect(adaptZzz(zzzFixture, zzzCatalog, game)?.profile.displayName).toBe('Example Proxy');
+    expect(adaptZzz(zzzFixture, zzzCatalog, game)?.profile.statusMessage).toBeUndefined();
+    const statusGame = { ...games[0], showStatusMessage: true };
+    expect(adaptZzz(zzzFixture, zzzCatalog, statusGame)?.profile).toMatchObject({
+      displayName: game.name, statusMessage: 'Private signature',
+    });
     const input = structuredClone(zzzFixture);
     input.PlayerInfo.SocialDetail.ProfileDetail.Nickname = 'Proxy 00000000';
+    input.PlayerInfo.SocialDetail.Desc = 'Example ０００-０００';
     expect(adaptZzz(input, zzzCatalog, game)?.profile.displayName).toBe(game.name);
+    expect(adaptZzz(input, zzzCatalog, statusGame)?.profile.statusMessage).toBeUndefined();
+  });
+
+  it.each([[2, 3.6], [3, 3], [4, 2.4]])('uses the rarity scale for disc rarity %i', (rarity, growth) => {
+    const catalog = structuredClone(zzzCatalog);
+    catalog.equipment.Items![93].Rarity = rarity;
+    const input = structuredClone(zzzFixture);
+    const item = input.PlayerInfo.ShowcaseDetail.AvatarList[0].EquippedList![0].Equipment;
+    // Exercise the alternate main-stat field documented by Enka.
+    Object.assign(item, { MainStatList: item.MainPropertyList, MainPropertyList: undefined });
+    const stat = adaptZzz(input, catalog, games[0])?.profile.characters[0].equipment.gear[0].mainStat;
+    expect(stat?.value).toBeCloseTo(550 * (1 + growth));
   });
 
   it('rejects a missing showcase, but accepts an intentionally empty roster', () => {
