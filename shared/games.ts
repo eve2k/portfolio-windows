@@ -1,5 +1,5 @@
-import type { GameConfig } from './game-profile';
-import { zzzProfile } from './profiles/zzz';
+import type { GameConfig } from './game-profile.js';
+import { zzzProfile } from './profiles/zzz.js';
 
 export const games = [
   {

@@ -1,4 +1,4 @@
-import type { Character, GameConfig, GameProfile, GearItem } from '../../src/data/game-profile';
+import type { Character, GameConfig, GameProfile, GearItem } from '../../shared/game-profile.js';
 
 type RawRecord = Record<string, unknown>;
 

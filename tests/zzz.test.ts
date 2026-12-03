@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { adaptZzz } from '../api/_lib/zzz';
-import { games } from '../src/data/games';
+import { games } from '../shared/games.js';
 import { zzzCatalog, zzzFixture } from './zzz-fixture';
 
 const updatedAt = '2025-01-01T00:00:00.000Z';

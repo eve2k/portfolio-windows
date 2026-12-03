@@ -1,4 +1,4 @@
-import type { GameProfile } from '../game-profile';
+import type { GameProfile } from '../game-profile.js';
 
 export const zzzProfile: GameProfile = {
   gameId: 'zzz',

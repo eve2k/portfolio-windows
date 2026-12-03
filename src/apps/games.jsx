@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { games } from '../data/games';
+import { games } from '../../shared/games.js';
 import { gameLabels } from '../data/i18n';
 import { usePreferences } from '../preferences';
 
