@@ -17,7 +17,14 @@
   --space-large: 1rem;
   --shadow-window: 0 19px 65px rgb(29 8 18 / 60%);
   --shadow-popover: 0 16px 50px rgb(37 12 22 / 42%);
-  --blur-panel: 28px;
+  --glass-tint: 255 229 238;
+  --glass-rim: #fff5f8;
+  --glass-light: 255 248 251;
+  --glass-shade: 102 32 61;
+  --glass-focus: #802340;
+  --glass-halo: #fff8f7;
+  --glass-sheen: linear-gradient(145deg, rgb(var(--glass-light) / 48%), transparent 28%, transparent 76%, rgb(var(--glass-light) / 16%));
+  --glass-edge: inset 0 2px 2px rgb(var(--glass-light) / 60%), inset 0 -2px 4px rgb(var(--glass-shade) / 33%);
   --layer-taskbar: 2;
   --layer-menu: 10;
   --label-background: #321b25;
@@ -25,8 +32,20 @@
 :root[data-theme="sakura"] {
   --panel-ink: #382433; --panel-muted: #684156; --panel-surface: #fceaf3;
   --panel-raised: #fff8fc; --panel-footer: #f4d9e9; --panel-edge: #d8abc4; --panel-hover: #edc3db;
+  --glass-tint: 255 242 252;
+  --glass-rim: #fffaff;
+  --glass-light: 255 251 255;
+  --glass-shade: 112 60 97;
+  --glass-focus: #753257;
+  --glass-halo: #fff8fc;
 }
 :root[data-theme="midnight"] {
-  --panel-ink: #f1ecff; --panel-muted: #c7bfdf; --panel-surface: #272238;
+  --panel-ink: #f1ecff; --panel-muted: #d5cceb; --panel-surface: #272238;
   --panel-raised: #302a43; --panel-footer: #211c30; --panel-edge: #655a7c; --panel-hover: #49405d;
+  --glass-tint: 31 24 51;
+  --glass-rim: #9588b2;
+  --glass-light: 127 110 171;
+  --glass-shade: 11 8 29;
+  --glass-focus: #f0c6ff;
+  --glass-halo: #211c30;
 }
