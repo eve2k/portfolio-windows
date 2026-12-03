@@ -11,6 +11,7 @@ const themes = {
 
 function GamePanel({ game, language, text }) {
   const [result, setResult] = useState({ state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
   const profile = { ...game.manualProfile, ...result.data };
   const date = profile.updatedAt && new Date(profile.updatedAt);
   const hasDate = date && Number.isFinite(date.getTime());
@@ -37,7 +38,7 @@ function GamePanel({ game, language, text }) {
     }
     refresh();
     return () => controller.abort();
-  }, [game.id]);
+  }, [game.id, attempt]);
 
   return <div className="games-profile">
     <header className="games-masthead">
@@ -47,12 +48,19 @@ function GamePanel({ game, language, text }) {
       </div>
       <span className="games-mark" aria-hidden="true">{game.badge}</span>
     </header>
-    <div className="games-feed" role="status">
-      <span className="games-source" data-state={result.state}>{text[profile.source]}</span>
-      {hasDate ? <span>{text.updated} <time dateTime={date.toISOString()}>
-        {new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(date)}
-      </time></span> : <span>{text.noDate}</span>}
-      {result.state !== 'live' && <span className="games-feed-note">{text[result.state]}</span>}
+    <div className="games-feed">
+      <div className="games-feed-status" role="status">
+        <span className="games-source" data-state={profile.source}>{text[profile.source]}</span>
+        {hasDate ? <span>{text.updated} <time dateTime={date.toISOString()}>
+          {new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(date)}
+        </time></span> : <span>{text.noDate}</span>}
+        {result.state !== 'live' && <span className="games-feed-note">{text[result.state]}</span>}
+      </div>
+      <button className="games-refresh" type="button" aria-disabled={result.state === 'loading'} onClick={() => {
+        if (result.state === 'loading') return;
+        setResult(current => ({ ...current, state: 'loading' }));
+        setAttempt(current => current + 1);
+      }}>{text.refresh}</button>
     </div>
     <Profile game={game} profile={profile} language={language} text={text} />
   </div>;

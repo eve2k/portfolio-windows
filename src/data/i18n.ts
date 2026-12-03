@@ -6,7 +6,8 @@ export const dictionary = {
 export const gameLabels = {
   en: {
     games: 'Games', sections: 'Profile sections', overview: 'Overview', characters: 'Agents',
-    profile: 'Showcase profile', level: 'Level', interKnot: 'Inter-Knot Level', rarity: 'Rarity',
+    profile: 'Showcase profile', inGameName: 'In-game name', refresh: 'Refresh data',
+    level: 'Level', interKnot: 'Inter-Knot Level', rarity: 'Rarity',
     badges: 'Badges', noBadges: 'No badges listed.', noTitle: 'No title listed.',
     badgeNames: { 1: 'Shiyu Defense', 2: 'Simulated Battle Tower', 3: 'Deadly Assault', 4: 'Simulated Battle Tower — Last Stand' },
     gear: 'Drive Discs', slot: 'Slot', unknown: 'Unknown', unnamed: 'Unnamed Agent',
@@ -23,7 +24,8 @@ export const gameLabels = {
   },
   vi: {
     games: 'Trò chơi', sections: 'Mục hồ sơ', overview: 'Tổng quan', characters: 'Agent',
-    profile: 'Hồ sơ trưng bày', level: 'Cấp', interKnot: 'Cấp Inter-Knot', rarity: 'Độ hiếm',
+    profile: 'Hồ sơ trưng bày', inGameName: 'Tên trong game', refresh: 'Tải lại dữ liệu',
+    level: 'Cấp', interKnot: 'Cấp Inter-Knot', rarity: 'Độ hiếm',
     badges: 'Huy hiệu', noBadges: 'Chưa có huy hiệu.', noTitle: 'Chưa có danh hiệu.',
     badgeNames: { 1: 'Phòng Thủ Shiyu', 2: 'Tháp Chiến Đấu Mô Phỏng', 3: 'Tập Kích Nguy Hiểm', 4: 'Tháp Chiến Đấu Mô Phỏng — Tử Thủ' },
     gear: 'Đĩa Nhạc', slot: 'Vị trí', unknown: 'Chưa rõ', unnamed: 'Agent chưa rõ tên',
