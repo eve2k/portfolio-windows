@@ -13,3 +13,4 @@ dist/
 .netrc
 .DS_Store
 graphify-out/cache/
+.vercel
