@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
-import { defaultAppearance, defaultPoster, readAsset } from './appearance';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { defaultPoster } from './appearance';
+
+const Topography = lazy(() => import('./components/topography/Topography'));
 
 export function useObjectUrl(file) {
   const [resource, setResource] = useState(null);
@@ -51,11 +53,16 @@ function LiveWallpaper({ src }) {
   );
 }
 
-export function Wallpaper({ poster, video, posterRef }) {
+export function Wallpaper({ poster, video, interactive, posterRef }) {
   return (
     <div className="wallpaper-media" aria-hidden="true">
       <img ref={posterRef} src={poster} srcSet={poster === defaultPoster ? '/wallpapers/wallpaper-640.webp 640w, /wallpapers/wallpaper-1024.webp 1024w, /wallpapers/camellya-wallpaper.webp 1600w' : undefined} sizes="100vw" alt="" fetchPriority="high" />
       {video && <LiveWallpaper key={video} src={video} />}
+      {interactive && (
+        <Suspense fallback={null}>
+          <Topography color="#758fff" speed={0.08} morph={0.05} glow={0.25} intro={false} dpr={0.75} />
+        </Suspense>
+      )}
     </div>
   );
 }
@@ -65,88 +72,5 @@ export function useWallpaper(wallpaper, reducedMotion) {
   const posterUrl = useObjectUrl(wallpaper.asset?.poster);
   const isVideo = Boolean(wallpaper.asset?.poster);
   const poster = (isVideo ? posterUrl : assetUrl) || defaultPoster;
-  return { isVideo, poster, video: isVideo && wallpaper.animated && !reducedMotion ? assetUrl : undefined };
-}
-
-function FilePicker({ name, accept, disabled, onSelect }) {
-  return (
-    <label className="settings-button settings-file">
-      {name}
-      <input
-        className="sr-only"
-        type="file"
-        accept={accept}
-        disabled={disabled}
-        onChange={(event) => {
-          const [file] = event.currentTarget.files;
-          event.currentTarget.value = '';
-          if (file) onSelect(file);
-        }}
-      />
-    </label>
-  );
-}
-
-export function SettingsContent({ appearance, avatarSrc, wallpaper, reducedMotion, storageFailed, onUpdate }) {
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState('');
-
-  async function selectFile(key, file) {
-    setPending(true);
-    setError('');
-    try {
-      const asset = await readAsset(file, key === 'wallpaper');
-      onUpdate(key, key === 'wallpaper' ? { asset, animated: Boolean(asset.poster) } : asset.file);
-    } catch {
-      setError(key === 'wallpaper'
-        ? 'This file could not be opened. Choose an image, MP4, or WebM video.'
-        : 'This file could not be opened. Choose a supported image.');
-    } finally {
-      setPending(false);
-    }
-  }
-
-  return (
-    <div className="settings-body">
-      <section className="settings-card" aria-labelledby="wallpaper-title">
-        <div className="settings-wallpaper-preview"><img src={wallpaper.poster} alt="" /></div>
-        <div className="settings-card-body">
-          <h3 id="wallpaper-title">Wallpaper</h3>
-          <p className="settings-filename">{appearance.wallpaper.asset?.file.name || 'Camellya'}</p>
-          {wallpaper.isVideo && (
-            <label className="settings-motion">
-              <input
-                type="checkbox"
-                checked={appearance.wallpaper.animated}
-                disabled={pending}
-                onChange={(event) => onUpdate('wallpaper', { ...appearance.wallpaper, animated: event.target.checked })}
-              />
-              Animate wallpaper
-            </label>
-          )}
-          {wallpaper.isVideo && appearance.wallpaper.animated && reducedMotion && (
-            <p className="settings-note">Your device’s reduced-motion setting keeps the wallpaper still.</p>
-          )}
-          <div className="settings-actions">
-            <FilePicker name="Choose wallpaper" accept="image/*,video/mp4,video/webm" disabled={pending} onSelect={(file) => selectFile('wallpaper', file)} />
-            <button className="settings-button" type="button" disabled={pending} onClick={() => onUpdate('wallpaper', defaultAppearance.wallpaper)}>Reset wallpaper</button>
-          </div>
-        </div>
-      </section>
-      <section className="settings-card" aria-labelledby="avatar-title">
-        <div className="settings-avatar-preview"><Avatar src={avatarSrc} /></div>
-        <div className="settings-card-body">
-          <h3 id="avatar-title">User picture</h3>
-          <p className="settings-filename">{appearance.avatar?.name || 'Camellya'}</p>
-          <div className="settings-actions">
-            <FilePicker name="Choose picture" accept="image/*" disabled={pending} onSelect={(file) => selectFile('avatar', file)} />
-            <button className="settings-button" type="button" disabled={pending} onClick={() => onUpdate('avatar', null)}>Reset picture</button>
-          </div>
-        </div>
-      </section>
-      <p className="settings-note" role="status">
-        {error || (pending ? 'Reading file…' : storageFailed ? 'Your browser could not save these changes for next time.' : 'Changes are saved in this browser.')}
-      </p>
-    </div>
-  );
+  return { poster, video: isVideo && wallpaper.animated && !reducedMotion ? assetUrl : undefined };
 }

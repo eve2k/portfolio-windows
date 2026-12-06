@@ -96,9 +96,9 @@
     "ast_empty": true
   },
   "package.json": {
-    "mtime": 1796307471.7055051,
-    "seen": 1796308091.640042,
-    "ast_hash": "0af1a55c1fdd02b7991517579ff918ce",
+    "mtime": 1796531722.4718707,
+    "seen": 1796532127.0313337,
+    "ast_hash": "a278f3bf65b0432521d10f5814187607",
     "semantic_hash": ""
   },
   "scripts/prepare-images.py": {
@@ -115,15 +115,15 @@
     "ast_empty": true
   },
   "src/appearance.js": {
-    "mtime": 1796213850.9852993,
-    "seen": 1796275666.3403945,
-    "ast_hash": "10b5be694d8f9088906440cca5bfd456",
-    "semantic_hash": "10b5be694d8f9088906440cca5bfd456"
+    "mtime": 1796530672.21117,
+    "seen": 1796530713.4087672,
+    "ast_hash": "6ff8479ab5ca52a309c5498a0f5720a6",
+    "semantic_hash": ""
   },
   "src/apps/app-icon.jsx": {
-    "mtime": 1796312207.1598787,
-    "seen": 1796312218.9857364,
-    "ast_hash": "aab8595ee19e6cd18f1049ac2537fb7a",
+    "mtime": 1796530638.0519857,
+    "seen": 1796530713.4087691,
+    "ast_hash": "5510b59c6370e588332d15ebdae5a82a",
     "semantic_hash": ""
   },
   "src/apps/notepad-state.js": {
@@ -138,16 +138,10 @@
     "ast_hash": "6734351c2eaefb5387d3be4edb194670",
     "semantic_hash": "6734351c2eaefb5387d3be4edb194670"
   },
-  "src/apps/portfolio-apps.jsx": {
-    "mtime": 1796213484.9346595,
-    "seen": 1796275666.340477,
-    "ast_hash": "b94413e29517c320562e6971542ff894",
-    "semantic_hash": "b94413e29517c320562e6971542ff894"
-  },
   "src/apps/registry.ts": {
-    "mtime": 1796312207.1598787,
-    "seen": 1796312218.9857485,
-    "ast_hash": "81b101656586dfb4e09e61bbf9b80409",
+    "mtime": 1796530638.0519857,
+    "seen": 1796530713.4087844,
+    "ast_hash": "18b9e6a68d4007bc8a064d68449bc53e",
     "semantic_hash": ""
   },
   "src/apps/terminal-files.js": {
@@ -157,8 +151,8 @@
     "semantic_hash": "d2709cdaa92a1ec6d30d1ef94bd01f33"
   },
   "src/apps/terminal.jsx": {
-    "mtime": 1796213484.9356594,
-    "seen": 1796275666.3405356,
+    "mtime": 1796528183.5727382,
+    "seen": 1796529772.6465766,
     "ast_hash": "1ce0a34acfee877d42afd7fb48e0ce61",
     "semantic_hash": "1ce0a34acfee877d42afd7fb48e0ce61"
   },
@@ -175,9 +169,9 @@
     "semantic_hash": "004a9bb324b92f8b5a79b6ee42556ac3"
   },
   "src/data/i18n.ts": {
-    "mtime": 1796312207.1598787,
-    "seen": 1796312218.9857547,
-    "ast_hash": "43a677849b3c8dd36873a41f01853572",
+    "mtime": 1796530704.100342,
+    "seen": 1796530713.408793,
+    "ast_hash": "cc3d23d326ad5afafad93d1dd3b6846a",
     "semantic_hash": ""
   },
   "src/data/notes.js": {
@@ -187,14 +181,14 @@
     "semantic_hash": "7768a4ddd9c17d0e373cd722a11717a3"
   },
   "src/data/settings.ts": {
-    "mtime": 1796202454.0652387,
-    "seen": 1796275666.3406363,
-    "ast_hash": "714e9fa0476098d79b1758073a48e702",
-    "semantic_hash": "714e9fa0476098d79b1758073a48e702"
+    "mtime": 1796530638.0519857,
+    "seen": 1796530713.4087958,
+    "ast_hash": "d4e2b902db95e613e83b6f428430c0c9",
+    "semantic_hash": ""
   },
   "src/data/terminal.js": {
-    "mtime": 1796211886.746143,
-    "seen": 1796275666.340656,
+    "mtime": 1796528183.5727382,
+    "seen": 1796529772.6465962,
     "ast_hash": "5712543d1cb78ee1de22eaaa8356be4c",
     "semantic_hash": "5712543d1cb78ee1de22eaaa8356be4c"
   },
@@ -205,53 +199,52 @@
     "semantic_hash": "456b648c9be7c4cffa91f6c79d730556"
   },
   "src/data/wallpapers.ts": {
-    "mtime": 1796213850.9852993,
-    "seen": 1796275666.3406951,
-    "ast_hash": "98ce13128411e00b771e9eeaee41505b",
-    "semantic_hash": "98ce13128411e00b771e9eeaee41505b"
+    "mtime": 1796531501.3056645,
+    "seen": 1796532127.0313897,
+    "ast_hash": "87eed4fb470315233ed08b020ac7c399",
+    "semantic_hash": ""
   },
   "src/desktop-shell.jsx": {
-    "mtime": 1796215083.9249191,
-    "seen": 1796275666.3407145,
-    "ast_hash": "fbc861d15b78ec1575de9b7e493792a9",
-    "semantic_hash": "fbc861d15b78ec1575de9b7e493792a9"
+    "mtime": 1796531520.2587678,
+    "seen": 1796532127.031396,
+    "ast_hash": "fcf9790fcd7fa67be1fdb5aab9446373",
+    "semantic_hash": ""
   },
   "src/desktop-window.jsx": {
-    "mtime": 1796312251.3561103,
-    "seen": 1796312308.7605252,
-    "ast_hash": "76612e219cd15e8bf9bf12e83346c8fe",
+    "mtime": 1796531520.2587678,
+    "seen": 1796532127.0314012,
+    "ast_hash": "4bc16e7b4207af595d348a2346880dc2",
     "semantic_hash": ""
   },
   "src/main.jsx": {
-    "mtime": 1796215710.080782,
-    "seen": 1796275666.3407526,
-    "ast_hash": "93ce6e6f590e45690606edbce9d41988",
-    "semantic_hash": "93ce6e6f590e45690606edbce9d41988"
+    "mtime": 1796532083.245838,
+    "seen": 1796532127.0314038,
+    "ast_hash": "753664e43db55f47c50c7b163ef3c131",
+    "semantic_hash": ""
   },
   "src/music-player.css": {
-    "mtime": 1796275583.318412,
-    "seen": 1796275666.340771,
-    "ast_hash": "911f2ec657c32cf38f55dde46155d3b3",
-    "semantic_hash": "911f2ec657c32cf38f55dde46155d3b3",
-    "ast_empty": true
+    "mtime": 1796531626.7723489,
+    "seen": 1796532127.031405,
+    "ast_hash": "bb33f9119ab8b399f68da1cca7f93535",
+    "semantic_hash": ""
   },
   "src/music-player.jsx": {
-    "mtime": 1796215710.080782,
-    "seen": 1796275666.3407722,
-    "ast_hash": "2c4d4477ce6068d7aa88b47fc19b0d63",
-    "semantic_hash": "2c4d4477ce6068d7aa88b47fc19b0d63"
+    "mtime": 1796531520.2587678,
+    "seen": 1796532127.0314066,
+    "ast_hash": "5666918625b82d710a3e11572f82d60d",
+    "semantic_hash": ""
   },
   "src/personalization.jsx": {
-    "mtime": 1796215083.9249191,
-    "seen": 1796275666.3407958,
-    "ast_hash": "7fcb1d2ac28fe6a003249fb22c56eff1",
-    "semantic_hash": "7fcb1d2ac28fe6a003249fb22c56eff1"
+    "mtime": 1796532083.245838,
+    "seen": 1796532127.0314078,
+    "ast_hash": "b3580bd7e3e11ad9f24615638993e33b",
+    "semantic_hash": ""
   },
   "src/preferences.jsx": {
-    "mtime": 1796202454.0658047,
-    "seen": 1796275666.3408146,
-    "ast_hash": "402ec25fd2e51b23d544e05fd87ea4e7",
-    "semantic_hash": "402ec25fd2e51b23d544e05fd87ea4e7"
+    "mtime": 1796530638.0519857,
+    "seen": 1796530713.4088087,
+    "ast_hash": "9ee4f630ee301d84aea0e56e1677f4d1",
+    "semantic_hash": ""
   },
   "src/simple-view.jsx": {
     "mtime": 1796213870.4583874,
@@ -260,23 +253,22 @@
     "semantic_hash": "e8f9026dedaf631f1ddc9e8a0f86f201"
   },
   "src/styles.css": {
-    "mtime": 1796312207.1598787,
-    "seen": 1796312218.985769,
-    "ast_hash": "6d2378db0711a325c97701e1b08a5553",
+    "mtime": 1796531982.223287,
+    "seen": 1796532127.0314136,
+    "ast_hash": "be8854aa3f59dc1e8c55c339e532a949",
     "semantic_hash": ""
   },
   "src/tokens.css": {
-    "mtime": 1796275455.0356214,
-    "seen": 1796275666.340854,
-    "ast_hash": "1ec42233b32981c876ce39dccfc00668",
-    "semantic_hash": "1ec42233b32981c876ce39dccfc00668",
-    "ast_empty": true
+    "mtime": 1796531952.0041223,
+    "seen": 1796532127.0314147,
+    "ast_hash": "5df5a302b557725db37b310ab57795f2",
+    "semantic_hash": ""
   },
   "src/window-manager.jsx": {
-    "mtime": 1796202454.066089,
-    "seen": 1796275666.3408551,
-    "ast_hash": "d5f9f352f495aad2b5405e71a24e0527",
-    "semantic_hash": "d5f9f352f495aad2b5405e71a24e0527"
+    "mtime": 1796530312.1512268,
+    "seen": 1796530338.8579829,
+    "ast_hash": "488915a29e08356d68979abe189d18d6",
+    "semantic_hash": ""
   },
   "src/window-state.js": {
     "mtime": 1796202454.0661497,
@@ -291,10 +283,10 @@
     "semantic_hash": "b6f81a9294b5533a7bb03c68896a2234"
   },
   "vite.config.js": {
-    "mtime": 1796191724.9058044,
-    "seen": 1796275666.3409102,
-    "ast_hash": "4bd8ffcd70776ab0f09f92fd659ecdb5",
-    "semantic_hash": "4bd8ffcd70776ab0f09f92fd659ecdb5"
+    "mtime": 1796531501.3046646,
+    "seen": 1796532127.0314271,
+    "ast_hash": "c114b686467125e17a2fb91edfeb92be",
+    "semantic_hash": ""
   },
   "public/audio/music/Mortal With You.mp3": {
     "mtime": 1796202454.01283,
@@ -429,15 +421,15 @@
     "semantic_hash": ""
   },
   "CREDITS.md": {
-    "mtime": 1796215083.925919,
-    "seen": 1796275786.1283932,
-    "ast_hash": "fc9f8efc5569bcffec43ff2a404278f6",
+    "mtime": 1796531722.4728706,
+    "seen": 1796532127.0314536,
+    "ast_hash": "4932d722a20d957aad8830ce0f074dc3",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796314019.095404,
-    "seen": 1796315045.4796693,
-    "ast_hash": "3a7fc6e5a273b449e367065d7566539e",
+    "mtime": 1796530638.0529857,
+    "seen": 1796530713.408854,
+    "ast_hash": "f9ec8c1050959ed485e5e59198074467",
     "semantic_hash": ""
   },
   "index.html": {
@@ -453,8 +445,8 @@
     "semantic_hash": ""
   },
   "specs/001-visual-foundation/spec.md": {
-    "mtime": 1796274595.5972278,
-    "seen": 1796275786.1283975,
+    "mtime": 1796477432.8822656,
+    "seen": 1796529772.646722,
     "ast_hash": "cf3aadb12dc999f72f65b69467ed4c92",
     "semantic_hash": ""
   },
@@ -681,9 +673,9 @@
     "semantic_hash": ""
   },
   "src/apps/games/zzz/zzz-window.css": {
-    "mtime": 1796315021.8126972,
-    "seen": 1796315045.479602,
-    "ast_hash": "124f861368b32de8a0383765ba5cd676",
+    "mtime": 1796531722.4708707,
+    "seen": 1796532127.0313644,
+    "ast_hash": "ff233df4afdfd0a0f652c9cfbd412ed9",
     "semantic_hash": ""
   },
   "src/apps/games/zzz/splash-art.json": {
@@ -1328,10 +1320,88 @@
     "ast_hash": "6ba14039ab26e01d7902bbebd955f4f8",
     "semantic_hash": ""
   },
+  "src/sound-effects.js": {
+    "mtime": 1796530364.426509,
+    "seen": 1796530381.8864632,
+    "ast_hash": "5d1c5c85d8f227d91fdc0f6e2f449c92",
+    "semantic_hash": ""
+  },
+  "public/wallpapers/topography.webp": {
+    "mtime": 1796529739.73443,
+    "seen": 1796529772.6470764,
+    "ast_hash": "912a339b9fec7d2e95572dab6cdb8c0f",
+    "semantic_hash": ""
+  },
+  "public/audio/effects/level.wav": {
+    "mtime": 1796529739.7319944,
+    "seen": 1796529772.6470864,
+    "ast_hash": "5b64c0e09be9670ed6eaa9eb5d437268",
+    "semantic_hash": ""
+  },
+  "public/audio/effects/skip.wav": {
+    "mtime": 1796529739.7319152,
+    "seen": 1796529772.647089,
+    "ast_hash": "c47b43616d0f1b86311ffbd7ffce8bff",
+    "semantic_hash": ""
+  },
+  "public/audio/effects/dot.wav": {
+    "mtime": 1796530326.897783,
+    "seen": 1796530338.8581972,
+    "ast_hash": "041a4ef5a29569f7cf48f438ec4240e3",
+    "semantic_hash": ""
+  },
+  "public/audio/effects/hover.wav": {
+    "mtime": 1796530326.8980188,
+    "seen": 1796530338.8581991,
+    "ast_hash": "03fcf75ed5868a207ee9b281b8a8b5c2",
+    "semantic_hash": ""
+  },
+  "public/audio/effects/rebound.wav": {
+    "mtime": 1796530326.898113,
+    "seen": 1796530338.8582017,
+    "ast_hash": "4da3c76a1211a2cce5bd046a93efaf72",
+    "semantic_hash": ""
+  },
+  "src/components/topography/Topography.css": {
+    "mtime": 1796531439.204326,
+    "seen": 1796532127.0313747,
+    "ast_hash": "c22496d2215fb0fc7e865d3c428d8a0e",
+    "semantic_hash": ""
+  },
+  "src/components/topography/Topography.jsx": {
+    "mtime": 1796531952.0031223,
+    "seen": 1796532127.0313761,
+    "ast_hash": "0b59bb01765bd3a73d8d208f3509e2e4",
+    "semantic_hash": ""
+  },
+  "src/components/ui/glass-surface.tsx": {
+    "mtime": 1796531501.3056645,
+    "seen": 1796532127.0313776,
+    "ast_hash": "e491e0617b540ed33cfd5f642139a506",
+    "semantic_hash": ""
+  },
+  "src/components/ui/liquid-glass.tsx": {
+    "mtime": 1796531501.3056645,
+    "seen": 1796532127.0313787,
+    "ast_hash": "1410a3df5042cefb6cc59a0f6e45c046",
+    "semantic_hash": ""
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1796531501.3056645,
+    "seen": 1796532127.0314026,
+    "ast_hash": "8595c2f874aa1ff8c7cc28df2999f354",
+    "semantic_hash": ""
+  },
+  "tsconfig.liquid-glass.json": {
+    "mtime": 1796531501.3056645,
+    "seen": 1796532127.0314243,
+    "ast_hash": "47da3771f2a4b9844f90482d774f995d",
+    "semantic_hash": ""
+  },
   "package-lock.json": {
-    "mtime": 1796307471.7055051,
-    "seen": 1796308091.6402335,
-    "ast_hash": "7976b72a501761697b0e2d1566d299c8",
+    "mtime": 1796531445.5593605,
+    "seen": 1796532127.0316405,
+    "ast_hash": "66555f046599b80502dd4387ba42fc4f",
     "semantic_hash": ""
   }
 }

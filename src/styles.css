@@ -1,8 +1,14 @@
 @import './tokens.css';
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './components/ui';
+@custom-variant dark (&:where([data-glass-theme="dark"], [data-glass-theme="dark"] *));
+
 :root {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  color: #fff4ef;
-  background: #211317;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #f2f5ff;
+  background: #0e101b;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -31,7 +37,7 @@ button, a {
 }
 
 :focus-visible {
-  outline: 2px solid #d66c87;
+  outline: 2px solid var(--glass-focus);
   outline-offset: 3px;
 }
 
@@ -53,6 +59,15 @@ button, a {
   min-height: 100dvh;
 }
 
+.glass-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgb(var(--glass-tint) / var(--glass-wash)), rgb(var(--glass-tint) / var(--glass-wash)));
+  box-shadow: var(--glass-edge);
+}
+
 .screen {
   min-height: inherit;
 }
@@ -63,7 +78,7 @@ button, a {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #211317;
+  background: #0e101b;
 }
 
 .wallpaper-media img, .wallpaper-video {
@@ -84,11 +99,22 @@ button, a {
   opacity: 1;
 }
 
+.wallpaper-media .topography-container {
+  position: absolute;
+  inset: 0;
+  background: #0e101b;
+  visibility: hidden;
+}
+
+.wallpaper-media .topography-container:has(canvas[data-ready]) {
+  visibility: visible;
+}
+
 .boot-screen {
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at center, #341920, #130c10 68%);
-  color: #ffe4e7;
+  background: radial-gradient(ellipse at center, var(--panel-fallback), #0e101b 68%);
+  color: #f2f5ff;
 }
 
 .loading-ring {
@@ -96,7 +122,7 @@ button, a {
   flex: none;
   width: var(--ring-size, 1rem);
   aspect-ratio: 1;
-  border: 2px solid rgb(255 228 231 / 30%);
+  border: 2px solid rgb(222 231 255 / 30%);
   border-top-color: currentColor;
   border-right-color: currentColor;
   border-radius: 50%;
@@ -111,22 +137,19 @@ button, a {
 
 .lock-screen {
   position: relative;
-  isolation: isolate;
   display: grid;
   align-content: start;
   justify-items: center;
   padding: clamp(3rem, 13vh, 10rem) 1rem 4rem;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 20%, rgb(25 11 17 / 66%), transparent 65%),
-    linear-gradient(180deg, rgb(20 10 14 / 24%), transparent 68%, rgb(24 11 16 / 54%));
+  background: radial-gradient(ellipse at 50% 20%, rgb(12 17 36 / 68%), transparent 72%);
 }
 
 .lock-clock {
   justify-items: center;
   gap: 0.65rem;
   text-align: center;
-  text-shadow: 0 2px 16px rgb(27 12 17 / 82%);
+  text-shadow: 0 2px 16px rgb(7 11 25 / 82%);
 }
 
 .lock-clock .clock-time {
@@ -141,28 +164,29 @@ button, a {
   white-space: normal;
 }
 
-.lock-button {
+.lock-action {
   position: absolute;
-  inset: 0;
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  width: 100%;
-  padding: 1rem 1rem max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
-  border: 0;
-  background: transparent;
+  z-index: 0;
+  bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
+  inset-inline: 0;
+  width: max-content;
+  margin-inline: auto;
+  border: 1px solid var(--glass-rim);
+  border-radius: 22px;
+  color: var(--panel-ink);
 }
 
-.lock-button span {
-  padding: 0.45rem 0.85rem;
-  border: 1px solid rgb(255 227 231 / 32%);
-  border-radius: 0.5rem;
-  background: rgb(42 21 28 / 79%);
+.lock-button {
+  min-height: 2.75rem;
+  padding: 0.45rem 1.15rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
   font-size: 0.9375rem;
 }
 
-.lock-button:hover span {
-  background: #361c26;
+.lock-button:hover {
+  background: var(--panel-hover);
 }
 
 .lock-button:focus-visible {
@@ -175,15 +199,21 @@ button, a {
   place-items: center;
   padding: 2rem 1rem;
   overflow: hidden;
-  background: rgb(35 14 22 / 56%);
-  backdrop-filter: blur(16px);
+  background: radial-gradient(ellipse, rgb(10 14 28 / 35%), transparent 72%);
 }
 
 .login-content {
+  position: relative;
+  z-index: 0;
   display: grid;
   justify-items: center;
   gap: 1.25rem;
   width: min(100%, 22rem);
+  padding: clamp(1.65rem, 5vw, 3rem) 1.25rem;
+  border: 1px solid var(--glass-rim);
+  border-radius: 32px;
+  color: var(--panel-ink);
+  box-shadow: var(--shadow-popover);
   text-align: center;
   animation: appear 220ms ease-out;
 }
@@ -195,8 +225,8 @@ button, a {
   object-fit: cover;
   border: 1px solid rgb(255 235 231 / 76%);
   border-radius: 50%;
-  background: #4b2633;
-  box-shadow: 0 12px 36px rgb(24 10 17 / 34%);
+  background: var(--panel-fallback);
+  box-shadow: 0 12px 36px rgb(8 13 31 / 34%);
 }
 
 .login-content h1 {
@@ -215,17 +245,17 @@ button, a {
   min-width: 10.75rem;
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: var(--radius-small);
-  background: rgb(255 227 231 / 16%);
-  color: #fff;
+  border: 1px solid var(--panel-edge);
+  border-radius: 999px;
+  background: var(--panel-raised);
+  color: var(--panel-ink);
   font-weight: 600;
   box-shadow: 0 3px 14px rgb(26 8 18 / 25%);
   transition: background 150ms ease;
 }
 
 .login-button:not(:disabled):hover {
-  background: rgb(255 227 231 / 26%);
+  background: var(--panel-hover);
 }
 
 .login-button:disabled {
@@ -238,8 +268,6 @@ button, a {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: linear-gradient(90deg, rgb(29 13 19 / 32%), transparent 45%);
-  animation: desktop-reveal 360ms ease-out;
 }
 
 .desktop-content {
@@ -248,7 +276,17 @@ button, a {
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  padding: 1rem 0.875rem;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.desktop-title {
+  margin: 0 0 1rem .35rem;
+  width: fit-content;
+  color: #f2f5ff;
+  text-shadow: 0 2px 6px #080a14;
+  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -.055em;
 }
 
 .desktop-shortcuts {
@@ -256,7 +294,7 @@ button, a {
   align-content: start;
   gap: 0.125rem;
   width: max-content;
-  height: 100%;
+  max-height: calc(100% - 3.75rem);
   overflow: auto;
   scrollbar-width: thin;
   animation: desktop-reveal 190ms ease-out;
@@ -282,8 +320,8 @@ button, a {
 }
 
 .shortcut:hover, .shortcut:focus-visible {
-  border-color: rgb(255 224 232 / 36%);
-  background: rgb(255 205 218 / 17%);
+  border-color: rgb(220 230 255 / 38%);
+  background: rgb(158 181 255 / 14%);
 }
 
 .shortcut:focus-visible {
@@ -291,8 +329,8 @@ button, a {
 }
 
 .shortcut[data-selected='true'] {
-  border-color: #ffb8cd;
-  background: rgb(185 85 117 / 45%);
+  border-color: #c0ceff;
+  background: rgb(114 142 234 / 28%);
 }
 
 .shortcut-icon {
@@ -308,37 +346,22 @@ button, a {
   height: auto;
 }
 
-.shortcut .shortcut-icon {
+:is(.shortcut, .start-app) .shortcut-icon {
   position: relative;
   width: 2.625rem;
-  padding: 0.34rem;
-  border-radius: 0.65rem;
-  background: var(--panel-raised);
-  box-shadow: 0 4px 9px rgb(28 10 16 / 38%);
+  padding: 0.17rem;
 }
 
-.shortcut .shortcut-icon::after {
-  content: '↗';
-  position: absolute;
-  left: -0.25rem;
-  bottom: -0.125rem;
-  display: grid;
-  place-items: center;
-  width: 0.875rem;
-  aspect-ratio: 1;
-  border-radius: 0.2rem;
-  background: var(--panel-surface);
-  color: var(--panel-ink);
-  font-size: 0.625rem;
-  font-weight: 700;
+.shortcut[href*="github"] .shortcut-icon img,
+[data-glass-theme="dark"] .taskbar a[href*="github"] .shortcut-icon img,
+[data-glass-theme="dark"] a.start-app[href*="github"] .shortcut-icon img {
+  filter: invert(1);
 }
 
 .shortcut .shortcut-label {
-  padding: 0.1rem 0.3rem;
-  border-radius: 0.25rem;
-  background: var(--label-background);
   color: #fff;
-  text-shadow: 0 1px 3px #160b10;
+  text-shadow: 0 1px 3px #080a14, 0 2px 8px #080a14;
+  text-align: center;
 }
 
 .taskbar {
@@ -349,28 +372,13 @@ button, a {
   grid-template-columns: minmax(5rem, 1fr) minmax(0, max-content) minmax(5rem, 1fr);
   align-items: center;
   min-height: 3.25rem;
-  margin: 0 .5rem .5rem;
+  width: min(54rem, calc(100% - 1rem));
+  margin: 0 auto max(.5rem, env(safe-area-inset-bottom));
   padding: 0.25rem 0.75rem calc(0.25rem + env(safe-area-inset-bottom));
   border: 1px solid rgb(var(--glass-light) / 25%);
-  border-radius: 1.25rem;
+  border-radius: 26px;
   color: var(--text);
-  box-shadow: 0 3px 14px rgb(31 8 20 / 25%);
-}
-
-/* Keep the bar's blur separate so Start can sample the desktop behind it. */
-.taskbar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: inherit;
-  background:
-    radial-gradient(ellipse 17rem 4rem at 50% 0, rgb(var(--glass-light) / 28%), transparent),
-    linear-gradient(90deg, transparent calc(50% - 15rem), rgb(var(--glass-tint) / 74%) calc(50% - 12rem) calc(50% + 12rem), transparent calc(50% + 15rem)),
-    linear-gradient(to left, rgb(var(--glass-tint) / 82%) 8rem, transparent 12rem),
-    var(--panel-footer);
-  box-shadow: inset 0 1px rgb(var(--glass-light) / 16%);
+  box-shadow: var(--shadow-popover);
 }
 
 .taskbar-center {
@@ -404,18 +412,8 @@ button, a {
   background: var(--panel-hover);
 }
 
-.taskbar .shortcut-icon {
+.taskbar-button .shortcut-icon {
   width: 1.45rem;
-}
-
-:root[data-theme="midnight"] .taskbar .shortcut-icon img {
-  filter: invert(1);
-}
-
-:root[data-theme="midnight"] .start-app .shortcut-icon {
-  padding: .2rem;
-  border-radius: .35rem;
-  background: #fff8f7;
 }
 
 .running-app {
@@ -434,30 +432,6 @@ button, a {
 
 .running-app[aria-pressed='true']::after {
   background: var(--glass-focus);
-}
-
-.desktop-mark {
-  --mark-size: 0.6rem;
-  display: grid;
-  grid-template-columns: repeat(2, var(--mark-size));
-  grid-template-rows: repeat(2, var(--mark-size));
-  gap: calc(var(--mark-size) * 0.24);
-  transform: rotate(-8deg);
-}
-
-.desktop-mark span {
-  border-radius: calc(var(--mark-size) * 0.33);
-  background: #ad3f5a;
-}
-
-.desktop-mark span:nth-child(2) {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  background: #d0617b;
-}
-
-.desktop-mark span:nth-child(3) {
-  background: #c83c45;
 }
 
 .search-button {
@@ -523,13 +497,12 @@ button, a {
   bottom: calc(100% + 0.45rem);
   left: 50%;
   transform: translateX(-50%);
-  width: min(clamp(23rem, 35vw, 33rem), calc(100vw - 1rem));
+  width: min(31rem, calc(100vw - 1rem));
   max-height: min(28rem, calc(100dvh - 7rem - env(safe-area-inset-bottom)));
   overflow: auto;
   border: 1px solid var(--glass-rim);
-  border-radius: 1.5rem;
-  background: var(--glass-sheen), var(--panel-surface);
-  box-shadow: var(--glass-edge), 0 0 0 1px rgb(var(--glass-shade) / 20%), var(--shadow-popover);
+  border-radius: 28px;
+  box-shadow: var(--shadow-popover);
 }
 
 .start-content {
@@ -578,9 +551,6 @@ button, a {
 .start-apps h2 {
   width: fit-content;
   margin: 0 0 0.55rem;
-  padding: .15rem .55rem;
-  border-radius: 1rem;
-  background: var(--panel-raised);
   font-size: 0.9375rem;
   font-weight: 650;
 }
@@ -593,31 +563,13 @@ button, a {
 }
 
 .start-app {
-  width: 4.75rem;
-  min-height: 4.4rem;
   border-radius: .85rem;
-  background: var(--panel-raised);
+  text-align: center;
 }
 
 .start-app:hover, .start-app:focus-visible {
-  background: var(--panel-hover);
-}
-
-.settings-app-icon {
-  --settings-icon-size: 2rem;
-  display: grid;
-  width: var(--settings-icon-size);
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: #eed0d5;
-  color: #7e3046;
-  font-size: calc(var(--settings-icon-size) * 0.7);
-  line-height: 1;
-}
-
-.taskbar .settings-app-icon, .window-title .settings-app-icon {
-  --settings-icon-size: 1.25rem;
+  border-color: var(--panel-edge);
+  background: transparent;
 }
 
 .start-footer, .start-profile {
@@ -630,7 +582,7 @@ button, a {
   gap: 0.5rem;
   padding: 0.5rem 1.25rem;
   border-top: 1px solid var(--panel-edge);
-  background: var(--panel-footer);
+  background: transparent;
   font-size: 0.875rem;
 }
 
@@ -665,23 +617,6 @@ button, a {
   box-shadow: 0 0 0 4px var(--glass-halo);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .taskbar::before {
-    background-color: rgb(var(--glass-tint) / 38%);
-    backdrop-filter: blur(9px) saturate(150%);
-  }
-
-  .start-panel {
-    background-color: rgb(var(--glass-tint) / 47%);
-    backdrop-filter: blur(12px) saturate(145%);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .taskbar::before { background-color: var(--panel-footer); backdrop-filter: none; }
-  .start-panel { background-color: var(--panel-surface); backdrop-filter: none; }
-}
-
 .document-icon {
   --document-size: 1.7rem;
   position: relative;
@@ -692,7 +627,7 @@ button, a {
   aspect-ratio: 0.85;
   border: 1px solid var(--panel-edge);
   border-radius: 25% 25% 18% 18%;
-  background: linear-gradient(160deg, #fff7f5, #edb9c5);
+  background: linear-gradient(160deg, #fff, #c8d5fa);
   color: var(--accent);
 }
 
@@ -702,12 +637,12 @@ button, a {
   background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 4px);
 }
 
-.shortcut .document-icon {
+:is(.shortcut, .start-app) .document-icon {
   --document-size: 2.175rem;
   box-shadow: 0 5px 12px rgb(32 10 20 / 32%);
 }
 
-.taskbar .document-icon, .window-title .document-icon {
+.taskbar-button .document-icon, .window-title .document-icon {
   --document-size: 1.075rem;
 }
 
@@ -719,13 +654,17 @@ button, a {
   width: var(--app-icon-size);
   aspect-ratio: 1;
   border-radius: var(--radius-small);
-  background: #462634;
-  color: #ffe0e8;
+  background: #1c2846;
+  color: #e6edff;
   font: 700 calc(var(--app-icon-size) * 0.53)/1 monospace;
 }
 
-.taskbar .terminal-app-icon, .window-title .terminal-app-icon {
+.taskbar-button .terminal-app-icon, .window-title .terminal-app-icon {
   --app-icon-size: 1.25rem;
+}
+
+:is(.shortcut, .start-app) .terminal-app-icon {
+  --app-icon-size: 2.625rem;
 }
 
 .desktop-window {
@@ -735,7 +674,7 @@ button, a {
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-medium);
+  border-radius: 22px;
   color: var(--panel-ink);
   box-shadow: var(--shadow-window);
 }
@@ -789,31 +728,13 @@ button, a {
   min-height: 2.75rem;
   padding-inline-start: 0.85rem;
   border-bottom: 1px solid var(--panel-edge);
-  background: var(--glass-sheen), var(--panel-footer);
-  box-shadow: var(--glass-edge);
   cursor: move;
   touch-action: none;
   user-select: none;
 }
 
 .desktop-window[data-active='false'] .window-titlebar {
-  background: var(--panel-surface);
   color: var(--panel-muted);
-  box-shadow: none;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .desktop-window[data-active='true'] .window-titlebar {
-    background-color: rgb(var(--glass-tint) / 88%);
-    backdrop-filter: blur(10px) saturate(130%);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .desktop-window[data-active='true'] .window-titlebar {
-    background-color: var(--panel-footer);
-    backdrop-filter: none;
-  }
 }
 
 .is-maximized .window-titlebar {
@@ -894,7 +815,7 @@ button, a {
 }
 
 .window-content {
-  background: var(--panel-raised);
+  background: color-mix(in srgb, var(--panel-raised) 80%, transparent);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -907,8 +828,7 @@ button, a {
   overflow: auto;
   padding: 0.25rem;
   border: 1px solid var(--panel-edge);
-  border-radius: 0.6rem;
-  background: var(--panel-raised);
+  border-radius: 16px;
   color: var(--panel-ink);
   box-shadow: 0 10px 32px rgb(29 8 18 / 40%);
 }
@@ -1000,117 +920,6 @@ button, a {
   border-bottom: 1px solid var(--panel-muted);
 }
 
-.settings-body {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0.9rem;
-  padding: 1.1rem;
-}
-
-.settings-card {
-  overflow: hidden;
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-medium);
-  background: var(--panel-raised);
-}
-
-.settings-wallpaper-preview, .settings-avatar-preview {
-  display: grid;
-  place-items: center;
-  height: 8.75rem;
-  background: radial-gradient(ellipse at 65% 22%, #f4b8c7, #c37890 80%);
-}
-
-.settings-wallpaper-preview img {
-  width: 100%;
-  height: 8.75rem;
-  object-fit: cover;
-  object-position: 62% center;
-}
-
-.settings-avatar-preview .avatar {
-  width: 5.5rem;
-}
-
-.settings-card-body {
-  display: grid;
-  gap: 0.65rem;
-  padding: 0.9rem;
-}
-
-.settings-card h3, .settings-filename, .settings-note {
-  margin: 0;
-}
-
-.settings-card h3 {
-  font-size: 1rem;
-}
-
-.settings-filename, .settings-note {
-  color: var(--panel-muted);
-  font-size: 0.875rem;
-  overflow-wrap: anywhere;
-}
-
-.settings-body > .settings-note {
-  grid-column: 1 / -1;
-}
-
-.settings-motion, .settings-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-}
-
-.settings-motion input {
-  margin: 0;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--accent);
-}
-
-.settings-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.5rem;
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--panel-edge);
-  border-radius: var(--radius-small);
-  background: var(--panel-raised);
-  color: var(--panel-ink);
-  font-size: inherit;
-  font-weight: 550;
-}
-
-.settings-file {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
-}
-
-.settings-button:hover {
-  background: var(--panel-hover);
-}
-
-.settings-file:hover {
-  background: #85314a;
-}
-
-.settings-file:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.settings-button:disabled, .settings-file:has(input:disabled) {
-  opacity: 0.6;
-  cursor: progress;
-}
-
 @keyframes appear {
   from { opacity: 0; transform: translateY(0.35rem); }
   to { opacity: 1; transform: translateY(0); }
@@ -1128,14 +937,6 @@ button, a {
 @media (max-width: 38rem) {
   .wallpaper-media img, .wallpaper-video {
     object-position: 67% center;
-  }
-
-  .settings-body {
-    padding: 0.85rem;
-  }
-
-  .settings-wallpaper-preview, .settings-wallpaper-preview img, .settings-avatar-preview {
-    height: 6.5rem;
   }
 
   .desktop-content {
@@ -1187,10 +988,7 @@ button, a {
   }
 }
 
-.content-app { padding: 1.25rem; display: grid; gap: 1rem; }
-.content-app h2, .content-app p { margin: 0; }
-.content-app label { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-.content-app select, #search-results button { font: inherit; color: inherit; padding: .5rem; border: 1px solid var(--panel-edge); border-radius: .4rem; background: var(--panel-raised); }
+#search-results button { font: inherit; color: inherit; padding: .5rem; border: 1px solid var(--panel-edge); border-radius: .4rem; background: var(--panel-raised); }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
 .project-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .4rem; }
 #search-results button { width: 100%; text-align: left; margin-block: .2rem; }
@@ -1211,7 +1009,7 @@ button, a {
 .shortcut:hover { transform: translateY(-3px); }
 .running-app { animation: taskbar-open 190ms ease-out; }
 @keyframes taskbar-open { 50% { transform: translateY(-4px); } }
-.lock-clock .clock-date { color: #fff; background: var(--label-background); padding: .25rem .6rem; border-radius: var(--radius-small); }
+.lock-clock .clock-date { color: #fff; }
 
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; transform: translateY(-200%); padding: .75rem; background: var(--panel-raised); color: var(--panel-ink); }
 .skip-link:focus { transform: none; }
@@ -1221,7 +1019,7 @@ button, a {
 .simple-view a { color: var(--accent); display: inline-block; min-height: 44px; padding-block: .5rem; }
 .simple-view section, .simple-view header { padding-block: 2rem; }
 @media (pointer: coarse) {
-  button, .start-app, .desktop-context button, .settings-button { min-height: 44px; min-width: 44px; }
+  button, .start-app, .desktop-context button { min-height: 44px; min-width: 44px; }
   .window-resize { min-width: 12px; min-height: 12px; }
 }
 @media (max-width: 767px) {
@@ -1234,7 +1032,7 @@ button, a {
   .taskbar { min-height: 56px; }
 }
 
-.notepad { height: 100%; min-height: 14rem; display: flex; flex-direction: column; background: var(--panel-raised); }
+.notepad { height: 100%; min-height: 14rem; display: flex; flex-direction: column; }
 .notepad-tabs, .notepad-toolbar, .notepad-find, .notepad-status { display: flex; align-items: center; gap: .3rem; padding: .35rem .5rem; border-bottom: 1px solid var(--panel-edge); }
 .notepad-tabs { overflow-x: auto; flex-shrink: 0; background: var(--panel-footer); }
 .notepad-tab { display: flex; flex: none; border: 1px solid var(--panel-edge); border-radius: var(--radius-small); }
@@ -1262,22 +1060,22 @@ button, a {
   isolation: isolate;
   height: 100%;
   min-height: 0;
-  background: linear-gradient(135deg, #1c121bea, #14111bf5);
+  background: linear-gradient(135deg, #151c32ea, #0d1327f5);
   font-family: 'JetBrains Mono', 'Fira Code', Consolas, ui-monospace, monospace;
 }
 .terminal-output { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .terminal-entry { white-space: pre-wrap; margin-bottom: .5rem; }
 .terminal-prompt { color: #a9edc5; }
-.terminal-session form { flex-wrap: wrap; border-top: 1px solid #665261; }
+.terminal-session form { flex-wrap: wrap; border-top: 1px solid #485579; }
 .terminal-session input { flex: 1 1 8rem; min-width: 0; }
 .terminal-session input:focus-visible { outline: none; }
 .terminal-session form:has(input:focus-visible) > .terminal-prompt {
   text-decoration: underline;
   text-underline-offset: .25em;
 }
-.terminal-session a { color: #ffc3d5; }
+.terminal-session a { color: #c4d3ff; }
 .terminal-session table { border-collapse: collapse; text-align: left; }
-.terminal-session th, .terminal-session td { padding: .2rem .5rem; border-bottom: 1px solid #665261; }
+.terminal-session th, .terminal-session td { padding: .2rem .5rem; border-bottom: 1px solid #485579; }
 .terminal-matrix { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: space-around; overflow: hidden; pointer-events: none; color: #65f0a0; opacity: .28; }
 .terminal-matrix span { writing-mode: vertical-rl; animation: terminal-rain var(--rain-duration) var(--rain-delay) linear infinite; }
 @keyframes terminal-rain { from { transform: translateY(-45%); } to { transform: translateY(110%); } }
@@ -1290,5 +1088,5 @@ button, a {
   border-radius: .4rem;
 }
 
-.shortcut .zzz-app-icon { width: 2.625rem; height: 2.625rem; }
-:is(.taskbar, .window-title) .zzz-app-icon { width: 1.25rem; height: 1.25rem; border-radius: .25rem; }
+:is(.shortcut, .start-app) .zzz-app-icon { width: 2.625rem; height: 2.625rem; }
+:is(.taskbar-button, .window-title) .zzz-app-icon { width: 1.25rem; height: 1.25rem; border-radius: .25rem; }

@@ -2,6 +2,7 @@
   --music-accent: var(--cover-accent, var(--accent));
   --music-hit: 2rem;
   position: absolute;
+  z-index: 0;
   top: 1rem;
   right: 1rem;
   display: grid;
@@ -11,22 +12,10 @@
   padding: calc(var(--music-hit) + .35rem) .9rem .75rem;
   overflow: auto;
   color: var(--text);
-  background: var(--glass-sheen), var(--panel-footer);
   border: 1px solid var(--glass-rim);
-  border-radius: 22px;
+  border-radius: 26px;
   box-shadow: var(--glass-edge), 0 .65rem 1.8rem rgba(24, 10, 19, .28);
   transition: width 220ms ease, border-radius 220ms ease;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .music-widget {
-    background-color: rgb(var(--glass-tint) / 90%);
-    backdrop-filter: blur(10px) saturate(135%);
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .music-widget { background-color: var(--panel-footer); backdrop-filter: none; }
 }
 
 .music-widget:focus-within { z-index: 8; }

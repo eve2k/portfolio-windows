@@ -2,6 +2,7 @@
   --panel-ink: #321f26;
   --panel-muted: #6c454f;
   --panel-surface: #f8e9eb;
+  --panel-fallback: #372330;
   --panel-raised: #fff8f7;
   --panel-footer: #f1dadd;
   --panel-edge: #e6bdc4;
@@ -18,16 +19,15 @@
   --shadow-window: 0 19px 65px rgb(29 8 18 / 60%);
   --shadow-popover: 0 16px 50px rgb(37 12 22 / 42%);
   --glass-tint: 255 229 238;
+  --glass-wash: 0.76;
   --glass-rim: #fff5f8;
   --glass-light: 255 248 251;
   --glass-shade: 102 32 61;
   --glass-focus: #802340;
   --glass-halo: #fff8f7;
-  --glass-sheen: linear-gradient(145deg, rgb(var(--glass-light) / 48%), transparent 28%, transparent 76%, rgb(var(--glass-light) / 16%));
   --glass-edge: inset 0 2px 2px rgb(var(--glass-light) / 60%), inset 0 -2px 4px rgb(var(--glass-shade) / 33%);
   --layer-taskbar: 2;
   --layer-menu: 10;
-  --label-background: #321b25;
 }
 :root[data-theme="sakura"] {
   --panel-ink: #382433; --panel-muted: #684156; --panel-surface: #fceaf3;
@@ -48,4 +48,29 @@
   --glass-shade: 11 8 29;
   --glass-focus: #f0c6ff;
   --glass-halo: #211c30;
+  --glass-wash: 0.72;
+}
+
+.workspace[data-wallpaper="topography"] {
+  --panel-ink: #f2f5ff;
+  --panel-muted: #bdc9e4;
+  --panel-fallback: #1c2646;
+  --panel-surface: #181f35;
+  --panel-raised: #1d2740;
+  --panel-footer: #151d32;
+  --panel-edge: #49587d;
+  --panel-hover: #324269;
+  --surface: var(--panel-footer);
+  --text: var(--panel-ink);
+  --text-muted: var(--panel-muted);
+  --accent: var(--desktop-accent, #8ea6ff);
+  --glass-tint: 15 22 42;
+  --glass-wash: 0.71;
+  --glass-rim: #697ba6;
+  --glass-light: 205 222 255;
+  --glass-shade: 8 13 30;
+  --glass-focus: #b6c8ff;
+  --glass-halo: #151d32;
+  --shadow-window: 0 22px 70px rgb(5 9 23 / 54%);
+  --shadow-popover: 0 12px 44px rgb(5 9 23 / 45%);
 }

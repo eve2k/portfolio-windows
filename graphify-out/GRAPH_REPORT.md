@@ -1,17 +1,17 @@
-# Graph Report - portfolio  (2026-12-03)
+# Graph Report - portfolio  (2026-12-06)
 
 ## Corpus Check
-- 67 files · ~61,950 words
+- 73 files · ~70,669 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 2, .example 1, .zip 1)
 
 ## Summary
-- 381 nodes · 762 edges · 14 communities (13 shown, 1 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.78)
+- 448 nodes · 881 edges · 16 communities (15 shown, 1 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 18 edges (avg confidence: 0.75)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `222a3e05`
+- Built from commit: `1e60fcc5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,55 +25,57 @@
 - terminal.jsx
 - package.json
 - profile.jsx
-- MusicPlayer
-- preferences.jsx
+- liquid-glass.tsx
+- Topography.jsx
 - vercel.json
 - _lib/zzz.ts
+- music-player.jsx
+- compilerOptions
 
 ## God Nodes (most connected - your core abstractions)
-1. `App()` - 18 edges
-2. `Notepad()` - 16 edges
-3. `react` - 16 edges
-4. `DesktopSurface()` - 14 edges
-5. `Taskbar()` - 14 edges
-6. `usePreferences()` - 14 edges
-7. `create-new-feature.sh script` - 14 edges
-8. `Window()` - 13 edges
-9. `MusicPlayer()` - 12 edges
-10. `adaptZzz()` - 10 edges
+1. `react` - 18 edges
+2. `App()` - 18 edges
+3. `Notepad()` - 16 edges
+4. `Taskbar()` - 15 edges
+5. `MusicPlayer()` - 15 edges
+6. `create-new-feature.sh script` - 14 edges
+7. `Topography()` - 14 edges
+8. `DesktopSurface()` - 14 edges
+9. `Window()` - 14 edges
+10. `usePreferences()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `LockScreen()` --calls--> `Clock()`  [EXTRACTED]
-  src/main.jsx → src/desktop-shell.jsx
-- `launch()` --calls--> `openApp()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/window-manager.jsx
-- `DesktopSurface()` --calls--> `MusicPlayer()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/music-player.jsx
-- `Taskbar()` --calls--> `Avatar()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/personalization.jsx
-- `choose()` --calls--> `openApp()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/window-manager.jsx
+- `request()` --calls--> `fetch()`  [EXTRACTED]
+  tests/games-api.test.ts → api/games/[game].ts
+- `updateAppearance()` --calls--> `saveAppearance()`  [EXTRACTED]
+  src/main.jsx → src/appearance.js
+- `Games()` --calls--> `Tabs()`  [EXTRACTED]
+  src/apps/games.jsx → src/apps/games/tabs.jsx
+- `loadNotes()` --indirect_call--> `migrateNoteTemplate()`  [INFERRED]
+  src/apps/notepad-state.js → src/data/notes.js
+- `Notepad()` --indirect_call--> `readNotebook()`  [INFERRED]
+  src/apps/notepad.jsx → src/apps/notepad-state.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 1 thin omitted)
+## Communities (16 total, 1 thin omitted)
 
 ### Community 0 - "desktop-shell.jsx"
 Cohesion: 0.09
-Nodes (39): react, AppIcon(), AppLink(), DocumentIcon(), SettingsIcon(), TerminalIcon(), ZzzIcon(), appRegistry (+31 more)
+Nodes (40): react, AppIcon(), AppLink(), DocumentIcon(), TerminalIcon(), ZzzIcon(), appRegistry, Notepad (+32 more)
 
 ### Community 1 - "steps"
 Cohesion: 0.05
 Nodes (37): args, inputs, integration, spec, speckit_review_plan_verdict, speckit_review_spec_verdict, default, prompt (+29 more)
 
 ### Community 2 - "main.jsx"
-Cohesion: 0.14
-Nodes (27): defaultAppearance, defaultAvatar, defaultPoster, loadAppearance(), openDatabase(), readAsset(), runStorageTransaction(), saveAppearance() (+19 more)
+Cohesion: 0.09
+Nodes (36): defaultAppearance, defaultAvatar, defaultPoster, loadAppearance(), openDatabase(), runStorageTransaction(), saveAppearance(), GamePanel() (+28 more)
 
 ### Community 3 - "Notepad"
-Cohesion: 0.11
-Nodes (22): inline(), Markdown(), Menu(), Notepad(), close(), edit(), remember(), replay() (+14 more)
+Cohesion: 0.12
+Nodes (21): inline(), Markdown(), Menu(), Notepad(), close(), edit(), remember(), replay() (+13 more)
 
 ### Community 4 - "common.sh"
 Cohesion: 0.12
@@ -88,20 +90,20 @@ Cohesion: 0.21
 Nodes (18): isDirectory(), listPath(), resolvePath(), virtualFiles(), Link(), Terminal(), execute(), onKeyDown() (+10 more)
 
 ### Community 7 - "package.json"
-Cohesion: 0.07
-Nodes (23): dependencies, react@^19.3.1, react-dom@^19.3.1, devDependencies, vite@^8.4.1, @vitejs/plugin-react@^6.3.0, vitest@^4.1.12, engines (+15 more)
+Cohesion: 0.06
+Nodes (31): devDependencies, tailwindcss@^4.3.5, @tailwindcss/vite@^4.3.5, @types/react@^19.3.3, @types/react-dom@^19.3.0, typescript@^7.0.2, vite@^8.4.1, @vitejs/plugin-react@^6.3.0 (+23 more)
 
 ### Community 8 - "profile.jsx"
-Cohesion: 0.13
-Nodes (18): GamePanel(), Games(), Tabs(), themes, discSetEffects(), discSlots, AgentDetail(), Agents() (+10 more)
+Cohesion: 0.18
+Nodes (13): Tabs(), discSetEffects(), discSlots, AgentDetail(), Agents(), DriveDiscs(), localized(), Overview() (+5 more)
 
-### Community 9 - "MusicPlayer"
-Cohesion: 0.21
-Nodes (11): tracks, signIn(), fitWidgetPosition(), formatTime(), MusicPlayer(), changeTrack(), play(), toggle() (+3 more)
+### Community 9 - "liquid-glass.tsx"
+Cohesion: 0.11
+Nodes (25): dependencies, clsx@^2.1.1, motion@^15.0.1, react@^19.3.1, react-dom@^19.3.1, tailwind-merge@^3.7.3, clsx, motion (+17 more)
 
-### Community 10 - "preferences.jsx"
-Cohesion: 0.29
-Nodes (10): browserLanguage, dictionary, defaults, labels, themes, visualThemes, wallpapers, Context (+2 more)
+### Community 10 - "Topography.jsx"
+Cohesion: 0.17
+Nodes (21): clamp(), compile(), corner(), DIRECTIONS, fineDetail(), HOVER_EFFECTS, lattice(), lens() (+13 more)
 
 ### Community 11 - "vercel.json"
 Cohesion: 0.40
@@ -109,7 +111,15 @@ Nodes (4): buildCommand, framework, headers, outputDirectory
 
 ### Community 13 - "_lib/zzz.ts"
 Cohesion: 0.09
-Nodes (29): adapters, fallback(), fetch(), adaptZzz(), discStat(), localizedName(), name(), weapon() (+21 more)
+Nodes (31): adapters, fallback(), fetch(), adaptZzz(), discStat(), localizedName(), name(), weapon() (+23 more)
+
+### Community 14 - "music-player.jsx"
+Cohesion: 0.20
+Nodes (12): tracks, signIn(), fitWidgetPosition(), formatTime(), MusicPlayer(), changeTrack(), play(), skipTrack() (+4 more)
+
+### Community 15 - "compilerOptions"
+Cohesion: 0.18
+Nodes (10): compilerOptions, jsx, lib, module, moduleResolution, noEmit, skipLibCheck, strict (+2 more)
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -117,17 +127,17 @@ Nodes (29): adapters, fallback(), fetch(), adaptZzz(), discStat(), localizedName
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `desktop-shell.jsx` to `main.jsx`, `Notepad`, `terminal.jsx`, `package.json`, `profile.jsx`, `MusicPlayer`, `preferences.jsx`?**
-  _High betweenness centrality (0.225) - this node is a cross-community bridge._
+- **Why does `react` connect `desktop-shell.jsx` to `main.jsx`, `Notepad`, `terminal.jsx`, `package.json`, `profile.jsx`, `liquid-glass.tsx`, `Topography.jsx`, `music-player.jsx`?**
+  _High betweenness centrality (0.288) - this node is a cross-community bridge._
 - **Should `desktop-shell.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08874912648497554 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08754208754208755 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `_lib/zzz.ts` to `profile.jsx`, `package.json`?**
-  _High betweenness centrality (0.076) - this node is a cross-community bridge._
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
-- **Why does `usePreferences()` connect `desktop-shell.jsx` to `profile.jsx`, `preferences.jsx`, `main.jsx`, `terminal.jsx`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `main.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13709677419354838 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09131205673758866 - nodes in this community are weakly interconnected._
 - **Should `Notepad` be split into smaller, more focused modules?**
-  _Cohesion score 0.11264367816091954 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11822660098522167 - nodes in this community are weakly interconnected._
+- **Should `common.sh` be split into smaller, more focused modules?**
+  _Cohesion score 0.1241565452091768 - nodes in this community are weakly interconnected._

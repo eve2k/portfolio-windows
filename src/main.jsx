@@ -5,10 +5,13 @@ import { createRoot } from 'react-dom/client';
 import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
 import { Clock, Desktop } from './desktop-shell';
 import { startMusic } from './music-player';
+import { useSoundEffects } from './sound-effects';
 import { Avatar, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
 import './styles.css';
 import { Preferences, usePreferences } from './preferences';
 import { wallpapers } from './data/wallpapers';
+import { defaults } from './data/settings';
+import { GlassSurface } from './components/ui/glass-surface';
 
 function BootScreen() {
   const { values } = usePreferences();
@@ -25,9 +28,10 @@ function LockScreen({ onContinue }) {
   return (
     <main id="main-content" tabIndex={-1} className="screen lock-screen" aria-label="Lock screen">
       <Clock lockScreen />
-      <button className="lock-button" onClick={onContinue} type="button">
-        <span>Continue to sign in</span>
-      </button>
+      <div className="lock-action">
+        <GlassSurface radius={22} />
+        <button className="lock-button" onClick={onContinue} type="button">Continue to sign in</button>
+      </div>
     </main>
   );
 }
@@ -36,6 +40,7 @@ function LoginScreen({ onLogin, loginRef, isSigningIn, avatarSrc }) {
   return (
     <main id="main-content" tabIndex={-1} className="screen login-screen" aria-labelledby="login-title">
       <div className="login-content">
+        <GlassSurface radius={32} />
         <Avatar src={avatarSrc} />
         <h1 id="login-title">eve2k</h1>
         <button
@@ -58,11 +63,11 @@ function LoginScreen({ onLogin, loginRef, isSigningIn, avatarSrc }) {
 function App() {
   const [screen, setScreen] = useState('boot');
   const [preferences, setPreferences] = useState({});
-  const [storageFailed, setStorageFailed] = useState(false);
   const posterRef = useRef(null);
   const loginRef = useRef(null);
   const headingRef = useRef(null);
   const musicAudioRef = useRef(null);
+  const playSound = useSoundEffects();
   const shouldMoveFocus = useRef(false);
   const appearance = { ...defaultAppearance, ...preferences };
   const systemReducedMotion = useReducedMotion();
@@ -71,15 +76,15 @@ function App() {
   const avatarSrc = useObjectUrl(appearance.avatar) || defaultAvatar;
   const customWallpaper = useWallpaper(appearance.wallpaper, reducedMotion);
   const preset = wallpapers.find(item => item.id === values.wallpaper);
-  const wallpaper = appearance.wallpaper.asset ? customWallpaper : { isVideo: Boolean(preset.video), poster: preset.poster, video: !reducedMotion && appearance.wallpaper.animated ? preset.video : undefined };
+  const topography = !appearance.wallpaper.asset && preset.id === 'topography';
+  const glassTheme = topography || values.theme === 'midnight' ? 'dark' : 'light';
+  const wallpaper = appearance.wallpaper.asset ? customWallpaper : { poster: preset.poster, video: !reducedMotion && appearance.wallpaper.animated ? preset.video : undefined };
 
   useEffect(() => {
     let mounted = true;
     loadAppearance().then((saved) => {
       if (mounted) setPreferences((current) => ({ ...saved, ...current }));
-    }).catch(() => {
-      if (mounted) setStorageFailed(true);
-    });
+    }).catch(() => { /* Keep the default appearance if storage is unavailable. */ });
     return () => { mounted = false; };
   }, []);
 
@@ -129,22 +134,26 @@ function App() {
   }
 
   function signIn() {
+    playSound('dot');
     startMusic(musicAudioRef.current);
     setScreen('signing-in');
   }
 
   function updateAppearance(key, value) {
     setPreferences((current) => ({ ...current, [key]: value }));
-    saveAppearance(key, value).catch(() => setStorageFailed(true));
+    saveAppearance(key, value).catch(() => { /* The appearance still updates for this session. */ });
   }
 
   if (new URLSearchParams(window.location.search).get('simple') === '1') return <SimpleView />;
 
   return (
-    <div className="workspace"><a className="skip-link" href="#main-content">Skip to content</a>
+    <div className="workspace" data-wallpaper={topography ? 'topography' : undefined} data-glass-theme={glassTheme}
+      style={values.accent !== defaults.accent ? { '--desktop-accent': values.accent } : undefined}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <audio ref={musicAudioRef} preload="metadata" />
       {screen === 'boot' && <BootScreen />}
-      <Wallpaper poster={wallpaper.poster} posterRef={posterRef} video={screen === 'boot' ? undefined : wallpaper.video} />
+      <Wallpaper poster={wallpaper.poster} posterRef={posterRef} video={screen === 'boot' ? undefined : wallpaper.video}
+        interactive={topography && screen === 'desktop' && appearance.wallpaper.animated && !reducedMotion} />
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
         <LoginScreen onLogin={signIn} loginRef={loginRef} isSigningIn={screen === 'signing-in'} avatarSrc={avatarSrc} />
@@ -154,7 +163,9 @@ function App() {
           onReturnToLogin={() => changeScreen('login')}
           headingRef={headingRef}
           musicAudioRef={musicAudioRef}
-          settings={{ appearance, avatarSrc, wallpaper, reducedMotion, storageFailed, onUpdate: updateAppearance }}
+          avatarSrc={avatarSrc}
+          reducedMotion={reducedMotion}
+          onUpdate={updateAppearance}
         />
       )}
     </div>

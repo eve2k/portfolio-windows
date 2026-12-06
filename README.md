@@ -23,10 +23,10 @@ Visit /?simple=1 for the scrolling portfolio.
 - `src/data/content.ts` holds the profile, projects, skills, and contact details shared by the desktop and Simple view.
 - Put MP3 files in `public/audio/music/` and add their metadata and URLs in `src/data/tracks.ts`.
 - src/data/wallpapers.ts holds wallpaper presets.
-- src/data/i18n.ts and settings.ts hold language and settings labels.
+- `src/data/i18n.ts` and `src/data/settings.ts` hold translations and desktop defaults.
 - Add apps to src/apps/registry.ts.
 
-Settings and player preferences use localStorage with in-memory fallback. Uploaded personalization assets use IndexedDB.
+Desktop and player preferences use localStorage with in-memory fallback. Previously uploaded wallpapers and avatars are still read from IndexedDB.
 
 ## Images
 

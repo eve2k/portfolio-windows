@@ -9,9 +9,14 @@ import { usePreferences } from './preferences';
 import { commands } from './data/terminal';
 import { Avatar } from './personalization';
 import { useWindowManager, WindowManager } from './window-manager';
+import { GlassSurface } from './components/ui/glass-surface';
 
 function DesktopMark() {
-  return <span className="desktop-mark" aria-hidden="true"><span /><span /><span /></span>;
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden="true">
+    <path d="M3 14c0-4 4-8 9-8s9 4 9 8c0 3-4 5-9 5s-9-2-9-5Z" />
+    <path d="M7 14c0-2 2-5 5-5s5 3 5 5-2 2.5-5 2.5S7 16 7 14Z" />
+    <path d="M11 13h2" strokeLinecap="round" />
+  </svg>;
 }
 
 export function Clock({ lockScreen = false }) {
@@ -95,6 +100,7 @@ function Taskbar({ onReturnToLogin, avatarSrc }) {
 
   return (
     <div className="taskbar" role="group" aria-label="Taskbar">
+      <GlassSurface radius={26} />
       <div
         className="taskbar-center"
         ref={containerRef}
@@ -143,6 +149,7 @@ function Taskbar({ onReturnToLogin, avatarSrc }) {
         })}
 
         <div className="start-panel" id="start-panel" role="region" aria-label="Start menu" hidden={!isOpen}>
+          {isOpen && <GlassSurface radius={28} />}
           <div className="start-content">
             <label className="start-search">
               <span className="search-icon" aria-hidden="true" />
@@ -224,7 +231,7 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) onDismiss();
       }}
     >
-      <button role="menuitem" type="button" onClick={() => launch('settings')}>Change wallpaper</button>
+      <GlassSurface radius={16} />
       <button role="menuitem" type="button" onClick={() => launch('terminal')}>Open Terminal</button>
       <button role="menuitem" type="button" onClick={onRefresh}>Refresh</button>
       <button role="menuitem" type="button" onClick={() => launch('notepad', { note: 'intro' })}>About this site</button>
@@ -232,10 +239,10 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
   );
 }
 
-function DesktopSurface({ onReturnToLogin, headingRef, settings, musicAudioRef }) {
+function DesktopSurface({ onReturnToLogin, headingRef, avatarSrc, onUpdate, musicAudioRef }) {
   const { values } = usePreferences();
   const text = dictionary[values.language];
-  const { areaRef, windows, focusedId, openApp, exitWindow } = useWindowManager();
+  const { areaRef, windows, openApp, exitWindow } = useWindowManager();
   const [selectedId, setSelectedId] = useState(null);
   const [contextMenu, setContextMenu] = useState(null);
   const [iconRevision, setIconRevision] = useState(0);
@@ -258,9 +265,6 @@ function DesktopSurface({ onReturnToLogin, headingRef, settings, musicAudioRef }
       event.preventDefault();
       setContextMenu(null);
       contextMenu.target?.focus({ preventScroll: true });
-    } else if (appRegistry.some((app) => app.id === focusedId && app.dialog)) {
-      event.preventDefault();
-      exitWindow('close', focusedId);
     }
   }
 
@@ -278,7 +282,7 @@ function DesktopSurface({ onReturnToLogin, headingRef, settings, musicAudioRef }
           showContextMenu(event.clientX, event.clientY, event.target.closest('.shortcut') ?? headingRef.current);
         }}
       >
-        <h1 className="sr-only" id="desktop-title" ref={headingRef} tabIndex={-1}>eve2k’s desktop</h1>
+        <h1 className="desktop-title" id="desktop-title" ref={headingRef} tabIndex={-1} aria-label="eve2k’s desktop">eve2k</h1>
         <div key={iconRevision} className="desktop-shortcuts" role="group" aria-label="Desktop icons">
           {pinnedApps.map((app) => app.kind === 'link' ? (
             <AppLink
@@ -314,7 +318,7 @@ function DesktopSurface({ onReturnToLogin, headingRef, settings, musicAudioRef }
           const Content = app.component;
           return (
             <Window key={entry.id} app={app} entry={entry} layer={index + 1}>
-              <Suspense fallback={<p role="status">Loading app…</p>}><Content {...settings} request={entry.request} openApp={openApp} openMusic={() => {
+               <Suspense fallback={<p role="status">Loading app…</p>}><Content onUpdate={onUpdate} request={entry.request} openApp={openApp} openMusic={() => {
                 exitWindow('minimize', entry.id);
                 requestAnimationFrame(() => areaRef.current?.querySelector('.music-play, .music-compact-play')?.focus());
               }} /></Suspense>
@@ -335,14 +339,14 @@ function DesktopSurface({ onReturnToLogin, headingRef, settings, musicAudioRef }
           />
         )}
       </div>
-      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={settings.avatarSrc} />
+      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={avatarSrc} />
     </main>
   );
 }
 
-export function Desktop(props) {
+export function Desktop({ reducedMotion, ...props }) {
   return (
-    <WindowManager reducedMotion={props.settings.reducedMotion}>
+    <WindowManager reducedMotion={reducedMotion}>
       <DesktopSurface {...props} />
     </WindowManager>
   );

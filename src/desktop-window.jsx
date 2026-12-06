@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppIcon } from './apps/app-icon';
+import { GlassSurface } from './components/ui/glass-surface';
 import { useWindowManager } from './window-manager';
 import { frameLimits, moveFrame, windowMotionMs } from './window-state';
 import './apps/games/zzz/zzz-window.css';
@@ -9,7 +10,7 @@ const resizeEdges = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 export function Window({ app, entry, layer, children }) {
   const { areaRef, focusedId, dispatch, exitWindow, reducedMotion } = useWindowManager();
   const { id, frame, maximized, status } = entry;
-  const { title, icon, dialog } = app;
+  const { title, icon } = app;
   const [mobile, setMobile] = useState(() => matchMedia('(max-width: 767px)').matches);
   useEffect(() => {
     const media = matchMedia('(max-width: 767px)');
@@ -74,7 +75,7 @@ export function Window({ app, entry, layer, children }) {
       hidden={status === 'minimized' || (mobile && id !== focusedId)}
       inert={status !== 'open' || (mobile && id !== focusedId)}
       onKeyDown={event => {
-        if (event.key !== 'Tab' || (!mobile && !dialog) || id !== focusedId) return;
+        if (event.key !== 'Tab' || !mobile || id !== focusedId) return;
         const nodes = [...windowRef.current.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(node => !node.disabled && node.getClientRects().length);
         const first = nodes[0], last = nodes[nodes.length - 1];
         if (!first) { event.preventDefault(); return; }
@@ -91,6 +92,7 @@ export function Window({ app, entry, layer, children }) {
       style={{ ...position, zIndex: layer, '--window-motion': `${windowMotionMs}ms` }}
       tabIndex={-1}
     >
+      <GlassSurface radius={maximized || mobile ? 0 : 22} />
       <header
         className="window-titlebar"
         onPointerDown={(event) => startInteraction(event, 'move')}

@@ -2,10 +2,6 @@ export function DocumentIcon() {
   return <span className="document-icon" aria-hidden="true"><span /></span>;
 }
 
-export function SettingsIcon() {
-  return <span className="settings-app-icon" aria-hidden="true">⚙</span>;
-}
-
 export function TerminalIcon() {
   return <span className="terminal-app-icon" aria-hidden="true">›_</span>;
 }

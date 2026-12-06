@@ -1,5 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import { tracks } from './data/tracks';
+import { GlassSurface } from './components/ui/glass-surface';
+import { useSoundEffects } from './sound-effects';
 import './music-player.css';
 
 const storageKey = 'eve2k-music';
@@ -51,6 +53,7 @@ function PlayerIcon({ name }) {
 }
 export function MusicPlayer({ audioRef }) {
   const [preferences, setPreferences] = useState(() => ({ ...readPreferences(), ...(matchMedia('(max-width: 767px)').matches ? { collapsed: true } : {}) }));
+  const playSound = useSoundEffects();
   const [widgetPosition, setWidgetPosition] = useState(null);
   const [trackIndex, setTrackIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -112,6 +115,10 @@ export function MusicPlayer({ audioRef }) {
     setTrackIndex(next); setPosition(0); setDuration(0); setNotice('');
     audioRef.current.src = tracks[next].src;
     if (autoplay) play();
+  }
+  function skipTrack(offset) {
+    if (!preferences.muted && preferences.volume > 0) playSound('skip');
+    changeTrack(offset);
   }
   const ended = useEffectEvent(() => {
     if (preferences.repeat === 'one') { audioRef.current.currentTime = 0; play(); }
@@ -193,6 +200,7 @@ export function MusicPlayer({ audioRef }) {
   const playLabel = playing ? 'Pause' : 'Play';
   return <section ref={widgetRef} className={'music-widget' + (preferences.collapsed ? ' is-collapsed' : '')} data-positioned={Boolean(widgetPosition)} data-playing={playing} data-dragging={dragging} data-hidden-tab={hidden} aria-label="Music player"
     style={{ left: widgetPosition?.x, top: widgetPosition?.y, right: widgetPosition ? 'auto' : undefined, '--cover-accent': coverAccent?.cover === track.cover ? coverAccent.color : undefined }}>
+    <GlassSurface radius={preferences.collapsed ? 999 : 26} />
     <div className="music-drag-handle" title="Drag to move; arrow keys to reposition" aria-label="Move music player" role="button" tabIndex={0}
       onKeyDown={event => {
         const moves = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] };
@@ -244,9 +252,9 @@ export function MusicPlayer({ audioRef }) {
         </div>
         <div className="music-transport">
           <button className="music-shuffle" aria-label="Shuffle" title="Shuffle" aria-pressed={shuffle} onClick={() => setShuffle(!shuffle)}><PlayerIcon name="shuffle" /></button>
-          <button aria-label="Previous track" title="Previous track" onClick={() => changeTrack(-1)}><PlayerIcon name="previous" /></button>
+          <button aria-label="Previous track" title="Previous track" onClick={() => skipTrack(-1)}><PlayerIcon name="previous" /></button>
           <button ref={playRef} className="music-play" aria-label={playLabel} title={playLabel} onClick={toggle}><PlayerIcon name={playing ? 'pause' : 'play'} /></button>
-          <button aria-label="Next track" title="Next track" onClick={() => changeTrack(1)}><PlayerIcon name="next" /></button>
+          <button aria-label="Next track" title="Next track" onClick={() => skipTrack(1)}><PlayerIcon name="next" /></button>
           <button className="music-repeat" aria-label={repeatLabel} title={repeatLabel} aria-pressed={preferences.repeat !== 'off'}
             onClick={() => update({ repeat: { off: 'all', all: 'one', one: 'off' }[preferences.repeat] })}>
             <PlayerIcon name="repeat" />{preferences.repeat === 'one' && <span className="music-one-badge" aria-hidden="true">1</span>}
@@ -256,7 +264,11 @@ export function MusicPlayer({ audioRef }) {
           <button aria-label={muteLabel} title={muteLabel} aria-pressed={speakerState === 'muted'} onClick={toggleMute}><PlayerIcon name={speakerState} /></button>
           <input type="range" aria-label="Volume" aria-valuetext={volume + '%' + (preferences.muted ? ' (muted)' : '')}
             min="0" max="100" step="1" value={volume} style={{ '--range-fill': volume + '%' }}
-            onChange={event => update({ volume: event.currentTarget.valueAsNumber / 100 })} />
+            onChange={event => {
+              const nextVolume = event.currentTarget.valueAsNumber / 100;
+              if (!preferences.muted && nextVolume > 0) playSound('level');
+              update({ volume: nextVolume });
+            }} />
         </div>
       </div>
     )}
