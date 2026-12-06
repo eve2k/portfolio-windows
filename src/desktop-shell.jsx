@@ -19,7 +19,7 @@ function DesktopMark() {
   </svg>;
 }
 
-export function Clock({ lockScreen = false }) {
+export function Clock({ lockScreen = false, visitCount }) {
   const { values } = usePreferences();
   const locale = values.language === 'vi' ? 'vi-VN' : 'en-GB';
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long' });
@@ -50,20 +50,37 @@ export function Clock({ lockScreen = false }) {
     <span className="clock-time">{timeFormat.format(now)}</span><span className="clock-date">{dateFormat.format(now)}</span>
   </time>;
   if (lockScreen) return clock;
+  const count = visitCount === undefined ? '—' : new Intl.NumberFormat(locale).format(visitCount);
+  const visitsLabel = text.visits;
   return <div className="clock-container" ref={clockRef} onKeyDown={event => { if (event.key === 'Escape' && calendarOpen) { event.preventDefault(); setCalendarOpen(false); clockButton.current?.focus(); } }}>
-    <button className="clock-trigger" ref={clockButton} aria-label={text.calendar} aria-expanded={calendarOpen} aria-controls="calendar-popover" onClick={() => setCalendarOpen(!calendarOpen)}>{clock}</button>
-    {calendarOpen && <section id="calendar-popover" aria-label={text.calendar}><Calendar locale={locale} now={now} text={text} /></section>}
+    <button className="clock-trigger" ref={clockButton} aria-label={text.calendar} aria-describedby="taskbar-visits" aria-expanded={calendarOpen} aria-controls="calendar-popover" onClick={() => setCalendarOpen(!calendarOpen)}>
+      <span className="taskbar-visits" title={`${visitsLabel}: ${count}`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+          <circle cx="9" cy="8" r="3" /><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M17 5.2a3 3 0 0 1 0 5.6M18 13.2a4 4 0 0 1 3 3.8v2" />
+        </svg>
+        <span id="taskbar-visits"><span className="sr-only">{visitsLabel}: </span>{count}</span>
+      </span>
+      {clock}
+    </button>
+    {calendarOpen && <section id="calendar-popover" aria-label={text.calendar}>
+      <Calendar locale={locale} now={now} text={text}>
+        <footer className="calendar-visits"><span>{visitsLabel}</span><strong>{count}</strong></footer>
+      </Calendar>
+    </section>}
   </div>;
 
 }
 
-function Taskbar({ onReturnToLogin, avatarSrc }) {
-  const { values } = usePreferences();
+function Taskbar({ onReturnToLogin, avatarSrc, visitCount }) {
+  const { values, update } = usePreferences();
   const text = dictionary[values.language];
   const { windows, focusedId, openApp, exitWindow } = useWindowManager();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeResult, setActiveResult] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const dockRef = useRef(null);
+  const hideTimer = useRef(null);
   const containerRef = useRef(null);
   const triggerRef = useRef(null);
   const searchRef = useRef(null);
@@ -88,6 +105,28 @@ function Taskbar({ onReturnToLogin, avatarSrc }) {
     return () => document.removeEventListener('pointerdown', handleOutsidePointer);
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!values.autoHideTaskbar) {
+      setRevealed(false);
+      return;
+    }
+    function dismiss(event) {
+      if (dockRef.current?.contains(event.target)) return;
+      clearTimeout(hideTimer.current);
+      setRevealed(false);
+    }
+    document.addEventListener('pointerdown', dismiss);
+    return () => {
+      clearTimeout(hideTimer.current);
+      document.removeEventListener('pointerdown', dismiss);
+    };
+  }, [values.autoHideTaskbar]);
+
+  function reveal() {
+    clearTimeout(hideTimer.current);
+    setRevealed(true);
+  }
+
   function openPanel(event) {
     triggerRef.current = event.currentTarget;
     if (isOpen) {
@@ -99,7 +138,21 @@ function Taskbar({ onReturnToLogin, avatarSrc }) {
   }
 
   return (
-    <div className="taskbar" role="group" aria-label="Taskbar">
+    <div className="taskbar-dock" ref={dockRef} data-autohide={values.autoHideTaskbar} data-revealed={revealed}
+      onPointerEnter={event => {
+        if (values.autoHideTaskbar && event.pointerType !== 'touch') reveal();
+      }}
+      onPointerLeave={event => {
+        if (!values.autoHideTaskbar || event.pointerType === 'touch') return;
+        clearTimeout(hideTimer.current);
+        hideTimer.current = window.setTimeout(() => setRevealed(false), 400);
+      }}>
+      {values.autoHideTaskbar && <button type="button" className="taskbar-edge" aria-label={text.showTaskbar} aria-controls="desktop-taskbar"
+        onClick={event => {
+          reveal();
+          if (event.detail === 0) document.getElementById('start-button')?.focus({ preventScroll: true });
+        }} />}
+      <div id="desktop-taskbar" className="taskbar" role="group" aria-label="Taskbar">
       <GlassSurface radius={26} />
       <div
         className="taskbar-center"
@@ -177,17 +230,22 @@ function Taskbar({ onReturnToLogin, avatarSrc }) {
           </div>
           <div className="start-footer">
             <div className="start-profile"><Avatar src={avatarSrc} small /><span>eve2k</span></div>
+            <button className="start-action" type="button" aria-pressed={values.autoHideTaskbar}
+              onClick={() => update('autoHideTaskbar', !values.autoHideTaskbar)}>{text.autoHideTaskbar}</button>
             <button className="start-action" onClick={onReturnToLogin} type="button">{text.signout}</button>
           </div>
         </div>
       </div>
-      <Clock />
+      <Clock visitCount={visitCount} />
+      </div>
     </div>
   );
 }
 
 function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
   const { openApp } = useWindowManager();
+  const { values, update } = usePreferences();
+  const text = dictionary[values.language];
   const menuRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -218,7 +276,7 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
       role="menu"
       aria-label="Desktop context menu"
       onKeyDown={event => {
-        const items = [...event.currentTarget.querySelectorAll('[role="menuitem"]')];
+        const items = [...event.currentTarget.querySelectorAll('[role^="menuitem"]')];
         const index = items.indexOf(document.activeElement);
         let next;
         if (event.key === 'ArrowDown') next = (index + 1) % items.length;
@@ -233,13 +291,19 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
     >
       <GlassSurface radius={16} />
       <button role="menuitem" type="button" onClick={() => launch('terminal')}>Open Terminal</button>
+      <button role="menuitemcheckbox" type="button" aria-checked={values.autoHideTaskbar}
+        onClick={() => {
+          update('autoHideTaskbar', !values.autoHideTaskbar);
+          onDismiss();
+          origin.target?.focus({ preventScroll: true });
+        }}>{text.autoHideTaskbar}{values.autoHideTaskbar && <span aria-hidden="true"> ✓</span>}</button>
       <button role="menuitem" type="button" onClick={onRefresh}>Refresh</button>
       <button role="menuitem" type="button" onClick={() => launch('notepad', { note: 'intro' })}>About this site</button>
     </div>
   );
 }
 
-function DesktopSurface({ onReturnToLogin, headingRef, avatarSrc, onUpdate, musicAudioRef }) {
+function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, onUpdate, musicAudioRef, visitCount }) {
   const { values } = usePreferences();
   const text = dictionary[values.language];
   const { areaRef, windows, openApp, exitWindow } = useWindowManager();
@@ -254,10 +318,13 @@ function DesktopSurface({ onReturnToLogin, headingRef, avatarSrc, onUpdate, musi
 
   function handleKeyDown(event) {
     if (event.defaultPrevented) return;
-    if ((event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) && areaRef.current.contains(event.target) && !event.target.closest('.desktop-window, .music-widget, .desktop-context')) {
+    const desktopFocused = event.target === desktopRef.current;
+    if ((event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) &&
+        (desktopFocused || areaRef.current.contains(event.target)) &&
+        !event.target.closest('.desktop-window, .music-widget, .desktop-context')) {
       event.preventDefault();
       const bounds = event.target.getBoundingClientRect();
-      showContextMenu(bounds.left, bounds.bottom, event.target);
+      showContextMenu(bounds.left, desktopFocused ? bounds.top : bounds.bottom, event.target);
       return;
     }
     if (event.key !== 'Escape') return;
@@ -269,7 +336,7 @@ function DesktopSurface({ onReturnToLogin, headingRef, avatarSrc, onUpdate, musi
   }
 
   return (
-    <main className="screen desktop-screen" id="main-content" tabIndex={-1} aria-labelledby="desktop-title" onKeyDown={handleKeyDown}>
+    <main className="screen desktop-screen" id="main-content" ref={desktopRef} tabIndex={-1} aria-label="eve2k’s desktop" onKeyDown={handleKeyDown}>
       <div
         className="desktop-content"
         ref={areaRef}
@@ -279,10 +346,9 @@ function DesktopSurface({ onReturnToLogin, headingRef, avatarSrc, onUpdate, musi
         onContextMenu={(event) => {
           if (event.target.closest('.desktop-window, .music-widget, .desktop-context')) return;
           event.preventDefault();
-          showContextMenu(event.clientX, event.clientY, event.target.closest('.shortcut') ?? headingRef.current);
+          showContextMenu(event.clientX, event.clientY, event.target.closest('.shortcut') ?? desktopRef.current);
         }}
       >
-        <h1 className="desktop-title" id="desktop-title" ref={headingRef} tabIndex={-1} aria-label="eve2k’s desktop">eve2k</h1>
         <div key={iconRevision} className="desktop-shortcuts" role="group" aria-label="Desktop icons">
           {pinnedApps.map((app) => app.kind === 'link' ? (
             <AppLink
@@ -334,12 +400,12 @@ function DesktopSurface({ onReturnToLogin, headingRef, avatarSrc, onUpdate, musi
               setContextMenu(null);
               setSelectedId(null);
               setIconRevision((revision) => revision + 1);
-              headingRef.current?.focus({ preventScroll: true });
+              desktopRef.current?.focus({ preventScroll: true });
             }}
           />
         )}
       </div>
-      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={avatarSrc} />
+      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={avatarSrc} visitCount={visitCount} />
     </main>
   );
 }

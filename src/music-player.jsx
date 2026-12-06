@@ -3,31 +3,29 @@ import { tracks } from './data/tracks';
 import { GlassSurface } from './components/ui/glass-surface';
 import { useSoundEffects } from './sound-effects';
 import { useReducedMotion } from './personalization';
-import { AudioSpectrum, prepareSpectrum } from './audio-spectrum';
+import { AudioSpectrum, prepareSpectrum, setMusicGain } from './audio-spectrum';
 import './music-player.css';
 
 const storageKey = 'eve2k-music';
+const defaultVolume = 0.2;
 function readPreferences() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     return {
-      volume: Number.isFinite(saved?.volume) ? Math.max(0, Math.min(1, saved.volume)) : 0.35,
+      volume: Number.isFinite(saved?.volume) ? Math.max(0, Math.min(1, saved.volume)) : defaultVolume,
       muted: saved?.muted === true,
       repeat: ['off', 'all', 'one'].includes(saved?.repeat) ? saved.repeat : 'off',
       collapsed: saved?.collapsed === true,
     };
-  } catch { return { volume: 0.35, muted: false, repeat: 'off', collapsed: false }; }
+  } catch { return { volume: defaultVolume, muted: false, repeat: 'off', collapsed: false }; }
 }
 
-export function startMusic(audio) {
+export function primeMusic(audio) {
   const { volume, muted } = readPreferences();
   audio.volume = volume;
   audio.muted = muted;
   audio.src = tracks[0].src;
   prepareSpectrum(audio);
-  audio.play().catch(() => {
-    // If automatic playback is blocked, the widget still offers its Play button.
-  });
 }
 
 function fitWidgetPosition(widget, x, y) {
@@ -70,21 +68,47 @@ export function MusicPlayer({ audioRef }) {
   const widgetRef = useRef(null);
   const drag = useRef(null);
   const playRef = useRef(null);
+  const autoPlayTimer = useRef(null);
+  const playbackAttempt = useRef(0);
   const track = tracks[trackIndex];
   const update = changes => setPreferences(current => ({ ...current, ...changes }));
 
-  function play() {
+  function play(fadeIn = false) {
+    clearTimeout(autoPlayTimer.current);
+    const attempt = ++playbackAttempt.current;
     const audio = audioRef.current;
     setNotice('');
     if (audio.error) audio.load();
     prepareSpectrum(audio);
-    audio.play().catch(error => {
+    setMusicGain(audio, fadeIn ? 0 : 1);
+    audio.play().then(() => {
+      if (fadeIn && attempt === playbackAttempt.current && !audio.paused) setMusicGain(audio, 1, 1.2);
+    }).catch(error => {
+      if (attempt !== playbackAttempt.current) return;
+      setMusicGain(audio, 1);
       if (error.name === 'AbortError') return;
       setPlaying(!audio.paused);
       setNotice(error.name === 'NotAllowedError' ? 'Playback was blocked. Press Play to retry.' : 'This track could not be played. Try again.');
     });
   }
-  function toggle() { if (audioRef.current.paused) play(); else audioRef.current.pause(); }
+
+  function pause() {
+    clearTimeout(autoPlayTimer.current);
+    playbackAttempt.current++;
+    audioRef.current.pause();
+    setMusicGain(audioRef.current, 1);
+  }
+
+  const playOnArrival = useEffectEvent(() => play(true));
+  useEffect(() => {
+    autoPlayTimer.current = window.setTimeout(() => playOnArrival(), 1500);
+    return () => {
+      clearTimeout(autoPlayTimer.current);
+      playbackAttempt.current++;
+    };
+  }, []);
+
+  function toggle() { if (audioRef.current.paused) play(); else pause(); }
   function changeTrack(offset, autoplay = !audioRef.current.paused) {
     const next = shuffle && tracks.length > 1
       ? (trackIndex + 1 + Math.floor(Math.random() * (tracks.length - 1))) % tracks.length
@@ -146,6 +170,7 @@ export function MusicPlayer({ audioRef }) {
   }, []);
 
   const mediaPlay = useEffectEvent(play);
+  const mediaPause = useEffectEvent(pause);
   const mediaNext = useEffectEvent(() => changeTrack(1));
   const mediaPrevious = useEffectEvent(() => changeTrack(-1));
   useEffect(() => {
@@ -154,7 +179,7 @@ export function MusicPlayer({ audioRef }) {
       title: track.title, artist: track.artist, artwork: [{ src: track.cover }],
     });
     const actions = {
-      play: () => mediaPlay(), pause: () => audioRef.current.pause(),
+      play: () => mediaPlay(), pause: () => mediaPause(),
       nexttrack: () => mediaNext(), previoustrack: () => mediaPrevious(),
       seekto: details => { if (Number.isFinite(details.seekTime)) audioRef.current.currentTime = Math.min(audioRef.current.duration || 0, Math.max(0, details.seekTime)); },
       seekbackward: details => { audioRef.current.currentTime = Math.max(0, audioRef.current.currentTime - (details.seekOffset || 10)); },
@@ -170,7 +195,7 @@ export function MusicPlayer({ audioRef }) {
   const speakerState = preferences.muted || preferences.volume === 0 ? 'muted' : preferences.volume < 0.5 ? 'low' : 'high';
   const muteLabel = speakerState === 'muted' ? 'Unmute' : 'Mute (' + speakerState + ' volume)';
   function toggleMute() {
-    update({ muted: speakerState !== 'muted', volume: speakerState === 'muted' && preferences.volume === 0 ? 0.35 : preferences.volume });
+    update({ muted: speakerState !== 'muted', volume: speakerState === 'muted' && preferences.volume === 0 ? defaultVolume : preferences.volume });
   }
   const progress = duration ? Math.min(1, Math.max(0, position / duration)) : 0;
   const volume = Math.round(preferences.volume * 100);

@@ -1451,7 +1451,7 @@ const Topography = ({
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       const target = event.target instanceof Element ? event.target : null;
-      const foreground = target?.closest('.shortcut, .desktop-window, .desktop-context, .music-widget, .lock-action, .login-content');
+      const foreground = target?.closest('.shortcut, .desktop-window, .desktop-context, .music-widget, .login-content');
       const screen = target?.closest('.desktop-content, .lock-screen, .login-screen');
       return { x, y, inside: Boolean(screen && !foreground && x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) };
     };

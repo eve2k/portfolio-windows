@@ -330,36 +330,71 @@ export function TerminalPrompt({ username, directory = "~" }: { username: string
   );
 }
 
-export function TerminalFrame({ username, className, frameClassName, containerRef, children }: {
+type TerminalChrome = {
   username: string;
+  titleId?: string;
+  headerProps?: React.ComponentProps<"header">;
+  actions?: {
+    close: () => void;
+    minimize?: () => void;
+    maximize?: () => void;
+    maximized: boolean;
+  };
+};
+
+function TerminalTitleBar({ username, titleId, actions, headerProps }: TerminalChrome) {
+  const controls = [
+    { label: "Close Terminal", color: "bg-red-500 hover:bg-red-600", run: actions?.close },
+    { label: "Minimize Terminal", color: "bg-yellow-500 hover:bg-yellow-600", run: actions?.minimize },
+    { label: actions?.maximized ? "Restore Terminal" : "Maximize Terminal", color: "bg-green-500 hover:bg-green-600", run: actions?.maximize },
+  ];
+  return (
+    <header {...headerProps} className={cn("terminal-titlebar flex items-center gap-2 bg-neutral-800 px-4 py-3", headerProps?.className)}>
+      <div className="flex items-center gap-1.5">
+        {controls.map(({ label, color, run }) => run ? (
+          <button key={label} type="button" aria-label={label} title={label} onClick={run} className="terminal-window-control">
+            <span className={cn("block h-3 w-3 rounded-full transition-colors", color)} />
+          </button>
+        ) : !actions ? <div key={label} className={cn("h-3 w-3 rounded-full transition-colors", color)} /> : null)}
+      </div>
+      <div className="min-w-0 flex-1 text-center">
+        <span id={titleId} className="block truncate text-xs text-neutral-400">{username} — bash</span>
+      </div>
+      <div className={actions ? "terminal-titlebar-spacer" : "w-[52px]"} />
+    </header>
+  );
+}
+
+function TerminalFrame({ className, containerRef, children, ...chrome }: TerminalChrome & {
   className?: string;
-  frameClassName?: string;
   containerRef?: React.Ref<HTMLDivElement>;
   children: React.ReactNode;
 }) {
   return (
     <div ref={containerRef} className={cn("mx-auto w-full max-w-xl px-4 font-mono text-xs", className)}>
-      <div className={cn("overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 shadow-2xl", frameClassName)}>
-        <div className="flex items-center gap-2 bg-neutral-800 px-4 py-3">
-          <div className="flex items-center gap-1.5">
-            <div className="h-3 w-3 rounded-full bg-red-500 transition-colors hover:bg-red-600" />
-            <div className="h-3 w-3 rounded-full bg-yellow-500 transition-colors hover:bg-yellow-600" />
-            <div className="h-3 w-3 rounded-full bg-green-500 transition-colors hover:bg-green-600" />
-          </div>
-          <div className="flex-1 text-center">
-            <span className="truncate text-xs text-neutral-400">
-              {username} — bash
-            </span>
-          </div>
-          <div className="w-[52px]" />
-        </div>
+      <div className="terminal-frame overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 shadow-2xl">
+        <TerminalTitleBar {...chrome} />
         {children}
       </div>
     </div>
   );
 }
 
-export function Terminal({
+export function TerminalViewport({ className, ...props }: React.ComponentProps<"div">) {
+  return <div {...props} className={cn("no-visible-scrollbar overflow-y-auto p-4 font-mono", className)} />;
+}
+
+export function TerminalCursor({ blink = false }: { blink?: boolean }) {
+  return <span aria-hidden="true" className={cn("inline-block h-4 w-2 bg-neutral-300 align-middle", blink && "terminal-cursor-blink")} />;
+}
+
+type LiveTerminalProps = TerminalChrome & { children: React.ReactNode; className?: string };
+
+export function Terminal(props: TerminalProps | LiveTerminalProps) {
+  return "children" in props ? <TerminalFrame {...props} /> : <TerminalPlayback {...props} />;
+}
+
+function TerminalPlayback({
   commands = ["npx shadcn@latest init"],
   outputs = {},
   username = "Manus-Macbook",
@@ -382,7 +417,6 @@ export function Terminal({
   const [phase, setPhase] = useState<
     "idle" | "typing" | "executing" | "outputting" | "pausing" | "done"
   >("idle");
-  const [cursorVisible, setCursorVisible] = useState(true);
 
   const currentCommand = commands[commandIdx] || "";
   const currentOutputs = useMemo(
@@ -474,11 +508,6 @@ export function Terminal({
   }, [phase, delayBetweenCommands]);
 
   useEffect(() => {
-    const interval = setInterval(() => setCursorVisible((v) => !v), 530);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
     if (contentRef.current) {
       contentRef.current.scrollTop = contentRef.current.scrollHeight;
     }
@@ -488,10 +517,7 @@ export function Terminal({
 
   return (
     <TerminalFrame username={username} className={className} containerRef={containerRef}>
-        <div
-          ref={contentRef}
-          className="no-visible-scrollbar h-80 overflow-y-auto p-4 font-mono"
-        >
+        <TerminalViewport ref={contentRef} className="h-80">
           {lines.map((line, i) => (
             <div key={i} className="leading-relaxed whitespace-pre-wrap">
               {line.type === "command" ? (
@@ -509,7 +535,7 @@ export function Terminal({
             <div className="leading-relaxed whitespace-pre-wrap">
               {prompt}
               <SyntaxHighlightedText text={currentText} />
-              <span className="ml-0.5 inline-block h-4 w-2 bg-neutral-300 align-middle" />
+              <TerminalCursor />
             </div>
           )}
 
@@ -518,15 +544,10 @@ export function Terminal({
             phase === "outputting") && (
             <div className="leading-relaxed whitespace-pre-wrap">
               {prompt}
-              <span
-                className={cn(
-                  "inline-block h-4 w-2 bg-neutral-300 align-middle transition-opacity duration-100",
-                  !cursorVisible && "opacity-0",
-                )}
-              />
+              <TerminalCursor blink />
             </div>
           )}
-        </div>
+        </TerminalViewport>
     </TerminalFrame>
   );
 }

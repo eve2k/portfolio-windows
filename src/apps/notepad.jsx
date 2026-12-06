@@ -1,6 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { noteTemplates } from '../data/notes';
 import { findMatches, readNotebook, saveNotebook } from './notepad-state';
+import { usePreferences } from '../preferences';
+import { dictionary } from '../data/i18n';
+import Guestbook from './guestbook';
 
 function inline(text) {
   return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, index) => {
@@ -39,9 +42,9 @@ function Markdown({ text }) {
   </div>;
 }
 
-function Menu({ label, children }) {
+function Menu({ label, triggerRef, children }) {
   return <details name="notepad-menu">
-    <summary>{label}</summary>
+    <summary ref={triggerRef}>{label}</summary>
     <div className="notepad-menu" onClick={event => {
       if (event.target.closest('button')) event.currentTarget.parentElement.open = false;
     }}>{children}</div>
@@ -49,6 +52,8 @@ function Menu({ label, children }) {
 }
 
 export default function Notepad({ request }) {
+  const { values: { language } } = usePreferences();
+  const [guestbook, setGuestbook] = useState(false);
   const [book, setBook] = useState(readNotebook);
   const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState('');
@@ -64,6 +69,7 @@ export default function Notepad({ request }) {
   const editor = useRef(null);
   const findInput = useRef(null);
   const picker = useRef(null);
+  const fileMenu = useRef(null);
   const histories = useRef(new Map());
   const composing = useRef(null);
   const note = book.notes.find(item => item.id === book.active);
@@ -82,6 +88,7 @@ export default function Notepad({ request }) {
 
   useEffect(() => {
     if (request?.note) {
+      setGuestbook(false);
       setBook(current => current.notes.some(item => item.id === request.note)
         ? { ...current, active: request.note, tabs: [...new Set([...current.tabs, request.note])] }
         : current);
@@ -180,6 +187,10 @@ export default function Notepad({ request }) {
   }
 
   const beforeCursor = text.slice(0, cursor).split('\n');
+  if (guestbook) return <Guestbook language={language} onBack={() => {
+    setGuestbook(false);
+    requestAnimationFrame(() => fileMenu.current?.focus());
+  }} />;
   return <div className="notepad" onKeyDown={event => {
     if (event.key === 'Escape' && search) {
       event.preventDefault();
@@ -206,7 +217,11 @@ export default function Notepad({ request }) {
       <button type="button" aria-label="New note" onClick={create}>+</button>
     </div>
     <div className="notepad-toolbar">
-      <Menu label="File"><button onClick={create}>New Note</button><button disabled={!note} onClick={reset}>{template ? 'Reset' : 'Delete note'}</button></Menu>
+      <Menu label="File" triggerRef={fileMenu}>
+        <button onClick={create}>New Note</button>
+        <button disabled={!note} onClick={reset}>{template ? 'Reset' : 'Delete note'}</button>
+        <button type="button" onClick={() => setGuestbook(true)}>{dictionary[language].guestbook}</button>
+      </Menu>
       <Menu label="Edit"><button disabled={!history?.undo.length} onClick={() => replay('undo')}>Undo</button><button disabled={!history?.redo.length} onClick={() => replay('redo')}>Redo</button><button disabled={!note} onClick={copy}>Copy All</button><button onClick={() => setSearch(true)}>Find &amp; Replace</button></Menu>
       <Menu label="Format"><button aria-pressed={wrap} onClick={() => setWrap(!wrap)}>Word Wrap {wrap ? '✓' : ''}</button><button onClick={() => setMono(!mono)}>Font: {mono ? 'Monospace' : 'Sans-serif'}</button></Menu>
       <Menu label="View"><button disabled={zoom >= 200} onClick={() => setZoom(zoom + 10)}>Zoom In</button><button disabled={zoom <= 60} onClick={() => setZoom(zoom - 10)}>Zoom Out</button><button aria-pressed={status} onClick={() => setStatus(!status)}>Status Bar {status ? '✓' : ''}</button></Menu>

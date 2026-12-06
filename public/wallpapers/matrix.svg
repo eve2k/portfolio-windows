@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#151e3a"/>
+      <stop offset="1" stop-color="#080b15"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <text font-family="monospace" font-size="10" fill="#474e73"><tspan x="5" y="12">0</tspan><tspan x="37" y="12">:</tspan><tspan x="21" y="44">x</tspan><tspan x="53" y="44">1</tspan></text>
+    </pattern>
+  </defs>
+  <path fill="url(#light)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+</svg>

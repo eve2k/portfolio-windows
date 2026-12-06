@@ -86,6 +86,21 @@ button, a {
   background: #0e101b;
 }
 
+.wallpaper-layer {
+  position: absolute;
+  inset: 0;
+  background: #0e101b;
+}
+
+.wallpaper-layer[data-incoming="true"] {
+  opacity: 0;
+  transition: opacity var(--wallpaper-fade) ease-in-out;
+}
+
+.wallpaper-layer[data-incoming="true"][data-ready="true"] {
+  opacity: 1;
+}
+
 .wallpaper-media img, .wallpaper-video {
   position: absolute;
   inset: 0;
@@ -113,6 +128,17 @@ button, a {
 
 .wallpaper-media .topography-container:has(canvas[data-ready]) {
   visibility: visible;
+}
+
+.matrix-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wallpaper-layer[data-matrix="true"] img {
+  object-position: center;
 }
 
 .boot-screen {
@@ -153,48 +179,33 @@ button, a {
 .lock-clock {
   justify-items: center;
   gap: 0.65rem;
+  font-family: "ZZZ Hongmengti", system-ui, sans-serif;
   text-align: center;
   text-shadow: 0 2px 16px rgb(7 11 25 / 82%);
 }
 
 .lock-clock .clock-time {
   font-size: clamp(4.5rem, min(10vw, 24vh), 10.5rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
 }
 
 .lock-clock .clock-date {
-  color: inherit;
+  color: #fff;
   font-size: clamp(1.0625rem, 2vw, 1.625rem);
   white-space: normal;
 }
 
-.lock-action {
+.lock-unlock {
   position: absolute;
-  z-index: 0;
-  bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
-  inset-inline: 0;
-  width: max-content;
-  margin-inline: auto;
-  border: 1px solid var(--glass-rim);
-  border-radius: 22px;
-  color: var(--panel-ink);
-}
-
-.lock-button {
-  min-height: 2.75rem;
-  padding: 0.45rem 1.15rem;
+  inset: 0;
+  padding: 0;
   border: 0;
-  border-radius: inherit;
   background: transparent;
-  font-size: 0.9375rem;
 }
 
-.lock-button:hover {
-  background: var(--panel-hover);
-}
-
-.lock-button:focus-visible {
+.lock-unlock:focus-visible {
+  outline-color: #d5dfff;
   outline-offset: -4px;
 }
 
@@ -208,17 +219,11 @@ button, a {
 }
 
 .login-content {
-  position: relative;
-  z-index: 0;
   display: grid;
   justify-items: center;
   gap: 1.25rem;
   width: min(100%, 22rem);
-  padding: clamp(1.65rem, 5vw, 3rem) 1.25rem;
-  border: 1px solid var(--glass-rim);
-  border-radius: 32px;
-  color: var(--panel-ink);
-  box-shadow: var(--shadow-popover);
+  color: #fff;
   text-align: center;
   animation: appear 220ms ease-out;
 }
@@ -234,12 +239,12 @@ button, a {
   box-shadow: 0 12px 36px rgb(8 13 31 / 34%);
 }
 
-.login-content h1 {
+#login-title {
   margin: 0;
-  font-size: clamp(1.75rem, 5vw, 2.25rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font: 400 clamp(3rem, 9vw, 5rem)/1 "ZZZ Hongmengti", "Arial Black", system-ui, sans-serif;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .045em #11131d;
+  text-shadow: 0 3px 14px #0e101b;
 }
 
 .login-button {
@@ -250,17 +255,24 @@ button, a {
   min-width: 10.75rem;
   min-height: 2.75rem;
   padding: 0.5rem 1.25rem;
-  border: 1px solid var(--panel-edge);
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: var(--panel-raised);
-  color: var(--panel-ink);
+  background: transparent;
+  color: #fff;
   font-weight: 600;
-  box-shadow: 0 3px 14px rgb(26 8 18 / 25%);
-  transition: background 150ms ease;
+  text-shadow: 0 2px 8px #0e101b;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .login-button:not(:disabled):hover {
-  background: var(--panel-hover);
+  border-color: var(--glass-rim);
+  background: var(--panel-raised);
+  color: var(--panel-ink);
+  text-shadow: none;
+}
+
+.login-button:focus-visible {
+  outline-color: #d5dfff;
 }
 
 .login-button:disabled {
@@ -268,6 +280,7 @@ button, a {
 }
 
 .desktop-screen {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100vh;
@@ -284,22 +297,12 @@ button, a {
   padding: clamp(1rem, 3vw, 2.5rem);
 }
 
-.desktop-title {
-  margin: 0 0 1rem .35rem;
-  width: fit-content;
-  color: #f2f5ff;
-  text-shadow: 0 2px 6px #080a14;
-  font-size: clamp(1.35rem, 2.4vw, 2.1rem);
-  font-weight: 650;
-  letter-spacing: -.055em;
-}
-
 .desktop-shortcuts {
   display: grid;
   align-content: start;
   gap: 0.125rem;
   width: max-content;
-  max-height: calc(100% - 3.75rem);
+  max-height: 100%;
   overflow: auto;
   scrollbar-width: thin;
   animation: desktop-reveal 190ms ease-out;
@@ -386,6 +389,68 @@ button, a {
   box-shadow: var(--shadow-popover);
 }
 
+.taskbar-dock { display: contents; }
+
+.taskbar-dock[data-autohide="true"] {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: var(--layer-taskbar);
+  display: block;
+  pointer-events: none;
+}
+
+.taskbar-dock[data-autohide="true"] > .taskbar {
+  translate: 0 calc(100% + max(.5rem, env(safe-area-inset-bottom)));
+}
+
+.taskbar-dock[data-autohide="true"]:is([data-revealed="true"], :has(.taskbar :focus-visible, .calendar-panel, .start-panel:not([hidden]))) > .taskbar {
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.taskbar-edge {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  width: 100%;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.taskbar-edge:focus-visible::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin: auto;
+  border-radius: 999px;
+  background: var(--glass-focus);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taskbar-dock[data-autohide="true"] > .taskbar { transition: translate 220ms ease-out; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .taskbar-edge { inset-inline: 0; width: 4.5rem; height: max(44px, env(safe-area-inset-bottom)); margin: auto; }
+  .taskbar-edge::before {
+    content: '';
+    position: absolute;
+    inset: auto 1rem max(5px, env(safe-area-inset-bottom)) 1rem;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--glass-rim);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+  }
+  .taskbar-dock:is([data-revealed="true"], :has(.taskbar :focus-visible, .calendar-panel, .start-panel:not([hidden]))) > .taskbar-edge {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .taskbar-center {
   display: flex;
   flex-wrap: wrap;
@@ -415,6 +480,38 @@ button, a {
 .taskbar-button:is(:hover, [aria-expanded='true'], [aria-pressed='true']) {
   border-color: var(--panel-edge);
   background: var(--panel-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-animations="false"]) :is(.start-button > svg, .clock-trigger > time) {
+    transition: transform 180ms ease-out;
+  }
+
+  :root:not([data-animations="false"]) .start-button:is(:hover, :focus-visible) > svg {
+    transform: translateY(-2px) rotate(-9deg);
+  }
+
+  :root:not([data-animations="false"]) .clock-trigger:is(:hover, :focus-visible) > time {
+    transform: translateY(-2px);
+  }
+
+  :root:not([data-animations="false"]) :is(.start-button:active > svg, .clock-trigger:active > time) {
+    transform: scale(.9);
+  }
+
+  .start-panel:not([hidden]), .calendar-panel {
+    transform-origin: bottom center;
+    animation: taskbar-panel-in 220ms cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .calendar-panel {
+    transform-origin: bottom right;
+  }
+}
+
+@keyframes taskbar-panel-in {
+  from { opacity: 0; translate: 0 .45rem; scale: .97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
 .taskbar-button .shortcut-icon {
@@ -617,6 +714,11 @@ button, a {
   background: var(--panel-raised);
 }
 
+.start-action[aria-pressed="true"] {
+  border-color: var(--panel-edge);
+  background: var(--panel-hover);
+}
+
 :is(.taskbar, .desktop-window, .music-widget) :focus-visible:not(.start-search input) {
   outline-color: var(--glass-focus);
   box-shadow: 0 0 0 4px var(--glass-halo);
@@ -716,6 +818,55 @@ button, a {
 .desktop-window:focus-visible {
   outline-offset: -2px;
   outline-color: var(--glass-focus);
+}
+
+.terminal-window {
+  grid-template-rows: minmax(0, 1fr);
+  border: 0;
+  border-radius: .5rem;
+}
+
+.terminal-window .terminal-frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  border-radius: inherit;
+}
+
+.terminal-frame > .window-content {
+  overflow: hidden;
+  background: transparent;
+}
+
+.terminal-window .window-titlebar {
+  justify-content: initial;
+  min-height: 0;
+  padding: .375rem 1rem;
+  border-bottom: 0;
+}
+
+.terminal-window-control {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: .35rem;
+  background: transparent;
+}
+
+.terminal-window-control:hover span {
+  filter: brightness(.82);
+}
+
+.terminal-titlebar-spacer {
+  width: 5.25rem;
+}
+
+@media (max-width: 767px) {
+  .terminal-titlebar-spacer { width: 2.75rem; }
+  .terminal-window-control { min-width: 44px; min-height: 44px; }
 }
 
 .desktop-window.is-maximized {
@@ -955,6 +1106,7 @@ button, a {
 
   .start-footer {
     padding-inline: 0.875rem;
+    flex-wrap: wrap;
   }
 }
 
@@ -973,8 +1125,12 @@ button, a {
 :root[data-animations="false"] *, :root[data-animations="false"] *::before, :root[data-animations="false"] *::after { animation: none !important; transition: none !important; }
 
 .clock-container { grid-column: 3; justify-self: end; min-width: 0; max-width: 100%; }
-.clock-trigger { display: block; border: 0; border-radius: var(--radius-small); padding: var(--space-medium); color: var(--panel-ink); background: transparent; }
+.clock-trigger { display: block; border: 0; border-radius: var(--radius-small); padding: var(--space-medium); color: var(--panel-ink); background: transparent; transition: background 150ms ease; }
 .clock-trigger:hover, .clock-trigger[aria-expanded="true"] { background: var(--panel-hover); }
+.clock-container .clock-trigger { display: flex; align-items: center; gap: .5rem; }
+.taskbar-visits { display: inline-flex; align-items: center; gap: .35rem; padding-inline-end: .5rem; border-inline-end: 1px solid var(--panel-edge); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.taskbar-visits > span { overflow: hidden; text-overflow: ellipsis; }
+.calendar-visits { display: none; }
 .calendar-panel { position: absolute; z-index: var(--layer-menu); right: .5rem; bottom: calc(100% + .5rem); width: min(20rem, calc(100vw - 1rem)); padding: var(--space-large); border-radius: var(--radius-large); border: 1px solid var(--panel-edge); background: var(--panel-raised); color: var(--panel-ink); box-shadow: var(--shadow-popover); }
 .calendar-panel header { display: flex; align-items: center; justify-content: space-between; }
 .calendar-panel h2 { font-size: 1rem; }
@@ -986,7 +1142,6 @@ button, a {
 .shortcut:hover { transform: translateY(-3px); }
 .running-app { animation: taskbar-open 190ms ease-out; }
 @keyframes taskbar-open { 50% { transform: translateY(-4px); } }
-.lock-clock .clock-date { color: #fff; }
 
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; transform: translateY(-200%); padding: .75rem; background: var(--panel-raised); color: var(--panel-ink); }
 .skip-link:focus { transform: none; }
@@ -1000,6 +1155,8 @@ button, a {
   .window-resize { min-width: 12px; min-height: 12px; }
 }
 @media (max-width: 767px) {
+  .taskbar-visits { display: none; }
+  .calendar-visits { display: flex; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--panel-edge); margin-top: .5rem; padding-top: .75rem; font-size: .8125rem; }
   .desktop-content { display: flex; flex-direction: column; }
   .desktop-shortcuts { width: 100%; height: auto; flex: 1; min-height: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; }
   .desktop-window, .desktop-window.is-maximized { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; animation: none; }
@@ -1022,16 +1179,49 @@ button, a {
 .notepad details { position: relative; }
 .notepad-menu { position: absolute; z-index: var(--layer-menu); display: grid; min-width: max-content; padding: .25rem; background: var(--panel-raised); border: 1px solid var(--panel-edge); border-radius: var(--radius-small); box-shadow: var(--shadow-popover); }
 .notepad-menu button { text-align: left; }
-.notepad-find input { min-width: 0; width: 9rem; color: inherit; background: var(--panel-raised); border: 1px solid var(--panel-edge); padding: .4rem; }
+.notepad-find input { --text-field-background: var(--panel-raised); min-width: 0; width: 9rem; color: inherit; background: var(--text-field-background); border: 0; padding: .4rem; }
 .notepad-page { display: grid; flex: 1; min-height: 0; }
 .notepad-page > textarea, .notepad-preview { width: 100%; min-height: 0; margin: 0; padding: .9rem; resize: none; overflow: auto; border: 0; color: inherit; background: transparent; font: inherit; line-height: 1.55; }
-.notepad-page > textarea:focus-visible { outline-offset: -2px; }
 .notepad-page > .notepad-monospace { font-family: ui-monospace, monospace; }
 .notepad-preview pre { overflow: auto; }
 .notepad-status { border-top: 1px solid var(--panel-edge); border-bottom: 0; justify-content: space-between; color: var(--panel-muted); font-size: .77rem; }
+.guestbook-toolbar { flex-shrink: 0; justify-content: space-between; }
+.guestbook { flex: 1; min-height: 0; overflow: auto; padding: .9rem; }
+.guestbook-compose { display: grid; gap: .55rem; }
+.guestbook-compose > label, .guestbook-feed-header h2 { font-weight: 650; }
+.guestbook :is(textarea, input) { --text-field-background: var(--panel-raised); max-width: 100%; padding: .65rem; border: 0; border-radius: var(--radius-small); color: inherit; background: var(--text-field-background); font: inherit; }
+.guestbook textarea { width: 100%; min-height: 4.5rem; resize: vertical; }
+.guestbook-compose > span, .guestbook-actions > span, .guestbook-post-meta { color: var(--panel-muted); font-size: .8rem; }
+.guestbook-actions, .guestbook-post-meta, .guestbook-feed-header { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.guestbook-feed-header { justify-content: space-between; }
+.guestbook-feed-header h2 { font-size: 1rem; margin-block: 0; }
+.guestbook button, .guestbook summary { min-height: 44px; }
+.guestbook .guestbook-publish { border: 1px solid var(--panel-edge); background: var(--panel-raised); }
+.guestbook-feedback { min-height: 1.3em; margin-block: .6rem; }
+.guestbook-posts { list-style: none; margin: 0 0 .5rem; padding: 0; }
+.guestbook-posts > li { border-top: 1px solid var(--panel-edge); padding-block: .7rem; }
+.guestbook-message { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: .45rem; line-height: 1.5; }
+.guestbook-moderation label { display: block; padding-block-end: .5rem; }
 
-.terminal-output { overscroll-behavior: contain; overflow-wrap: anywhere; }
-.terminal-output > p { margin: 0 0 .75rem; }
+.terminal-viewport { overscroll-behavior: contain; }
+.terminal-output, .terminal-prompt-row { overflow-wrap: anywhere; }
+.terminal-output > p { margin: 0 0 .5rem; color: var(--color-neutral-400); }
+.terminal-command-field { position: relative; flex: 1; min-width: 5ch; }
+.terminal-command-field input { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
+@media (forced-colors: none) {
+  .desktop-window :is(.notepad-find input, .notepad-page > textarea, .guestbook input, .guestbook textarea, .terminal-command-field input):focus-visible {
+    outline: none;
+    box-shadow: none;
+    background-color: color-mix(in srgb, currentColor 14%, var(--text-field-background, transparent));
+  }
+}
+.terminal-command-field input[data-empty="true"] { caret-color: transparent; }
+.terminal-command-field > span { position: absolute; inset-inline-start: 0; top: 50%; translate: 0 -50%; pointer-events: none; }
+.terminal-command-field:not(:focus-within) > span { opacity: .45; animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor-blink { animation: terminal-cursor-blink 1.06s step-end infinite; }
+}
+@keyframes terminal-cursor-blink { 50% { opacity: 0; } }
 .terminal-session a { color: #c4d3ff; }
 .terminal-session table { border-collapse: collapse; text-align: left; }
 .terminal-session th, .terminal-session td { padding: .2rem .5rem; border-bottom: 1px solid #485579; }

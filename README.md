@@ -44,6 +44,12 @@ This creates 640px and 1024px responsive WebP copies, an original 1200x630 previ
 
 Push to `main` to deploy Production through the Vercel Git integration. `vercel.json` sets the Vite build command and `dist` output. Both `/` and `/?simple=1` use the same entry point. Social metadata is in `index.html`, and the installed app name is in `public/site.webmanifest`. See [asset credits](CREDITS.md) before reusing site artwork.
 
+### Guestbook and visit counter
+
+Connect an Upstash Redis database and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. To enable moderation, also set `GUESTBOOK_MODERATOR_TOKEN` to a long random secret. Keep all three variables server-side (no `VITE_` prefix). For local testing with the API, set these variables in `.env.local` and run `vercel dev`. Production and Preview use different Redis key prefixes; use a separate database for local development if it should not share Preview data.
+
+Notepad → **File → Guestbook** publishes only the separate guestbook draft. Authors can edit or withdraw for 15 minutes from the browser where they posted. To hide a message, open **Moderation**, enter the token, and choose **Hide** on the message. **Visits today** counts one visit per tab session per Vietnam calendar day; reloading the same tab keeps its session.
+
 ## Zenless Zone Zero
 
 Open **Zenless Zone Zero** from the desktop or Start menu to view the profile and Agent builds. The app shows its manual profile immediately, then checks `/api/games/zzz` for the live showcase. If the server is unconfigured or the source is unavailable, the manual profile stays visible.

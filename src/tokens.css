@@ -51,7 +51,7 @@
   --glass-wash: 0.72;
 }
 
-.workspace[data-wallpaper="topography"] {
+.workspace:is([data-wallpaper="topography"], [data-wallpaper="matrix"]) {
   --panel-ink: #f2f5ff;
   --panel-muted: #bdc9e4;
   --panel-fallback: #1c2646;
@@ -73,4 +73,10 @@
   --glass-halo: #151d32;
   --shadow-window: 0 22px 70px rgb(5 9 23 / 54%);
   --shadow-popover: 0 12px 44px rgb(5 9 23 / 45%);
+}
+
+.workspace[data-wallpaper="matrix"] {
+  --accent: var(--desktop-accent, #a3afe5);
+  --glass-tint: 17 24 48;
+  --glass-focus: #c4c8ff;
 }

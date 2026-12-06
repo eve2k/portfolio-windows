@@ -1,3 +1,5 @@
+export const terminalUsername = 'guest@eve2k-desktop';
+
 export const commandHelp = {
   help: 'List available commands',
   about: 'Read the portfolio introduction',

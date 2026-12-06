@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppIcon } from './apps/app-icon';
 import { GlassSurface } from './components/ui/glass-surface';
+import { Terminal } from './components/ui/terminal';
+import { terminalUsername } from './data/terminal';
 import { useWindowManager } from './window-manager';
 import { frameLimits, moveFrame, windowMotionMs } from './window-state';
 import './apps/games/zzz/zzz-window.css';
@@ -11,6 +13,7 @@ export function Window({ app, entry, layer, children }) {
   const { areaRef, focusedId, dispatch, exitWindow, reducedMotion } = useWindowManager();
   const { id, frame, maximized, status } = entry;
   const { title, icon } = app;
+  const terminal = id === 'terminal';
   const [mobile, setMobile] = useState(() => matchMedia('(max-width: 767px)').matches);
   useEffect(() => {
     const media = matchMedia('(max-width: 767px)');
@@ -62,11 +65,19 @@ export function Window({ app, entry, layer, children }) {
   }
 
   const position = maximized ? {} : { left: frame.x, top: frame.y, width: frame.width, height: frame.height };
+  const titleBarProps = {
+    className: 'window-titlebar',
+    onPointerDown: event => startInteraction(event, 'move'),
+    onDoubleClick: event => {
+      if (!event.target.closest('button')) toggleMaximize();
+    },
+  };
+  const content = <div className="window-content">{children}</div>;
 
   return (
     <article
       id={`${id}-window`}
-      className={maximized ? 'desktop-window is-maximized' : 'desktop-window'}
+      className={'desktop-window' + (maximized ? ' is-maximized' : '') + (terminal ? ' terminal-window' : '')}
       aria-labelledby={id + '-title'}
       role="dialog"
       aria-modal={mobile && id === focusedId ? true : undefined}
@@ -92,29 +103,37 @@ export function Window({ app, entry, layer, children }) {
       style={{ ...position, zIndex: layer, '--window-motion': `${windowMotionMs}ms` }}
       tabIndex={-1}
     >
-      <GlassSurface radius={maximized || mobile ? 0 : 22} />
-      <header
-        className="window-titlebar"
-        onPointerDown={(event) => startInteraction(event, 'move')}
-        onDoubleClick={(event) => {
-          if (!event.target.closest('button')) toggleMaximize();
-        }}
-      >
-        <button className="mobile-back" onClick={() => exitWindow('close', id)} aria-label="Back to home">← Back</button>
-        <div className="window-title"><AppIcon icon={icon} /><span id={id + '-title'}>{title}</span></div>
-        <div className="window-controls">
-          <button type="button" aria-label={`Minimize ${title}`} title="Minimize" onClick={() => exitWindow('minimize', id)}>
-            <span className="window-control-icon minimize-icon" aria-hidden="true" />
-          </button>
-          <button type="button" aria-label={`${maximized ? 'Restore' : 'Maximize'} ${title}`} title={maximized ? 'Restore' : 'Maximize'} onClick={toggleMaximize}>
-            <span className={maximized ? 'window-control-icon restore-icon' : 'window-control-icon maximize-icon'} aria-hidden="true" />
-          </button>
-          <button type="button" className="window-close" aria-label={`Close ${title}`} title="Close" onClick={() => exitWindow('close', id)}>
-            <span className="window-control-icon close-icon" aria-hidden="true">×</span>
-          </button>
-        </div>
-      </header>
-      <div className="window-content">{children}</div>
+      {terminal ? (
+        <Terminal className="h-full max-w-none p-0" username={terminalUsername} titleId={id + '-title'}
+          headerProps={titleBarProps} actions={{
+          close: () => exitWindow('close', id),
+          minimize: mobile ? undefined : () => exitWindow('minimize', id),
+          maximize: mobile ? undefined : toggleMaximize,
+          maximized,
+        }}>
+          {content}
+        </Terminal>
+      ) : (
+        <>
+          <GlassSurface radius={maximized || mobile ? 0 : 22} />
+          <header {...titleBarProps}>
+            <button className="mobile-back" onClick={() => exitWindow('close', id)} aria-label="Back to home">← Back</button>
+            <div className="window-title"><AppIcon icon={icon} /><span id={id + '-title'}>{title}</span></div>
+            <div className="window-controls">
+              <button type="button" aria-label={`Minimize ${title}`} title="Minimize" onClick={() => exitWindow('minimize', id)}>
+                <span className="window-control-icon minimize-icon" aria-hidden="true" />
+              </button>
+              <button type="button" aria-label={`${maximized ? 'Restore' : 'Maximize'} ${title}`} title={maximized ? 'Restore' : 'Maximize'} onClick={toggleMaximize}>
+                <span className={maximized ? 'window-control-icon restore-icon' : 'window-control-icon maximize-icon'} aria-hidden="true" />
+              </button>
+              <button type="button" className="window-close" aria-label={`Close ${title}`} title="Close" onClick={() => exitWindow('close', id)}>
+                <span className="window-control-icon close-icon" aria-hidden="true">×</span>
+              </button>
+            </div>
+          </header>
+          {content}
+        </>
+      )}
       {!maximized && resizeEdges.map((edge) => (
         <span key={edge} className={`window-resize resize-${edge}`} aria-hidden="true" onPointerDown={(event) => startInteraction(event, edge)} />
       ))}

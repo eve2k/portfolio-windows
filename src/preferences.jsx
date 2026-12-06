@@ -9,6 +9,7 @@ function read() {
     const saved = JSON.parse(localStorage.getItem(key));
     return { accent: Object.values(themes).includes(saved?.accent) ? saved.accent : defaults.accent,
       animations: typeof saved?.animations === 'boolean' ? saved.animations : defaults.animations,
+      autoHideTaskbar: saved?.autoHideTaskbar === true,
       soundEffects: saved?.soundEffects !== false,
       theme: visualThemes.includes(saved?.theme) ? saved.theme : 'crimson',
       language: ['vi', 'en'].includes(saved?.language) ? saved.language : browserLanguage, hour12: saved?.hour12 === true,

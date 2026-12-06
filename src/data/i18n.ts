@@ -1,6 +1,6 @@
 export const dictionary = {
-  en: { start: 'Start', search: 'Search apps', pinned: 'Pinned', signout: 'Back to sign-in', loading: 'Loading desktop…', calendar: 'Calendar', previous: 'Previous month', next: 'Next month', terminal: 'Terminal' },
-  vi: { start: 'Bắt đầu', search: 'Tìm ứng dụng', pinned: 'Đã ghim', signout: 'Về màn hình đăng nhập', loading: 'Đang tải desktop…', calendar: 'Lịch', previous: 'Tháng trước', next: 'Tháng sau', terminal: 'Dòng lệnh' },
+  en: { start: 'Start', search: 'Search apps', pinned: 'Pinned', signout: 'Back to sign-in', loading: 'Loading desktop…', calendar: 'Calendar', previous: 'Previous month', next: 'Next month', terminal: 'Terminal', guestbook: 'Guestbook', visits: 'Visits today', autoHideTaskbar: 'Auto-hide taskbar', showTaskbar: 'Show taskbar' },
+  vi: { start: 'Bắt đầu', search: 'Tìm ứng dụng', pinned: 'Đã ghim', signout: 'Về màn hình đăng nhập', loading: 'Đang tải desktop…', calendar: 'Lịch', previous: 'Tháng trước', next: 'Tháng sau', terminal: 'Dòng lệnh', guestbook: 'Sổ lưu bút', visits: 'Lượt ghé hôm nay', autoHideTaskbar: 'Tự động ẩn taskbar', showTaskbar: 'Hiện taskbar' },
 };
 
 export const gameLabels = {

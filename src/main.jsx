@@ -4,7 +4,7 @@ import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
 import { Clock, Desktop } from './desktop-shell';
-import { startMusic } from './music-player';
+import { primeMusic } from './music-player';
 import { disposeSpectrum } from './audio-spectrum';
 import { useSoundEffects } from './sound-effects';
 import { Avatar, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
@@ -12,7 +12,7 @@ import './styles.css';
 import { Preferences, usePreferences } from './preferences';
 import { wallpapers } from './data/wallpapers';
 import { defaults } from './data/settings';
-import { GlassSurface } from './components/ui/glass-surface';
+import { useVisits } from './community';
 
 const TerminalDemo = lazy(() => import('./components/terminal-demo'));
 
@@ -28,13 +28,25 @@ function BootScreen() {
 }
 
 function LockScreen({ onContinue }) {
+  const { values } = usePreferences();
+  const label = values.language === 'vi' ? 'Tiếp tục đến màn hình đăng nhập' : 'Continue to sign in';
+
+  useEffect(() => {
+    function continueOnKey(event) {
+      if (event.defaultPrevented || event.repeat || event.isComposing ||
+          event.ctrlKey || event.altKey || event.metaKey ||
+          ['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(event.key) || /^F\d+$/.test(event.key)) return;
+      event.preventDefault();
+      onContinue();
+    }
+    window.addEventListener('keydown', continueOnKey);
+    return () => window.removeEventListener('keydown', continueOnKey);
+  }, [onContinue]);
+
   return (
     <main id="main-content" tabIndex={-1} className="screen lock-screen" aria-label="Lock screen">
       <Clock lockScreen />
-      <div className="lock-action">
-        <GlassSurface radius={22} />
-        <button className="lock-button" onClick={onContinue} type="button">Continue to sign in</button>
-      </div>
+      <button className="lock-unlock" aria-label={label} onClick={onContinue} type="button" />
     </main>
   );
 }
@@ -43,12 +55,12 @@ function LoginScreen({ onLogin, loginRef, isSigningIn, avatarSrc }) {
   return (
     <main id="main-content" tabIndex={-1} className="screen login-screen" aria-labelledby="login-title">
       <div className="login-content">
-        <GlassSurface radius={32} />
         <Avatar src={avatarSrc} />
         <h1 id="login-title">eve2k</h1>
         <button
           className="login-button"
           onClick={onLogin}
+          onKeyDown={event => { if (event.repeat) event.preventDefault(); }}
           ref={loginRef}
           type="button"
           disabled={isSigningIn}
@@ -65,10 +77,11 @@ function LoginScreen({ onLogin, loginRef, isSigningIn, avatarSrc }) {
 
 function App() {
   const [screen, setScreen] = useState('boot');
+  const visitCount = useVisits();
   const [preferences, setPreferences] = useState({});
   const posterRef = useRef(null);
   const loginRef = useRef(null);
-  const headingRef = useRef(null);
+  const desktopRef = useRef(null);
   const musicAudioRef = useRef(null);
   const playSound = useSoundEffects();
   const shouldMoveFocus = useRef(false);
@@ -80,7 +93,8 @@ function App() {
   const customWallpaper = useWallpaper(appearance.wallpaper, reducedMotion);
   const preset = wallpapers.find(item => item.id === values.wallpaper);
   const topography = !appearance.wallpaper.asset && preset.id === 'topography';
-  const glassTheme = topography || values.theme === 'midnight' ? 'dark' : 'light';
+  const matrix = !appearance.wallpaper.asset && preset.id === 'matrix';
+  const glassTheme = topography || matrix || values.theme === 'midnight' ? 'dark' : 'light';
   const wallpaper = appearance.wallpaper.asset ? customWallpaper : { poster: preset.poster, video: !reducedMotion && appearance.wallpaper.animated ? preset.video : undefined };
 
   useEffect(() => {
@@ -130,7 +144,7 @@ function App() {
 
   useEffect(() => {
     if (!shouldMoveFocus.current) return;
-    const target = screen === 'desktop' ? headingRef.current : loginRef.current;
+    const target = screen === 'desktop' ? desktopRef.current : loginRef.current;
     target?.focus();
     shouldMoveFocus.current = false;
   }, [screen]);
@@ -143,7 +157,7 @@ function App() {
 
   function signIn() {
     playSound('dot');
-    startMusic(musicAudioRef.current);
+    primeMusic(musicAudioRef.current);
     setScreen('signing-in');
   }
 
@@ -159,12 +173,14 @@ function App() {
   }
 
   return (
-    <div className="workspace" data-wallpaper={topography ? 'topography' : undefined} data-glass-theme={glassTheme}
+    <div className="workspace" data-wallpaper={matrix ? 'matrix' : topography ? 'topography' : undefined} data-glass-theme={glassTheme}
       style={values.accent !== defaults.accent ? { '--desktop-accent': values.accent } : undefined}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <audio ref={musicAudioRef} preload="metadata" />
       {screen === 'boot' && <BootScreen />}
       <Wallpaper poster={wallpaper.poster} posterRef={posterRef} video={screen === 'boot' ? undefined : wallpaper.video}
+        animateChanges={screen === 'desktop' && !reducedMotion}
+        matrix={matrix && screen !== 'boot'} matrixAnimated={appearance.wallpaper.animated && !reducedMotion}
         interactive={topography && screen !== 'boot' && appearance.wallpaper.animated && !reducedMotion} />
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
@@ -173,10 +189,11 @@ function App() {
       {screen === 'desktop' && (
         <Desktop
           onReturnToLogin={() => changeScreen('login')}
-          headingRef={headingRef}
+          desktopRef={desktopRef}
           musicAudioRef={musicAudioRef}
           avatarSrc={avatarSrc}
           reducedMotion={reducedMotion}
+          visitCount={visitCount}
           onUpdate={updateAppearance}
         />
       )}

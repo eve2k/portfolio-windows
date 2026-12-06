@@ -17,13 +17,25 @@ export function prepareSpectrum(audio) {
         const analyser = context.createAnalyser();
         analyser.fftSize = 2048;
         analyser.smoothingTimeConstant = .78;
-        analyser.connect(context.destination);
+        const gain = context.createGain();
+        analyser.connect(gain).connect(context.destination);
         context.createMediaElementSource(audio).connect(analyser);
+        graph.gain = gain;
         graph.analyser = analyser;
       }
       return graph.analyser;
     }).catch(() => undefined);
   } catch { /* The player still works without a spectrum. */ }
+}
+
+export function setMusicGain(audio, level, rampSeconds = 0) {
+  const graph = spectra.get(audio);
+  if (!graph?.gain) return;
+  const { currentTime } = graph.context;
+  const gain = graph.gain.gain;
+  gain.cancelScheduledValues(currentTime);
+  gain.setValueAtTime(rampSeconds ? 0 : level, currentTime);
+  if (rampSeconds) gain.linearRampToValueAtTime(level, currentTime + rampSeconds);
 }
 
 export function disposeSpectrum(audio) {
