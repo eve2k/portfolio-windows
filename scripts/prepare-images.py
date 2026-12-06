@@ -17,17 +17,15 @@ draw.text((130, 200), 'eve2k', fill='#fff4ef', font_size=90)
 draw.text((130, 330), 'Projects / Skills / Contact', fill='#e6bcc7', font_size=34)
 preview.save(root / 'images' / 'preview.png', optimize=True)
 
-# Two offset layers of rounded petals give the Camellia a clear silhouette at 32px.
-icon = Image.new('RGB', (512, 512), '#321f26')
-for bounds, color, offset in (
-    ((184, 51, 328, 294), '#ed7897', 0),
-    ((199, 135, 313, 280), '#ffacc1', 36),
+# Two offset contour strokes stay separate at 16px.
+icon = Image.new('RGB', (512, 512), '#0e101b')
+for bounds, angle in (
+    ((69, 112, 443, 400), 17),
+    ((153, 168, 353, 329), 27),
 ):
-    petal = Image.new('L', icon.size)
-    ImageDraw.Draw(petal).ellipse(bounds, fill=255)
-    for angle in range(offset, 360, 72):
-        icon.paste(color, mask=petal.rotate(angle, resample=Image.Resampling.BICUBIC))
-ImageDraw.Draw(icon).ellipse((233, 233, 279, 279), fill='#ffe4a6')
+    contour = Image.new('L', icon.size)
+    ImageDraw.Draw(contour).ellipse(bounds, outline=255, width=44)
+    icon.paste('#a8baff', mask=contour.rotate(angle, resample=Image.Resampling.BICUBIC))
 icon.save(root / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 for size in (32, 180, 192, 512):
     icon.resize((size, size), Image.Resampling.LANCZOS).save(root / 'icons' / f'favicon-{size}.png', optimize=True)

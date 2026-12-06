@@ -1,10 +1,11 @@
 import { SimpleView } from './simple-view';
 import { dictionary } from './data/i18n';
-import { StrictMode, useEffect, useRef, useState } from 'react';
+import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
 import { Clock, Desktop } from './desktop-shell';
 import { startMusic } from './music-player';
+import { disposeSpectrum } from './audio-spectrum';
 import { useSoundEffects } from './sound-effects';
 import { Avatar, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
 import './styles.css';
@@ -12,6 +13,8 @@ import { Preferences, usePreferences } from './preferences';
 import { wallpapers } from './data/wallpapers';
 import { defaults } from './data/settings';
 import { GlassSurface } from './components/ui/glass-surface';
+
+const TerminalDemo = lazy(() => import('./components/terminal-demo'));
 
 function BootScreen() {
   const { values } = usePreferences();
@@ -90,7 +93,12 @@ function App() {
 
   useEffect(() => {
     const audio = musicAudioRef.current;
-    return () => audio?.pause();
+    return () => {
+      audio?.pause();
+      queueMicrotask(() => {
+        if (audio && !audio.isConnected) disposeSpectrum(audio);
+      });
+    };
   }, []);
 
   useEffect(() => {
@@ -144,7 +152,11 @@ function App() {
     saveAppearance(key, value).catch(() => { /* The appearance still updates for this session. */ });
   }
 
-  if (new URLSearchParams(window.location.search).get('simple') === '1') return <SimpleView />;
+  const query = new URLSearchParams(window.location.search);
+  if (query.get('simple') === '1') return <SimpleView />;
+  if (query.get('terminal-demo') === '1') {
+    return <Suspense fallback={null}><TerminalDemo enableSound={values.soundEffects} /></Suspense>;
+  }
 
   return (
     <div className="workspace" data-wallpaper={topography ? 'topography' : undefined} data-glass-theme={glassTheme}
@@ -153,7 +165,7 @@ function App() {
       <audio ref={musicAudioRef} preload="metadata" />
       {screen === 'boot' && <BootScreen />}
       <Wallpaper poster={wallpaper.poster} posterRef={posterRef} video={screen === 'boot' ? undefined : wallpaper.video}
-        interactive={topography && screen === 'desktop' && appearance.wallpaper.animated && !reducedMotion} />
+        interactive={topography && screen !== 'boot' && appearance.wallpaper.animated && !reducedMotion} />
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
         <LoginScreen onLogin={signIn} loginRef={loginRef} isSigningIn={screen === 'signing-in'} avatarSrc={avatarSrc} />

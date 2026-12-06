@@ -3,7 +3,12 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
 @source './components/ui';
+@source './components/terminal-demo.tsx';
+@source './apps/terminal.jsx';
 @custom-variant dark (&:where([data-glass-theme="dark"], [data-glass-theme="dark"] *));
+@utility no-visible-scrollbar {
+  scrollbar-width: none;
+}
 
 :root {
   font-family: 'Inter', system-ui, sans-serif;
@@ -142,7 +147,7 @@ button, a {
   justify-items: center;
   padding: clamp(3rem, 13vh, 10rem) 1rem 4rem;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 20%, rgb(12 17 36 / 68%), transparent 72%);
+  background: radial-gradient(ellipse at 50% 20%, rgb(12 17 36 / 40%), transparent 65%);
 }
 
 .lock-clock {
@@ -199,7 +204,7 @@ button, a {
   place-items: center;
   padding: 2rem 1rem;
   overflow: hidden;
-  background: radial-gradient(ellipse, rgb(10 14 28 / 35%), transparent 72%);
+  background: radial-gradient(ellipse, rgb(10 14 28 / 22%), transparent 68%);
 }
 
 .login-content {
@@ -848,34 +853,6 @@ button, a {
   outline-offset: -2px;
 }
 
-.terminal-session {
-  min-height: 100%;
-  padding: 1rem;
-  background: #2a1922;
-  color: #ffecf1;
-  font: 0.875rem/1.6 ui-monospace, monospace;
-  overflow-wrap: anywhere;
-}
-
-.terminal-session p {
-  margin: 0 0 0.75rem;
-  color: #edbccc;
-}
-
-.terminal-session form {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.terminal-session input {
-  width: 100%;
-  height: 2rem;
-  padding: 0.25rem;
-  border: 0;
-  background: transparent;
-}
-
 .window-resize {
   position: absolute;
   touch-action: none;
@@ -1053,26 +1030,8 @@ button, a {
 .notepad-preview pre { overflow: auto; }
 .notepad-status { border-top: 1px solid var(--panel-edge); border-bottom: 0; justify-content: space-between; color: var(--panel-muted); font-size: .77rem; }
 
-.terminal-session {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  isolation: isolate;
-  height: 100%;
-  min-height: 0;
-  background: linear-gradient(135deg, #151c32ea, #0d1327f5);
-  font-family: 'JetBrains Mono', 'Fira Code', Consolas, ui-monospace, monospace;
-}
-.terminal-output { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
-.terminal-entry { white-space: pre-wrap; margin-bottom: .5rem; }
-.terminal-prompt { color: #a9edc5; }
-.terminal-session form { flex-wrap: wrap; border-top: 1px solid #485579; }
-.terminal-session input { flex: 1 1 8rem; min-width: 0; }
-.terminal-session input:focus-visible { outline: none; }
-.terminal-session form:has(input:focus-visible) > .terminal-prompt {
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
+.terminal-output { overscroll-behavior: contain; overflow-wrap: anywhere; }
+.terminal-output > p { margin: 0 0 .75rem; }
 .terminal-session a { color: #c4d3ff; }
 .terminal-session table { border-collapse: collapse; text-align: left; }
 .terminal-session th, .terminal-session td { padding: .2rem .5rem; border-bottom: 1px solid #485579; }

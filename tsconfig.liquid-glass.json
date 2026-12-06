@@ -9,5 +9,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src/components/ui/*.tsx", "src/lib/utils.ts"]
+  "include": ["src/components/**/*.tsx", "src/lib/utils.ts"]
 }

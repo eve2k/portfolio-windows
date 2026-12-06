@@ -6,9 +6,11 @@ import { commandHelp, commands, terminalText } from '../data/terminal';
 import { themes, visualThemes } from '../data/settings';
 import { wallpapers } from '../data/wallpapers';
 import { isDirectory, listPath, resolvePath, virtualFiles } from './terminal-files';
+import { SyntaxHighlightedText, TerminalFrame, TerminalPrompt, useTerminalAudio } from '../components/ui/terminal';
 
 const themeAliases = { dark: 'midnight', light: 'sakura' };
 const themeNames = [...Object.keys(themeAliases), ...visualThemes, ...Object.keys(themes)];
+const username = 'guest@eve2k-desktop';
 
 function Link({ href, children }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
@@ -25,7 +27,8 @@ export default function Terminal({ openApp, openMusic, onUpdate, request }) {
   const draft = useRef('');
   const inputRef = useRef(null);
   const outputRef = useRef(null);
-  const prompt = 'guest@eve2k-desktop:' + (directory === '/' ? '~' : '~' + directory) + '$';
+  const prompt = directory === '/' ? '~' : '~' + directory;
+  const keyboard = useTerminalAudio(values.soundEffects);
 
   useEffect(() => {
     if (request?.command) setInput(request.command);
@@ -142,6 +145,7 @@ export default function Terminal({ openApp, openMusic, onUpdate, request }) {
 
   function onKeyDown(event) {
     if (event.nativeEvent.isComposing) return;
+    if (!event.ctrlKey && !event.metaKey && !event.altKey) keyboard.down(event.key);
     if (event.key === 'Escape' && matrix) {
       setMatrix(false);
       event.preventDefault();
@@ -177,21 +181,28 @@ export default function Terminal({ openApp, openMusic, onUpdate, request }) {
     else if (entries.at(-1)?.output !== matches.join('  ')) setEntries(current => [...current, { output: matches.join('  ') }]);
   }
 
-  return <div className="terminal-session" onClick={event => {
+  return <TerminalFrame username={username} className="h-full max-w-none p-0"
+    frameClassName="flex h-full flex-col rounded-none border-0">
+    <div className="terminal-session relative isolate flex min-h-0 flex-1 flex-col text-neutral-300" onClick={event => {
     if (!event.target.closest('a, input, button') && !window.getSelection()?.toString()) inputRef.current?.focus();
   }}>
     {matrix && <div className="terminal-matrix" aria-hidden="true">{Array.from({ length: 16 }, (_, index) =>
       <span key={index} style={{ '--rain-delay': '-' + (index % 7) + 's', '--rain-duration': 3 + index % 5 + 's' }}>{'01 ｱ 0 1 ｷ 01 0 1'}</span>
     )}</div>}
-    <div className="terminal-output" ref={outputRef} role="log" aria-label="Terminal output">
+    <div className="terminal-output no-visible-scrollbar min-h-0 flex-1 overflow-y-auto p-4 font-mono" ref={outputRef} role="log" aria-label="Terminal output">
       <p>{terminalText.welcome}</p>
-      {entries.map(({ prompt: previousPrompt, command, output }, index) => <div className="terminal-entry" key={index}>
-        {command && <div><span className="terminal-prompt">{previousPrompt}</span> {command}</div>}
-        {output !== '' && <div>{output}</div>}
+      {entries.map(({ prompt: previousPrompt, command, output }, index) => <div className="mb-2 leading-relaxed whitespace-pre-wrap" key={index}>
+        {command && <div><TerminalPrompt username={username} directory={previousPrompt} /><SyntaxHighlightedText text={command} /></div>}
+        {output !== '' && <div className="text-neutral-400">{output}</div>}
       </div>)}
     </div>
-    <form onSubmit={run}><label className="terminal-prompt" htmlFor="terminal-input">{prompt}</label>
-      <input id="terminal-input" ref={inputRef} aria-label="Terminal command" value={input} autoComplete="off" spellCheck={false} onChange={event => setInput(event.target.value)} onKeyDown={onKeyDown} />
+    <form className="flex flex-wrap items-center gap-x-2 border-t border-neutral-800 px-4 py-2" onSubmit={run}>
+      <label htmlFor="terminal-input"><TerminalPrompt username={username} directory={prompt} /></label>
+      <input className="min-w-0 flex-1 border-0 bg-transparent text-neutral-300 outline-offset-2"
+        id="terminal-input" ref={inputRef} aria-label="Terminal command" value={input} autoComplete="off" spellCheck={false}
+        onChange={event => setInput(event.target.value)} onKeyDown={onKeyDown}
+        onKeyUp={event => { if (!event.nativeEvent.isComposing && !event.ctrlKey && !event.metaKey && !event.altKey) keyboard.up(event.key); }} />
     </form>
-  </div>;
+    </div>
+  </TerminalFrame>;
 }

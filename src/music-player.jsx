@@ -2,6 +2,8 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 're
 import { tracks } from './data/tracks';
 import { GlassSurface } from './components/ui/glass-surface';
 import { useSoundEffects } from './sound-effects';
+import { useReducedMotion } from './personalization';
+import { AudioSpectrum, prepareSpectrum } from './audio-spectrum';
 import './music-player.css';
 
 const storageKey = 'eve2k-music';
@@ -22,6 +24,7 @@ export function startMusic(audio) {
   audio.volume = volume;
   audio.muted = muted;
   audio.src = tracks[0].src;
+  prepareSpectrum(audio);
   audio.play().catch(() => {
     // If automatic playback is blocked, the widget still offers its Play button.
   });
@@ -61,46 +64,20 @@ export function MusicPlayer({ audioRef }) {
   const [duration, setDuration] = useState(0);
   const [shuffle, setShuffle] = useState(false);
   const [notice, setNotice] = useState('');
-  const [coverAccent, setCoverAccent] = useState(null);
   const [dragging, setDragging] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
+  const reducedMotion = useReducedMotion();
   const widgetRef = useRef(null);
   const drag = useRef(null);
   const playRef = useRef(null);
   const track = tracks[trackIndex];
   const update = changes => setPreferences(current => ({ ...current, ...changes }));
 
-  useEffect(() => {
-    const image = new Image();
-    image.onload = () => {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = 24;
-        const context = canvas.getContext('2d', { willReadFrequently: true });
-        context.drawImage(image, 0, 0, 24, 24);
-        const { data } = context.getImageData(0, 0, 24, 24);
-        let weight = 0;
-        const channels = [0, 0, 0];
-        for (let index = 0; index < data.length; index += 4) {
-          const pixel = data.subarray(index, index + 3);
-          const high = Math.max(...pixel);
-          const low = Math.min(...pixel);
-          if (data[index + 3] < 200 || high < 65 || high - low < 40) continue;
-          const saturation = high - low;
-          weight += saturation;
-          pixel.forEach((channel, channelIndex) => { channels[channelIndex] += channel * saturation; });
-        }
-        if (weight) setCoverAccent({ cover: track.cover, color: 'rgb(' + channels.map(channel => Math.round(channel / weight)).join(' ') + ')' });
-      } catch { /* An unreadable cover uses the theme accent. */ }
-    };
-    image.src = track.cover;
-    return () => { image.onload = null; };
-  }, [track.cover]);
-
   function play() {
     const audio = audioRef.current;
     setNotice('');
     if (audio.error) audio.load();
+    prepareSpectrum(audio);
     audio.play().catch(error => {
       if (error.name === 'AbortError') return;
       setPlaying(!audio.paused);
@@ -198,8 +175,9 @@ export function MusicPlayer({ audioRef }) {
   const progress = duration ? Math.min(1, Math.max(0, position / duration)) : 0;
   const volume = Math.round(preferences.volume * 100);
   const playLabel = playing ? 'Pause' : 'Play';
+  const spectrumActive = playing && !hidden && !reducedMotion && speakerState !== 'muted';
   return <section ref={widgetRef} className={'music-widget' + (preferences.collapsed ? ' is-collapsed' : '')} data-positioned={Boolean(widgetPosition)} data-playing={playing} data-dragging={dragging} data-hidden-tab={hidden} aria-label="Music player"
-    style={{ left: widgetPosition?.x, top: widgetPosition?.y, right: widgetPosition ? 'auto' : undefined, '--cover-accent': coverAccent?.cover === track.cover ? coverAccent.color : undefined }}>
+    style={{ left: widgetPosition?.x, top: widgetPosition?.y, right: widgetPosition ? 'auto' : undefined }}>
     <GlassSurface radius={preferences.collapsed ? 999 : 26} />
     <div className="music-drag-handle" title="Drag to move; arrow keys to reposition" aria-label="Move music player" role="button" tabIndex={0}
       onKeyDown={event => {
@@ -226,7 +204,7 @@ export function MusicPlayer({ audioRef }) {
     <button className="music-collapse" aria-label={preferences.collapsed ? 'Expand music player' : 'Collapse music player'} title={preferences.collapsed ? 'Expand' : 'Collapse'} onClick={collapse}>{preferences.collapsed ? '+' : '−'}</button>
     {preferences.collapsed ? (
       <button ref={playRef} className="music-compact-play" aria-label={playLabel} onClick={toggle}>
-        <img className="music-disc" src={track.cover} alt="" />
+        <AudioSpectrum audio={audioRef.current} active={spectrumActive} compact />
         <span className="music-compact-symbol"><PlayerIcon name={playing ? 'pause' : 'play'} /></span>
         <svg className="music-progress-ring" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="47" />
@@ -235,7 +213,7 @@ export function MusicPlayer({ audioRef }) {
       </button>
     ) : (
       <div className="music-expanded">
-        <img className="music-cover" src={track.cover} alt="" />
+        <AudioSpectrum audio={audioRef.current} active={spectrumActive} />
         <div className="music-widget-track">
           <div>
             <h2 aria-live="polite">{track.title}</h2>

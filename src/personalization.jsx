@@ -60,7 +60,8 @@ export function Wallpaper({ poster, video, interactive, posterRef }) {
       {video && <LiveWallpaper key={video} src={video} />}
       {interactive && (
         <Suspense fallback={null}>
-          <Topography color="#758fff" speed={0.08} morph={0.05} glow={0.25} intro={false} dpr={0.75} />
+          <Topography color="#91a7ff" speed={0.08} morph={0.05} lineWidth={1.45} depthOfField={0} fog={0.24}
+            brightness={1.08} glow={0.18} intro={false} dpr={Math.min(window.devicePixelRatio || 1, 1.5)} />
         </Suspense>
       )}
     </div>

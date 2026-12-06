@@ -1,5 +1,5 @@
 .music-widget {
-  --music-accent: var(--cover-accent, var(--accent));
+  --music-accent: var(--accent);
   --music-hit: 2rem;
   position: absolute;
   z-index: 0;
@@ -21,13 +21,11 @@
 .music-widget:focus-within { z-index: 8; }
 .music-widget[data-positioned="false"]:not(.is-collapsed) { max-height: calc(100% - 1rem); }
 .music-expanded { display: grid; gap: .45rem; min-width: 0; animation: music-reveal 220ms ease both; }
-.music-cover {
+.music-spectrum {
   display: block;
   width: 100%;
-  height: min(27vh, 13rem);
-  object-fit: cover;
-  border-radius: 16px;
-  box-shadow: 0 .35rem .9rem rgba(24, 10, 19, .25);
+  height: auto;
+  color: var(--glass-focus);
 }
 
 .music-widget-track { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .6rem; }
@@ -116,8 +114,6 @@
   overflow: visible;
 }
 .music-widget .music-compact-play { position: relative; width: 100%; aspect-ratio: 1; animation: music-reveal 220ms ease both; }
-.music-disc { display: block; width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; animation: music-spin 24s linear infinite paused; }
-.music-widget[data-playing="true"] .music-disc { animation-play-state: running; }
 .music-compact-symbol { position: absolute; inset: 26%; display: grid; place-items: center; background: rgba(24, 10, 19, .65); color: white; border-radius: 50%; transition: opacity 150ms ease; }
 .music-progress-ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); transform: rotate(-90deg); pointer-events: none; fill: none; stroke: rgba(255, 255, 255, .24); stroke-width: 1.6; }
 .music-progress-ring circle:last-child { stroke: var(--music-accent); transition: stroke-dashoffset 180ms linear; }
@@ -126,7 +122,7 @@
 .music-widget[data-hidden-tab="true"] * { animation-play-state: paused !important; }
 
 @media (hover: hover) and (pointer: fine) {
-  .music-widget.is-collapsed:not(:hover, :has(:focus-visible)) :is(.music-compact-symbol, .music-drag-handle, .music-collapse) { opacity: 0; }
+  .music-widget.is-collapsed:not(:hover, :has(:focus-visible)) :is(.music-drag-handle, .music-collapse) { opacity: 0; }
 }
 @media (pointer: coarse) {
   .music-widget { --music-hit: 44px; }
@@ -144,7 +140,6 @@
   .music-widget[data-positioned="false"]:not(.is-collapsed) { max-height: 55dvh; overflow: hidden; }
   .music-widget[data-positioned="false"] .music-expanded { min-height: 0; overflow: auto; }
 }
-@keyframes music-spin { to { transform: rotate(1turn); } }
 @keyframes music-reveal { from { opacity: 0; transform: scale(.96); } }
 @media (prefers-reduced-motion: reduce) {
   .music-widget, .music-widget * { animation: none !important; transition: none !important; }
