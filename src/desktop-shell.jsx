@@ -9,6 +9,7 @@ import { commands } from './data/terminal';
 import { Avatar } from './personalization';
 import { useWindowManager, WindowManager } from './window-manager';
 import { GlassSurface } from './components/ui/glass-surface';
+import { MusicControls, useMusicPlayer } from './desktop-music';
 
 function DesktopMark() {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden="true">
@@ -70,51 +71,45 @@ export function Clock({ lockScreen = false, visitCount }) {
 
 }
 
-function TaskbarMusic({ language }) {
+function TaskbarMusic({ language, music }) {
   const label = language === 'vi' ? 'Nhạc' : 'Music';
   const [open, setOpen] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const container = useRef(null);
   const trigger = useRef(null);
-  const audio = useRef(null);
-
-  useEffect(() => {
-    const player = audio.current;
-    player.volume = 0.2;
-    return () => player.pause();
-  }, []);
-
   useEffect(() => {
     if (!open) return;
     function dismiss(event) {
       if (!container.current?.contains(event.target)) setOpen(false);
     }
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const close = () => setOpen(false);
     document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
+    mobile.addEventListener('change', close);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      mobile.removeEventListener('change', close);
+    };
   }, [open]);
 
-  return <div ref={container} onKeyDown={event => {
+  return <div className="taskbar-music" ref={container} onKeyDown={event => {
     if (!open || event.key !== 'Escape') return;
     event.stopPropagation();
     setOpen(false);
     trigger.current.focus();
   }}>
     <button ref={trigger} type="button" className="clock-trigger taskbar-music-trigger" aria-label={label} title={label}
-      aria-expanded={open} aria-controls="taskbar-music" data-playing={playing} onClick={() => setOpen(!open)}>
+      aria-expanded={open} aria-controls="taskbar-music" data-playing={music.playing} onClick={() => setOpen(!open)}>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <path d="M9 18V5l11-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z" />
       </svg>
     </button>
-    <section id="taskbar-music" className="calendar-panel taskbar-music-panel" aria-label={label} hidden={!open}>
-      <p id="taskbar-track">Camellya Story OST 1</p>
-      <audio ref={audio} controls loop preload="none" src="/audio/music/camellya-story-ost.m4a"
-        aria-labelledby="taskbar-track" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onError={() => setPlaying(false)} />
+    <section id="taskbar-music" className="calendar-panel music-panel" aria-label={label} hidden={!open}>
+      <MusicControls language={language} music={music} />
     </section>
   </div>;
 }
 
-function Taskbar({ onReturnToLogin, avatarSrc, visitCount }) {
+function Taskbar({ onReturnToLogin, avatarSrc, visitCount, music }) {
   const { values, update } = usePreferences();
   const text = dictionary[values.language];
   const { windows, focusedId, openApp, exitWindow } = useWindowManager();
@@ -280,7 +275,7 @@ function Taskbar({ onReturnToLogin, avatarSrc, visitCount }) {
         </div>
       </div>
       <div className="taskbar-status">
-        <TaskbarMusic language={values.language} />
+        <TaskbarMusic language={values.language} music={music} />
         <Clock visitCount={visitCount} />
       </div>
       </div>
@@ -353,6 +348,7 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) 
   const { values } = usePreferences();
   const text = dictionary[values.language];
   const { areaRef, windows, openApp } = useWindowManager();
+  const music = useMusicPlayer();
   const [selectedId, setSelectedId] = useState(null);
   const [contextMenu, setContextMenu] = useState(null);
   const [iconRevision, setIconRevision] = useState(0);
@@ -387,10 +383,10 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) 
         className="desktop-content"
         ref={areaRef}
         onPointerDown={(event) => {
-          if (!event.target.closest('.shortcut, .desktop-window, .desktop-context')) setSelectedId(null);
+          if (!event.target.closest('.shortcut, .desktop-window, .desktop-context, .desktop-music')) setSelectedId(null);
         }}
         onContextMenu={(event) => {
-          if (event.target.closest('.desktop-window, .desktop-context')) return;
+          if (event.target.closest('.desktop-window, .desktop-context, .desktop-music')) return;
           event.preventDefault();
           showContextMenu(event.clientX, event.clientY, event.target.closest('.shortcut') ?? desktopRef.current);
         }}
@@ -421,6 +417,10 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) 
             </button>
           ))}
         </div>
+        <section className="desktop-music music-panel" aria-label={values.language === 'vi' ? 'Nhạc' : 'Music'}>
+          <MusicControls language={values.language} music={music} desktop />
+        </section>
+        {music.element}
         {appRegistry.map((app) => {
           if (app.kind !== 'window') return null;
           const index = windows.findIndex(({ id }) => id === app.id);
@@ -449,7 +449,7 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) 
           />
         )}
       </div>
-      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={avatarSrc} visitCount={visitCount} />
+      <Taskbar onReturnToLogin={onReturnToLogin} avatarSrc={avatarSrc} visitCount={visitCount} music={music} />
     </main>
   );
 }
