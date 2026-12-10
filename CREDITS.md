@@ -6,6 +6,7 @@ For supplied assets with unconfirmed rights, attribution does not establish perm
 | --- | --- |
 | public/images/camellya-avatar.webp | Depicts Camellya from Wuthering Waves, Kuro Games. Exact artwork creator, source URL and license need owner confirmation. |
 | public/wallpapers/thorn-garden-*.webp | Responsive derivatives of [KiriyumeBun's artwork](https://x.com/KiriyumeBun/status/1860645899892056497). The project owner confirmed permission to use it. |
+| public/fonts/cormorant-garamond-*.woff2 | [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant), Cormorant Project Authors. [SIL Open Font License 1.1](public/fonts/cormorant-garamond-OFL.txt). |
 | public/audio/music/camellya-story-ost.m4a | Supplied recording titled Camellya Story OST 1, Wuthering Waves (Kuro Games). Redistribution permission needs owner confirmation. |
 | public/icons/github-mark.png | GitHub brand mark, GitHub. Brand guidelines at https://github.com/logos. |
 | public/icons/discord-mark.png | Discord brand mark, Discord. Brand guidelines at https://discord.com/branding. |

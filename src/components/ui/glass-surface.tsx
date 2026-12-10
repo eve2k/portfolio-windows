@@ -10,9 +10,9 @@ export function GlassSurface({ radius = 24 }: { radius?: number }) {
       className="glass-surface"
       radius={radius}
       scale={reduceMotion ? 0 : 40}
-      aberration={reduceMotion ? 0 : 8}
+      aberration={reduceMotion ? 0 : 5}
       bevelDepth={16}
-      tint={0.08}
+      tint={0.03}
     />
   );
 }
