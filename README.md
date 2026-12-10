@@ -25,19 +25,19 @@ Visit /?simple=1 for the scrolling portfolio.
 - `src/data/i18n.ts` and `src/data/settings.ts` hold translations and desktop defaults.
 - Add apps to src/apps/registry.ts.
 
-Desktop preferences use localStorage with in-memory fallback. The desktop uses Camellya; previously uploaded wallpaper and avatar files are no longer loaded.
+Desktop preferences use localStorage with in-memory fallback. Thorn Garden uses a static wallpaper; falling petals respect Animations and the system's reduced-motion preference.
 
 ## Images
 
-`public/wallpapers/` holds wallpaper images and video, `public/images/` holds the avatar and social preview, and `public/icons/` holds favicons and app icons.
+`public/wallpapers/` holds responsive wallpaper images, `public/images/` holds the avatar and social preview, and `public/icons/` holds favicons and app icons.
 
-The supplied wallpaper is already WebP. Install Pillow in a Python environment and run:
+To regenerate assets, put the owner-approved `KiriyumeBun-1860645899892056497-1.jpg` (see [source credit](CREDITS.md)) at `assets-src/wallpapers/thorn-garden-source.jpg`. This local input is ignored by Git. Install Pillow in a Python environment and run:
 
 ```sh
 python3 scripts/prepare-images.py
 ```
 
-This creates 640px and 1024px responsive Camellya posters, an original 1200x630 preview, and the favicon set. The Camellya poster is preloaded and remains visible when reduced motion is enabled or the video cannot play.
+This creates Thorn Garden WebP images at 640, 1024, 1600 and 2560 pixels wide, an original 1200×630 preview, and the favicon set.
 
 ## Deploy with Vercel
 

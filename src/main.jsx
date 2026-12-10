@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { Clock, Desktop } from './desktop-shell';
 import { useSoundEffects } from './sound-effects';
 import { Avatar, Wallpaper, useReducedMotion } from './personalization';
+import { Petals } from './components/petals';
 import './styles.css';
 import { Preferences, usePreferences } from './preferences';
 import { useVisits } from './community';
@@ -137,7 +138,8 @@ function App() {
     <div className="workspace">
       <a className="skip-link" href="#main-content">Skip to content</a>
       {screen === 'boot' && <BootScreen />}
-      <Wallpaper posterRef={posterRef} animated={screen !== 'boot' && !reducedMotion} />
+      <Wallpaper posterRef={posterRef} />
+      {!reducedMotion && screen !== 'boot' && <Petals />}
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
         <LoginScreen onLogin={signIn} loginRef={loginRef} isSigningIn={screen === 'signing-in'} avatarSrc={avatarSrc} />

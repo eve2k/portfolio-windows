@@ -4,11 +4,13 @@ from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parents[1] / 'public'
 wallpapers = root / 'wallpapers'
-with Image.open(wallpapers / 'camellya-wallpaper.webp') as image:
-    for width in (640, 1024):
-        copy = image.copy()
-        copy.thumbnail((width, width))
-        copy.save(wallpapers / f'wallpaper-{width}.webp', quality=80, method=6)
+source = root.parent / 'assets-src' / 'wallpapers' / 'thorn-garden-source.jpg'
+with Image.open(source) as image:
+    for width in (640, 1024, 1600, 2560):
+        height = round(image.height * width / image.width)
+        image.resize((width, height), Image.Resampling.LANCZOS).save(
+            wallpapers / f'thorn-garden-{width}.webp', quality=80, method=6,
+        )
 # Original typography artwork for sharing.
 preview = Image.new('RGB', (1200, 630), '#211317')
 draw = ImageDraw.Draw(preview)

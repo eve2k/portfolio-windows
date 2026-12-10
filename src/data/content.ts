@@ -6,7 +6,7 @@ export const profile = {
 export const projects = [1, 2, 3].map((number) => ({
   id: 'project-' + number, title: '[PROJECT ' + number + ']', description: 'Replace this description with your project summary.',
   tags: number === 2 ? ['JavaScript', 'Backend'] : ['React', 'Frontend'],
-  cover: '/wallpapers/camellya-wallpaper.webp', github: '', demo: '',
+  cover: '/wallpapers/thorn-garden-1024.webp', github: '', demo: '',
 }));
 export const skills = {
   Languages: ['JavaScript', 'TypeScript'],
