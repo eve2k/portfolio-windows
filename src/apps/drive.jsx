@@ -8,6 +8,10 @@ const glyphs = {
   image: 'M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4M15.8 8h.2',
   video: 'M3 5h18v14H3zM10 9l5 3-5 3z',
   archive: 'M5 3h9l5 5v13H5zM12 3v3h2v3h-2v3h2v3h-2M11 17h4v4',
+  pdf: 'M5 3h9l5 5v13H5zM14 3v5h5M8 16c2-4 3-7 4-6 1 1-2 6-3 7m1-3c3-1 7 0 6 1-1 1-3 0-4-1',
+  docs: 'M5 3h9l5 5v13H5zM14 3v5h5M8 11h8m-8 3h8m-8 3h5',
+  sheets: 'M4 4h16v16H4zm0 5h16M4 14h16M12 4v16',
+  slides: 'M3 5h18v14H3zM7 15l4-5 3 3 2-2 2 4M8 9h.2',
   file: 'M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h6',
   back: 'M20 12H4m6-6-6 6 6 6',
   up: 'M12 20V4m-6 6 6-6 6 6',
@@ -21,7 +25,7 @@ const glyphs = {
 
 function Icon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-    strokeWidth={name === 'more' ? 3 : 1.65} strokeLinecap="round" strokeLinejoin="round"><path d={glyphs[name] ?? glyphs.file} /></svg>;
+    strokeWidth={name === 'more' ? 3 : 1.65} strokeLinecap="round" strokeLinejoin="round"><path d={glyphs[name === 'docx' ? 'docs' : name] ?? glyphs.file} /></svg>;
 }
 
 function Artwork({ file, grid }) {
@@ -314,7 +318,9 @@ export default function Drive() {
               onClick={event => openMenu(event, file)}><Icon name="more" /></button>}
           </li>)}
         </ul>
-        {!busy && !failure && files.length === 0 && <p className="drive-empty">{query.trim() ? text.noMatches : text.empty}</p>}
+        {!busy && !failure && files.length === 0 && <p className="drive-empty">
+          <Icon name="folder" />{query.trim() ? text.noMatches : text.empty}
+        </p>}
         {page.next && <button type="button" className="drive-button drive-load" disabled={busy} onClick={() => run(
           { op: 'list', item, cursor: page.next },
           result => setPage(current => ({ entries: [...current.entries, ...result.entries], next: result.next })),
@@ -336,11 +342,14 @@ export default function Drive() {
       {!['unavailable', 'depth'].includes(failure.code) && <button type="button" className="drive-button"
         onClick={() => run(failure.payload, failure.receive)}>{text.retry}</button>}
     </div>}
-    {link && <div className="drive-feedback">
-      {link.op === 'copy' ? <input type="url" readOnly value={link.url} aria-label={text.copy} onFocus={event => event.target.select()} /> :
+    {link && <div className={`drive-feedback${link.op === 'download' ? ' drive-download-card' : ''}`}>
+      {link.op === 'download' ? <>
+        <Icon name="download" />
+        <span className="drive-download-name" title={link.file.name}>{link.file.name}</span>
+        <a className="drive-download-action" href={link.url} target="_blank" rel="noopener noreferrer">{text.save}</a>
+      </> : link.op === 'copy' ? <input type="url" readOnly value={link.url} aria-label={text.copy} onFocus={event => event.target.select()} /> :
         <a className="drive-link-pill" href={link.url} target="_blank" rel="noopener noreferrer">
-          {link.op === 'download' && <Icon name="download" />}
-          <span>{link.op === 'download' ? text.save : text.open}: {link.file.name}</span>
+          <span>{text.open}: {link.file.name}</span>
         </a>}
       <button className="drive-tool" type="button" aria-label={text.dismiss} title={text.dismiss} onClick={() => setLink(null)}><Icon name="close" /></button>
     </div>}
