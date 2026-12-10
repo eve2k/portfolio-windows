@@ -344,7 +344,7 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
   );
 }
 
-function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) {
+function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount, reducedMotion }) {
   const { values } = usePreferences();
   const text = dictionary[values.language];
   const { areaRef, windows, openApp } = useWindowManager();
@@ -418,7 +418,7 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) 
           ))}
         </div>
         <section className="desktop-music music-panel" aria-label={values.language === 'vi' ? 'Nhạc' : 'Music'}>
-          <MusicControls language={values.language} music={music} desktop />
+          <MusicControls language={values.language} music={music} desktop reducedMotion={reducedMotion} />
         </section>
         {music.element}
         {appRegistry.map((app) => {
@@ -457,7 +457,7 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) 
 export function Desktop({ reducedMotion, ...props }) {
   return (
     <WindowManager reducedMotion={reducedMotion}>
-      <DesktopSurface {...props} />
+      <DesktopSurface {...props} reducedMotion={reducedMotion} />
     </WindowManager>
   );
 }

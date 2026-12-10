@@ -1215,8 +1215,33 @@ button, a {
   background: linear-gradient(var(--accent-text), var(--accent-deep));
   transform-origin: bottom;
 }
-.music-wave[data-playing="true"] i { animation: music-wave 750ms var(--bar-delay) ease-in-out infinite alternate; }
-@keyframes music-wave { to { transform: scaleY(.45); } }
+.pointer-ripples {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pointer-ripples span {
+  position: absolute;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(var(--glass-light) / 62%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 14px rgb(255 90 95 / 37%), 0 0 16px rgb(255 90 95 / 33%);
+  animation: pointer-ripple 560ms cubic-bezier(.16, .65, .31, 1) both;
+}
+.pointer-ripples span::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgb(var(--glass-light) / 45%);
+  border-radius: inherit;
+}
+@keyframes pointer-ripple {
+  from { transform: translate(-50%, -50%) scale(.07); opacity: .9; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
 .music-panel input[type="range"] { margin: 0; min-width: 0; accent-color: var(--accent-text); }
 .music-panel .music-seek { display: block; width: 100%; height: 1.75rem; margin-block: .5rem .2rem; }
 .music-controls {
