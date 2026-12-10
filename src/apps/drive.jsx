@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { driveLabels } from '../data/i18n';
 import { usePreferences } from '../preferences';
+import { nextSort, sortEntries, unsorted } from './drive-sort';
 import './drive.css';
 
 const glyphs = {
@@ -55,6 +56,7 @@ function sizeLabel(size, locale) {
 }
 
 const searchable = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replaceAll('đ', 'd');
+const columns = ['name', 'size', 'modified'];
 
 async function askDrive(payload, signal) {
   const response = await fetch('/api/drive', {
@@ -69,10 +71,12 @@ export default function Drive() {
   const { values: { language } } = usePreferences();
   const text = driveLabels[language];
   const date = new Intl.DateTimeFormat(language, { month: 'short', day: 'numeric', year: 'numeric' });
+  const fullDate = new Intl.DateTimeFormat(language, { dateStyle: 'full', timeStyle: 'short' });
   const [path, setPath] = useState([]);
   const [page, setPage] = useState({ entries: [], next: null });
   const [query, setQuery] = useState('');
   const [grid, setGrid] = useState(false);
+  const [sort, setSort] = useState(unsorted);
   const [selected, setSelected] = useState([]);
   const [menu, setMenu] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -89,7 +93,8 @@ export default function Drive() {
   const listing = useRef(null);
   const previewClose = useRef(null);
   const item = path.at(-1)?.ref;
-  const files = page.entries.filter(file => searchable(file.name).includes(searchable(query.trim())));
+  const match = searchable(query.trim());
+  const files = sortEntries(page.entries.filter(file => searchable(file.name).includes(match)), sort, language);
   const selectedCount = files.filter(file => selected.includes(file.ref)).length;
 
   function clearSelection() {
@@ -182,6 +187,7 @@ export default function Drive() {
     pending.current?.abort();
     setPage({ entries: [], next: null });
     setQuery('');
+    setSort(unsorted);
     clearSelection();
     setLink(null);
     setFailure(null);
@@ -277,7 +283,7 @@ export default function Drive() {
       </div>
       <div className="drive-controls">
         <label className="drive-search">
-          <Icon name="search" /><input type="search" value={query} aria-label={text.search} placeholder={text.search}
+          <Icon name="search" /><input type="search" value={query} aria-label={text.search} placeholder={text.search} aria-description={text.searchScope}
             onChange={event => { clearSelection(); setQuery(event.target.value); }} />
         </label>
         <div className="drive-view-switch" role="group" aria-label={text.view}>
@@ -291,33 +297,47 @@ export default function Drive() {
     <div className="drive-workspace" data-preview={!!preview}>
       <div className="drive-listing" ref={listing} tabIndex={-1} aria-busy={busy}
         onClick={event => { if (!event.target.closest('button')) clearSelection(); }}>
-        {!grid && <div className="drive-columns" aria-hidden="true"><span>{text.name}</span><span>{text.size}</span><span>{text.modified}</span></div>}
+        <div role={grid ? undefined : 'table'} aria-label={grid ? undefined : text.list}>
+          {!grid && <div className="drive-columns" role="row">
+            {columns.map(key => <div role="columnheader" key={key} className="drive-column"
+              aria-sort={sort.key !== key ? 'none' : sort.dir === 'asc' ? 'ascending' : 'descending'}>
+              <button type="button" onClick={() => setSort(current => nextSort(current, key))}>{text[key]}</button>
+            </div>)}
+            <span role="columnheader" className="sr-only">{text.actions}</span>
+          </div>}
+          <ul className="drive-list" data-grid={grid} role={grid ? undefined : 'rowgroup'}>
+            {files.map((file, index) => <li className="drive-row" key={file.ref} role={grid ? undefined : 'row'} data-selected={selected.includes(file.ref)}
+              onContextMenu={event => openMenu(event, file, true)}>
+              <div role={grid ? undefined : 'cell'} aria-colspan={grid ? undefined : 3}>
+                <button className="drive-entry" type="button" title={`${file.name} · ${text[file.kind]}`}
+                  aria-label={file.name} aria-pressed={selected.includes(file.ref)}
+                  onClick={event => select(event, file, index)}
+                  onDoubleClick={event => {
+                    if (file.kind !== 'folder' && !event.ctrlKey && !event.metaKey && !event.shiftKey) activate(file, event.currentTarget);
+                  }}
+                  onKeyDown={event => {
+                    if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) openMenu(event, file);
+                    else if (event.key === ' ') {
+                      event.preventDefault();
+                      select(event, file, index, false);
+                    }
+                  }}>
+                  <span className="drive-name"><Artwork file={file} grid={grid} /><FileName name={file.name} folder={file.kind === 'folder'} /></span>
+                  <span className="drive-size">{sizeLabel(file.size, language)}</span>
+                  <time className="drive-date" dateTime={file.modified ?? undefined} title={file.modified ? fullDate.format(new Date(file.modified)) : undefined}>
+                    {file.modified ? date.format(new Date(file.modified)) : '—'}
+                  </time>
+                </button>
+              </div>
+              <div className="drive-actions-cell" role={grid ? undefined : 'cell'}>
+                {(file.preview || file.download || file.open) && <button type="button" className="drive-tool drive-more"
+                  aria-label={`${text.actions}: ${file.name}`} title={text.actions}
+                  onClick={event => openMenu(event, file)}><Icon name="more" /></button>}
+              </div>
+            </li>)}
+          </ul>
+        </div>
         {busy && !page.entries.length && !failure && <div className="drive-skeleton" aria-hidden="true"><i /><i /><i /></div>}
-        <ul className="drive-list" data-grid={grid}>
-          {files.map((file, index) => <li className="drive-row" key={file.ref} data-selected={selected.includes(file.ref)}
-            onContextMenu={event => openMenu(event, file, true)}>
-            <button className="drive-entry" type="button" title={`${file.name} · ${text[file.kind]}`}
-              aria-label={file.name} aria-pressed={selected.includes(file.ref)}
-              onClick={event => select(event, file, index)}
-              onDoubleClick={event => {
-                if (file.kind !== 'folder' && !event.ctrlKey && !event.metaKey && !event.shiftKey) activate(file, event.currentTarget);
-              }}
-              onKeyDown={event => {
-                if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) openMenu(event, file);
-                else if (event.key === ' ') {
-                  event.preventDefault();
-                  select(event, file, index, false);
-                }
-              }}>
-              <span className="drive-name"><Artwork file={file} grid={grid} /><FileName name={file.name} folder={file.kind === 'folder'} /></span>
-              <span className="drive-size">{sizeLabel(file.size, language)}</span>
-              <time className="drive-date" dateTime={file.modified ?? undefined}>{file.modified ? date.format(new Date(file.modified)) : '—'}</time>
-            </button>
-            {(file.preview || file.download || file.open) && <button type="button" className="drive-tool drive-more"
-              aria-label={`${text.actions}: ${file.name}`} title={text.actions}
-              onClick={event => openMenu(event, file)}><Icon name="more" /></button>}
-          </li>)}
-        </ul>
         {!busy && !failure && files.length === 0 && <p className="drive-empty">
           <Icon name="folder" />{query.trim() ? text.noMatches : text.empty}
         </p>}
@@ -355,6 +375,7 @@ export default function Drive() {
     </div>}
     <div className="drive-status" role="status">
       {busy ? text.loading : `${text.itemCount(files.length)}${selectedCount ? ` · ${text.selectedCount(selectedCount)}` : ''}`}
+      {sort.key && page.next && <span>{text.sortLoaded}</span>}
       {notice && <span>{notice}</span>}
     </div>
     <div ref={popup} className="drive-context" popover="auto" role="menu" aria-label={text.actions}
