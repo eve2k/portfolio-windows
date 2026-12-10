@@ -3,20 +3,15 @@ import { appRegistry } from './registry';
 import { usePreferences } from '../preferences';
 import { contact, profile, projects, skills } from '../data/content';
 import { commandHelp, commands, terminalText, terminalUsername as username } from '../data/terminal';
-import { themes, visualThemes } from '../data/settings';
-import { wallpapers } from '../data/wallpapers';
 import { isDirectory, listPath, resolvePath, virtualFiles } from './terminal-files';
 import { SyntaxHighlightedText, TerminalCursor, TerminalPrompt, TerminalViewport, useTerminalAudio } from '../components/ui/terminal';
-
-const themeAliases = { dark: 'midnight', light: 'sakura' };
-const themeNames = [...Object.keys(themeAliases), ...visualThemes, ...Object.keys(themes)];
 
 function Link({ href, children }) {
   return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
-export default function Terminal({ openApp, openMusic, onUpdate, request }) {
-  const { values, update } = usePreferences();
+export default function Terminal({ openApp, request }) {
+  const { values } = usePreferences();
   const [input, setInput] = useState('');
   const [history, setHistory] = useState([]);
   const [cursor, setCursor] = useState(0);
@@ -79,33 +74,11 @@ export default function Terminal({ openApp, openMusic, onUpdate, request }) {
       }
       case 'open': {
         const id = argument.toLowerCase();
-        if (id === 'music') {
-          openMusic();
-          return 'Opened Music.';
-        }
         const app = appRegistry.find(item => item.id === id || item.title.toLowerCase() === id);
-        if (!app) return 'App not found. Try open notepad, open music, or open github.';
+        if (!app) return 'App not found. Try open notepad or open github.';
         if (app.kind === 'link') window.open(app.href, '_blank', 'noopener,noreferrer');
         else openApp(app.id);
         return 'Opened ' + app.title + '.';
-      }
-      case 'theme': {
-        const key = argument.toLowerCase();
-        if (!themeNames.includes(key)) return 'Available themes: ' + themeNames.join(', ');
-        if (Object.hasOwn(themes, key)) update('accent', themes[key]);
-        else update('theme', themeAliases[key] ?? key);
-        return 'Theme changed to ' + key + '.';
-      }
-      case 'wallpaper': {
-        const key = argument.toLowerCase();
-        const current = wallpapers.findIndex(item => item.id === values.wallpaper);
-        const wallpaper = !key || key === 'next'
-          ? wallpapers[(current + 1) % wallpapers.length]
-          : wallpapers.find(item => item.id === key || item.title.toLowerCase() === key);
-        if (!wallpaper) return 'Available wallpapers: ' + wallpapers.map(item => item.id).join(', ');
-        update('wallpaper', wallpaper.id);
-        onUpdate('wallpaper', { asset: null, animated: true });
-        return 'Wallpaper changed to ' + wallpaper.title + '.';
       }
       case 'matrix':
         setMatrix(!matrix);
@@ -160,9 +133,7 @@ export default function Terminal({ openApp, openMusic, onUpdate, request }) {
     const [name, argument = ''] = input.toLowerCase().split(/\s+/, 2);
     let options = commands;
     if (input.includes(' ')) {
-      if (name === 'open') options = [...appRegistry.map(app => app.id), 'music'];
-      else if (name === 'theme') options = themeNames;
-      else if (name === 'wallpaper') options = ['next', ...wallpapers.map(item => item.id)];
+      if (name === 'open') options = appRegistry.map(app => app.id);
       else if (['ls', 'cd', 'cat'].includes(name)) {
         const slash = argument.lastIndexOf('/') + 1;
         const prefix = argument.slice(0, slash);

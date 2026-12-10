@@ -2,19 +2,15 @@ import { SimpleView } from './simple-view';
 import { dictionary } from './data/i18n';
 import { lazy, StrictMode, Suspense, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { defaultAppearance, defaultAvatar, loadAppearance, saveAppearance } from './appearance';
 import { Clock, Desktop } from './desktop-shell';
-import { primeMusic } from './music-player';
-import { disposeSpectrum } from './audio-spectrum';
 import { useSoundEffects } from './sound-effects';
-import { Avatar, Wallpaper, useObjectUrl, useReducedMotion, useWallpaper } from './personalization';
+import { Avatar, Wallpaper, useReducedMotion } from './personalization';
 import './styles.css';
 import { Preferences, usePreferences } from './preferences';
-import { wallpapers } from './data/wallpapers';
-import { defaults } from './data/settings';
 import { useVisits } from './community';
 
 const TerminalDemo = lazy(() => import('./components/terminal-demo'));
+const avatarSrc = '/images/camellya-avatar.webp';
 
 function BootScreen() {
   const { values } = usePreferences();
@@ -78,42 +74,14 @@ function LoginScreen({ onLogin, loginRef, isSigningIn, avatarSrc }) {
 function App() {
   const [screen, setScreen] = useState('boot');
   const visitCount = useVisits();
-  const [preferences, setPreferences] = useState({});
   const posterRef = useRef(null);
   const loginRef = useRef(null);
   const desktopRef = useRef(null);
-  const musicAudioRef = useRef(null);
   const playSound = useSoundEffects();
   const shouldMoveFocus = useRef(false);
-  const appearance = { ...defaultAppearance, ...preferences };
   const systemReducedMotion = useReducedMotion();
   const { values } = usePreferences();
   const reducedMotion = systemReducedMotion || !values.animations;
-  const avatarSrc = useObjectUrl(appearance.avatar) || defaultAvatar;
-  const customWallpaper = useWallpaper(appearance.wallpaper, reducedMotion);
-  const preset = wallpapers.find(item => item.id === values.wallpaper);
-  const topography = !appearance.wallpaper.asset && preset.id === 'topography';
-  const matrix = !appearance.wallpaper.asset && preset.id === 'matrix';
-  const glassTheme = topography || matrix || values.theme === 'midnight' ? 'dark' : 'light';
-  const wallpaper = appearance.wallpaper.asset ? customWallpaper : { poster: preset.poster, video: !reducedMotion && appearance.wallpaper.animated ? preset.video : undefined };
-
-  useEffect(() => {
-    let mounted = true;
-    loadAppearance().then((saved) => {
-      if (mounted) setPreferences((current) => ({ ...saved, ...current }));
-    }).catch(() => { /* Keep the default appearance if storage is unavailable. */ });
-    return () => { mounted = false; };
-  }, []);
-
-  useEffect(() => {
-    const audio = musicAudioRef.current;
-    return () => {
-      audio?.pause();
-      queueMicrotask(() => {
-        if (audio && !audio.isConnected) disposeSpectrum(audio);
-      });
-    };
-  }, []);
 
   useEffect(() => {
     const poster = posterRef.current;
@@ -150,20 +118,13 @@ function App() {
   }, [screen]);
 
   function changeScreen(nextScreen) {
-    if (screen === 'desktop') musicAudioRef.current.pause();
     shouldMoveFocus.current = true;
     setScreen(nextScreen);
   }
 
   function signIn() {
     playSound('dot');
-    primeMusic(musicAudioRef.current);
     setScreen('signing-in');
-  }
-
-  function updateAppearance(key, value) {
-    setPreferences((current) => ({ ...current, [key]: value }));
-    saveAppearance(key, value).catch(() => { /* The appearance still updates for this session. */ });
   }
 
   const query = new URLSearchParams(window.location.search);
@@ -173,15 +134,10 @@ function App() {
   }
 
   return (
-    <div className="workspace" data-wallpaper={matrix ? 'matrix' : topography ? 'topography' : undefined} data-glass-theme={glassTheme}
-      style={values.accent !== defaults.accent ? { '--desktop-accent': values.accent } : undefined}>
+    <div className="workspace">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <audio ref={musicAudioRef} preload="metadata" />
       {screen === 'boot' && <BootScreen />}
-      <Wallpaper poster={wallpaper.poster} posterRef={posterRef} video={screen === 'boot' ? undefined : wallpaper.video}
-        animateChanges={screen === 'desktop' && !reducedMotion}
-        matrix={matrix && screen !== 'boot'} matrixAnimated={appearance.wallpaper.animated && !reducedMotion}
-        interactive={topography && screen !== 'boot' && appearance.wallpaper.animated && !reducedMotion} />
+      <Wallpaper posterRef={posterRef} animated={screen !== 'boot' && !reducedMotion} />
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
         <LoginScreen onLogin={signIn} loginRef={loginRef} isSigningIn={screen === 'signing-in'} avatarSrc={avatarSrc} />
@@ -190,11 +146,9 @@ function App() {
         <Desktop
           onReturnToLogin={() => changeScreen('login')}
           desktopRef={desktopRef}
-          musicAudioRef={musicAudioRef}
           avatarSrc={avatarSrc}
           reducedMotion={reducedMotion}
           visitCount={visitCount}
-          onUpdate={updateAppearance}
         />
       )}
     </div>

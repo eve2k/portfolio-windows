@@ -16,8 +16,6 @@ export const commandHelp = {
   cat: 'Read a file. Try cat bio.md',
   pwd: 'Print the current directory',
   open: 'Open an app or link. Try open notepad',
-  theme: 'Change the desktop theme. Try theme dark',
-  wallpaper: 'Cycle wallpapers, or select a preset by name',
   neofetch: 'Show simulated desktop information',
   date: 'Show the current date and time',
   echo: 'Print the supplied text',

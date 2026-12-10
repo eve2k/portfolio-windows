@@ -7,11 +7,9 @@ For supplied assets with unconfirmed rights, attribution does not establish perm
 | public/images/camellya-avatar.webp | Depicts Camellya from Wuthering Waves, Kuro Games. Exact artwork creator, source URL and license need owner confirmation. |
 | public/wallpapers/camellya-wallpaper.webp, public/wallpapers/camellya-wallpaper.mp4 | Depict Camellya from Wuthering Waves, Kuro Games. Exact artwork/animation creator, source URL and license need owner confirmation. |
 | public/wallpapers/wallpaper-640.webp, public/wallpapers/wallpaper-1024.webp | Responsive derivatives of the supplied Camellya wallpaper, with the same source and permission status. |
-| public/audio/music/Mortal With You.mp3 | Supplied recording titled Mortal With You. Recording artist, source URL and redistribution permission need owner confirmation. |
-| public/audio/music/Uchiagehanabi.mp3 | Supplied recording titled Uchiagehanabi. Recording artist, source URL and redistribution permission need owner confirmation. |
+| public/audio/music/camellya-story-ost.m4a | Supplied recording titled Camellya Story OST 1, Wuthering Waves (Kuro Games). Redistribution permission needs owner confirmation. |
 | public/icons/github-mark.png | GitHub brand mark, GitHub. Brand guidelines at https://github.com/logos. |
 | public/icons/discord-mark.png | Discord brand mark, Discord. Brand guidelines at https://discord.com/branding. |
-| src/components/topography/, public/wallpapers/topography.webp | [React Bits Topography](https://reactbits.dev/tools/background-studio?bg=topography) by David Haz, and a still rendered from it. [MIT + Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md). |
 | src/components/ui/liquid-glass.tsx | [Aceternity UI Liquid Glass](https://ui.aceternity.com/components/liquid-glass). |
 | src/components/ui/terminal.tsx, src/components/terminal-demo.tsx, public/sounds/sound.ogg | [Aceternity UI Terminal](https://ui.aceternity.com/components/terminal) and its keyboard sound recording. |
 | public/audio/effects/{dot,hover,rebound,skip,level}.wav | Rendered from [React Bits Sound Lab](https://reactbits.dev/tools/sound-lab) presets by David Haz. [MIT + Commons Clause](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md). |

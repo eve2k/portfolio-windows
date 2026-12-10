@@ -21,12 +21,11 @@ Visit /?simple=1 for the scrolling portfolio.
 ## Edit content
 
 - `src/data/content.ts` holds the profile, projects, skills, and contact details shared by the desktop and Simple view.
-- Put MP3 files in `public/audio/music/` and add their metadata and URLs in `src/data/tracks.ts`.
-- src/data/wallpapers.ts holds wallpaper presets.
+- The music control beside the clock plays `public/audio/music/camellya-story-ost.m4a` on demand.
 - `src/data/i18n.ts` and `src/data/settings.ts` hold translations and desktop defaults.
 - Add apps to src/apps/registry.ts.
 
-Desktop and player preferences use localStorage with in-memory fallback. Previously uploaded wallpapers and avatars are still read from IndexedDB.
+Desktop preferences use localStorage with in-memory fallback. The desktop uses Camellya; previously uploaded wallpaper and avatar files are no longer loaded.
 
 ## Images
 
@@ -38,7 +37,7 @@ The supplied wallpaper is already WebP. Install Pillow in a Python environment a
 python3 scripts/prepare-images.py
 ```
 
-This creates 640px and 1024px responsive WebP copies, an original 1200x630 preview, and the favicon set. Responsive wallpapers use srcset. Only the initial main wallpaper is preloaded. Custom uploaded wallpapers use their original object URLs.
+This creates 640px and 1024px responsive Camellya posters, an original 1200x630 preview, and the favicon set. The Camellya poster is preloaded and remains visible when reduced motion is enabled or the video cannot play.
 
 ## Deploy with Vercel
 

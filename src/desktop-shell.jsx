@@ -4,7 +4,6 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AppIcon, AppLink } from './apps/app-icon';
 import { appRegistry, pinnedApps } from './apps/registry';
 import { Window } from './desktop-window';
-import { MusicPlayer } from './music-player';
 import { usePreferences } from './preferences';
 import { commands } from './data/terminal';
 import { Avatar } from './personalization';
@@ -69,6 +68,50 @@ export function Clock({ lockScreen = false, visitCount }) {
     </section>}
   </div>;
 
+}
+
+function TaskbarMusic({ language }) {
+  const label = language === 'vi' ? 'Nhạc' : 'Music';
+  const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const container = useRef(null);
+  const trigger = useRef(null);
+  const audio = useRef(null);
+
+  useEffect(() => {
+    const player = audio.current;
+    player.volume = 0.2;
+    return () => player.pause();
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event) {
+      if (!container.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [open]);
+
+  return <div ref={container} onKeyDown={event => {
+    if (!open || event.key !== 'Escape') return;
+    event.stopPropagation();
+    setOpen(false);
+    trigger.current.focus();
+  }}>
+    <button ref={trigger} type="button" className="clock-trigger taskbar-music-trigger" aria-label={label} title={label}
+      aria-expanded={open} aria-controls="taskbar-music" data-playing={playing} onClick={() => setOpen(!open)}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+        <path d="M9 18V5l11-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm11-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z" />
+      </svg>
+    </button>
+    <section id="taskbar-music" className="calendar-panel taskbar-music-panel" aria-label={label} hidden={!open}>
+      <p id="taskbar-track">Camellya Story OST 1</p>
+      <audio ref={audio} controls loop preload="none" src="/audio/music/camellya-story-ost.m4a"
+        aria-labelledby="taskbar-track" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onError={() => setPlaying(false)} />
+    </section>
+  </div>;
 }
 
 function Taskbar({ onReturnToLogin, avatarSrc, visitCount }) {
@@ -236,7 +279,10 @@ function Taskbar({ onReturnToLogin, avatarSrc, visitCount }) {
           </div>
         </div>
       </div>
-      <Clock visitCount={visitCount} />
+      <div className="taskbar-status">
+        <TaskbarMusic language={values.language} />
+        <Clock visitCount={visitCount} />
+      </div>
       </div>
     </div>
   );
@@ -303,10 +349,10 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
   );
 }
 
-function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, onUpdate, musicAudioRef, visitCount }) {
+function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount }) {
   const { values } = usePreferences();
   const text = dictionary[values.language];
-  const { areaRef, windows, openApp, exitWindow } = useWindowManager();
+  const { areaRef, windows, openApp } = useWindowManager();
   const [selectedId, setSelectedId] = useState(null);
   const [contextMenu, setContextMenu] = useState(null);
   const [iconRevision, setIconRevision] = useState(0);
@@ -321,7 +367,7 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, onUpdate, musi
     const desktopFocused = event.target === desktopRef.current;
     if ((event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) &&
         (desktopFocused || areaRef.current.contains(event.target)) &&
-        !event.target.closest('.desktop-window, .music-widget, .desktop-context')) {
+        !event.target.closest('.desktop-window, .desktop-context')) {
       event.preventDefault();
       const bounds = event.target.getBoundingClientRect();
       showContextMenu(bounds.left, desktopFocused ? bounds.top : bounds.bottom, event.target);
@@ -341,10 +387,10 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, onUpdate, musi
         className="desktop-content"
         ref={areaRef}
         onPointerDown={(event) => {
-          if (!event.target.closest('.shortcut, .desktop-window, .desktop-context, .music-widget')) setSelectedId(null);
+          if (!event.target.closest('.shortcut, .desktop-window, .desktop-context')) setSelectedId(null);
         }}
         onContextMenu={(event) => {
-          if (event.target.closest('.desktop-window, .music-widget, .desktop-context')) return;
+          if (event.target.closest('.desktop-window, .desktop-context')) return;
           event.preventDefault();
           showContextMenu(event.clientX, event.clientY, event.target.closest('.shortcut') ?? desktopRef.current);
         }}
@@ -375,7 +421,6 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, onUpdate, musi
             </button>
           ))}
         </div>
-        <MusicPlayer audioRef={musicAudioRef} />
         {appRegistry.map((app) => {
           if (app.kind !== 'window') return null;
           const index = windows.findIndex(({ id }) => id === app.id);
@@ -384,10 +429,9 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, onUpdate, musi
           const Content = app.component;
           return (
             <Window key={entry.id} app={app} entry={entry} layer={index + 1}>
-               <Suspense fallback={<p role="status">Loading app…</p>}><Content onUpdate={onUpdate} request={entry.request} openApp={openApp} openMusic={() => {
-                exitWindow('minimize', entry.id);
-                requestAnimationFrame(() => areaRef.current?.querySelector('.music-play, .music-compact-play')?.focus());
-              }} /></Suspense>
+              <Suspense fallback={<p role="status">Loading app…</p>}>
+                <Content request={entry.request} openApp={openApp} />
+              </Suspense>
             </Window>
           );
         })}
