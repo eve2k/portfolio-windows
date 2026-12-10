@@ -21,7 +21,7 @@ Visit /?simple=1 for the scrolling portfolio.
 ## Edit content
 
 - `src/data/content.ts` holds the profile, projects, skills, and contact details shared by the desktop and Simple view.
-- The music control beside the clock plays `public/audio/music/camellya-story-ost.m4a` on demand.
+- The top-right desktop player (or the taskbar music icon on mobile) plays `public/audio/music/camellya-story-ost.m4a` on demand.
 - `src/data/i18n.ts` and `src/data/settings.ts` hold translations and desktop defaults.
 - Add apps to src/apps/registry.ts.
 
@@ -53,7 +53,7 @@ Push to `main` to deploy Production through the Vercel Git integration. `vercel.
 
 Connect an Upstash Redis database and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Vercel. To enable moderation, also set `GUESTBOOK_MODERATOR_TOKEN` to a long random secret. Keep all three variables server-side (no `VITE_` prefix). For local testing with the API, set these variables in `.env.local` and run `vercel dev`. Production and Preview use different Redis key prefixes; use a separate database for local development if it should not share Preview data.
 
-Notepad → **File → Guestbook** publishes only the separate guestbook draft. Authors can edit or withdraw for 15 minutes from the browser where they posted. To hide a message, open **Moderation**, enter the token, and choose **Hide** on the message. **Visits today** counts one visit per tab session per Vietnam calendar day; reloading the same tab keeps its session.
+Notepad → **File → Guestbook** publishes only the separate guestbook draft. Authors can edit or withdraw for 15 minutes from the browser where they posted. To hide a message, open **Moderation**, enter the token, and choose **Hide** on the message. **Total visitors** accumulates one visit per browser profile using a random ID in local storage. It does not reset at midnight. Different devices or clearing site data can count again. The old daily tab-session counts cannot be converted into unique visitors.
 
 ## Zenless Zone Zero
 
