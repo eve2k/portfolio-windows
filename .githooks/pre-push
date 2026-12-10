@@ -1,5 +1,5 @@
 #!/bin/sh
-# Blocks pushes whose commits contain secret-looking files or credentials.
+# Checks pushed commits for credentials, then verifies API and palette checks locally.
 # Enable per clone: git config core.hooksPath .githooks
 set -eu
 
@@ -9,9 +9,11 @@ secret_pattern='-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|gh[pousr]_[A
 
 zero=0000000000000000000000000000000000000000
 fail=0
+check_project=0
 
 while read -r _local_ref local_sha _remote_ref _remote_sha; do
   [ "$local_sha" = "$zero" ] && continue
+  check_project=1
 
   names=$(git ls-tree -r --name-only "$local_sha")
   bad_names=$(printf '%s\n' "$names" | grep -E "$deny_names" | grep -Ev "$allow_names" || true)
@@ -28,3 +30,7 @@ while read -r _local_ref local_sha _remote_ref _remote_sha; do
 done
 
 [ "$fail" -eq 0 ] || exit 1
+if [ "$check_project" -eq 1 ]; then
+  npm run check:api
+  npm run check:contrast
+fi

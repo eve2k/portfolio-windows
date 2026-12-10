@@ -1,8 +1,8 @@
 # Đặc tả: Thorn Garden — V1
 
-**Feature Branch**: `feat/thorn-garden`  
-**Created**: 2026-12-11  
-**Input**: Kế hoạch Thorn Garden do chủ dự án cung cấp. Bản thay đổi tiếp nối [nền tảng giao diện](../001-visual-foundation/spec.md) và giữ nguyên [hợp đồng Explorer](../../docs/designs/drive-explorer.md).
+- **Feature Branch**: `feat/thorn-garden`
+- **Created**: 2026-12-11
+- **Input**: Kế hoạch Thorn Garden do chủ dự án cung cấp. Bản thay đổi tiếp nối [nền tảng giao diện](../001-visual-foundation/spec.md) và giữ nguyên [hợp đồng Explorer](../../docs/designs/drive-explorer.md).
 
 ## Kịch bản sử dụng và kiểm thử
 
