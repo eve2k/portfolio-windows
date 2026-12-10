@@ -2,6 +2,23 @@ export function DocumentIcon() {
   return <span className="document-icon" aria-hidden="true"><span /></span>;
 }
 
+export function ExplorerIcon() {
+  return (
+    <span className="explorer-app-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" focusable="false">
+        <path d="M5 13a3 3 0 0 1 3-3h10l4 4h18a3 3 0 0 1 3 3v3H5z" fill="#a9854d" />
+        <path d="M5 20a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#d9bc82" />
+        <path d="M5 20a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3" fill="none" stroke="#f0dcae" />
+        <path d="M34 37c-3.2 1.8-7.4 2.2-11.5 1" fill="none" stroke="var(--moss)" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M29 38.4l-.6-2.6 2 1.2zM24.6 38.6l-.4-2.4 1.8 1z" fill="var(--moss)" />
+        <circle cx="34" cy="30" r="6.2" fill="var(--accent)" />
+        <path d="M34 26.8c2.2 0 3.3 1.5 3.3 3 0 1.9-1.6 3.2-3.5 3.2-2.1 0-3.4-1.5-3.4-3.2"
+          fill="none" stroke="#7d111a" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
 export function TerminalIcon() {
   return <span className="terminal-app-icon" aria-hidden="true">›_</span>;
 }

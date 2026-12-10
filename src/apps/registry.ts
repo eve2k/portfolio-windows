@@ -1,10 +1,10 @@
-import { DocumentIcon, TerminalIcon, ZzzIcon } from './app-icon';
+import { DocumentIcon, ExplorerIcon, TerminalIcon, ZzzIcon } from './app-icon';
 import { lazy } from 'react';
 const Notepad = lazy(() => import('./notepad'));
 const Terminal = lazy(() => import('./terminal'));
 const Games = lazy(() => import('./games'));
 const Drive = lazy(() => import('./drive'));
-const driveApp = { id: 'drive', title: 'Explorer', kind: 'window', icon: DocumentIcon, component: Drive, pinned: true, size: { width: 820, height: 580 } } as const;
+const driveApp = { id: 'drive', title: 'Explorer', kind: 'window', icon: ExplorerIcon, component: Drive, pinned: true, size: { width: 820, height: 580 } } as const;
 
 export const appRegistry = [
   ...(import.meta.env.VITE_DRIVE_ENABLED === 'true' ? [driveApp] : []),
