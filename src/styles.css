@@ -1217,6 +1217,9 @@ button, a {
   .desktop-window, .desktop-window.is-maximized { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; animation: none; }
   .mobile-back { display: block; min-height: 44px; background: transparent; border: 0; }
   .window-titlebar { padding-left: .25rem; cursor: default; }
+  .desktop-window:not(.terminal-window, #games-window) .window-titlebar {
+    background: color-mix(in srgb, var(--panel-raised) 85%, transparent);
+  }
   .window-controls button:not(.window-close), .window-resize { display: none; }
   .taskbar { min-height: 56px; }
 }

@@ -291,7 +291,7 @@
   .drive-workspace[data-preview="true"] .drive-listing { display: none; }
   .drive-panel { border-inline-start: 0; }
   .drive-explorer .drive-search input { width: 100%; }
-  .drive-controls { flex: 1; }
+  .drive-controls { flex: 1 1 100%; }
   .drive-search { flex: 1; }
 }
 @container (max-width: 29rem) {
