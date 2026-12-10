@@ -42,4 +42,35 @@ export const gameLabels = {
   },
 };
 
+export const driveLabels = {
+  en: {
+    root: 'Drive', location: 'Folder location', back: 'Back', up: 'Up one folder', loading: 'Loading…', empty: 'This folder is empty.',
+    more: 'Load more', retry: 'Retry', preview: 'Preview', download: 'Download', save: 'Start download',
+    open: 'Open in Drive', copy: 'Copy link', copied: 'Link copied.', close: 'Close preview', dismiss: 'Dismiss link', actions: 'File actions',
+    name: 'Name', size: 'Size', modified: 'Modified', view: 'View', list: 'List view', grid: 'Grid view',
+    search: 'Search files', noMatches: 'No matching files in the loaded results.',
+    itemCount: (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`, selectedCount: (count: number) => `${count} selected`,
+    file: 'File', folder: 'Folder', image: 'Image', video: 'Video', pdf: 'PDF', docx: 'Word document',
+    docs: 'Google Docs', sheets: 'Google Sheets', slides: 'Google Slides', archive: 'Archive',
+    unavailable: 'This folder, file, or action is no longer available.',
+    temporary: 'Google Drive could not respond. Try again.',
+    depth: 'This folder is too deep to open in Explorer.',
+    previewFallback: 'If the preview does not load, go back or download the file when available.',
+  },
+  vi: {
+    root: 'Drive', location: 'Đường dẫn thư mục', back: 'Quay lại', up: 'Lên thư mục cha', loading: 'Đang tải…', empty: 'Thư mục này trống.',
+    more: 'Tải thêm', retry: 'Thử lại', preview: 'Xem trước', download: 'Tải xuống', save: 'Bắt đầu tải',
+    open: 'Mở trong Drive', copy: 'Sao chép link', copied: 'Đã sao chép link.', close: 'Đóng xem trước', dismiss: 'Đóng liên kết', actions: 'Thao tác với tệp',
+    name: 'Tên', size: 'Kích thước', modified: 'Ngày sửa', view: 'Chế độ xem', list: 'Dạng danh sách', grid: 'Dạng lưới',
+    search: 'Tìm tệp', noMatches: 'Không có tệp phù hợp trong danh sách đã tải.',
+    itemCount: (count: number) => `${count} mục`, selectedCount: (count: number) => `Đã chọn ${count} mục`,
+    file: 'Tệp', folder: 'Thư mục', image: 'Ảnh', video: 'Video', pdf: 'PDF', docx: 'Tài liệu Word',
+    docs: 'Google Docs', sheets: 'Google Sheets', slides: 'Google Slides', archive: 'Tệp nén',
+    unavailable: 'Không còn truy cập được thư mục, tệp hoặc thao tác này.',
+    temporary: 'Google Drive chưa phản hồi. Hãy thử lại.',
+    depth: 'Thư mục này vượt quá độ sâu mà Explorer hỗ trợ.',
+    previewFallback: 'Nếu không xem được, hãy quay lại hoặc tải tệp khi có thể.',
+  },
+};
+
 export const browserLanguage = navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';

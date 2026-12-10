@@ -42,6 +42,12 @@ This creates 640px and 1024px responsive WebP copies, an original 1200x630 previ
 
 ## Deploy with Vercel
 
+### Drive Explorer
+
+Drive Explorer starts disabled. For Preview, set `VITE_DRIVE_ENABLED=true` at build and runtime, and set `GOOGLE_DRIVE_API_KEY` (restricted to Google Drive API), `GOOGLE_DRIVE_ROOT_ID`, and, if the shared URL requires one, `GOOGLE_DRIVE_ROOT_RESOURCE_KEY` as server-side variables. Use a folder shared as **Anyone with the link → Viewer** that contains only files approved for website visitors. No Google user credentials are used.
+
+Open **Explorer** from the desktop or Start. Switch between list and grid, and search the entries already loaded in the current folder. Use the file's action menu for preview, download, or a Google Drive link when available. Images, PDF, DOCX and videos use Google's embedded viewer when supported; archives are not previewed, and Google Docs opens in Drive. If an embedded viewer cannot play a file in a visitor's browser, the visitor can go back or download it if allowed. Preview manually with a signed-out Google session before enabling on Production. Turn the feature off by removing the flag or setting it to `false` and redeploying; disabling Explorer does not revoke a Google link already shared.
+
 Push to `main` to deploy Production through the Vercel Git integration. `vercel.json` sets the Vite build command and `dist` output. Both `/` and `/?simple=1` use the same entry point. Social metadata is in `index.html`, and the installed app name is in `public/site.webmanifest`. See [asset credits](CREDITS.md) before reusing site artwork.
 
 ### Guestbook and visit counter
