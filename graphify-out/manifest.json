@@ -223,9 +223,9 @@
     "semantic_hash": "e8f9026dedaf631f1ddc9e8a0f86f201"
   },
   "src/styles.css": {
-    "mtime": 1796936634.4557092,
-    "seen": 1796936723.5961568,
-    "ast_hash": "df5963717b2e0baabfd01e1440ccacb1",
+    "mtime": 1796936809.5506837,
+    "seen": 1796936845.1366596,
+    "ast_hash": "6d273b5769cda51d35857d438dd330bd",
     "semantic_hash": ""
   },
   "src/tokens.css": {
@@ -1507,9 +1507,9 @@
     "semantic_hash": ""
   },
   "src/desktop-music.jsx": {
-    "mtime": 1796936180.6841838,
-    "seen": 1796936199.0818257,
-    "ast_hash": "32481e74b97018aa1b86bce91fd51762",
+    "mtime": 1796936829.045792,
+    "seen": 1796936845.1366363,
+    "ast_hash": "8fdab5fb410b3bcd2a20464b52a7553e",
     "semantic_hash": ""
   },
   "docs/design-baseline/thorn-garden-comparison.jpg": {

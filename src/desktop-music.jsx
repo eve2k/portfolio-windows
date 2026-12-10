@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 const track = 'Camellya Story OST 1';
-const bars = [8, 16, 12, 7, 10, 12, 16, 24, 24, 9, 15, 11, 6, 8, 10, 16, 25, 23, 8, 15, 11, 7, 8, 12, 15, 24, 24, 10, 16, 12, 8, 13, 24, 24];
+const barCount = 34;
+const fadeMs = 450;
 const labels = {
   en: { music: 'Music', play: 'Play', pause: 'Pause', seek: 'Playback position', volume: 'Volume', error: 'Could not play this track. Try again.' },
   vi: { music: 'Nhạc', play: 'Phát', pause: 'Tạm dừng', seek: 'Vị trí phát', volume: 'Âm lượng', error: 'Không phát được bản nhạc. Hãy thử lại.' },
@@ -10,8 +11,13 @@ const labels = {
 export function useMusicPlayer() {
   const audio = useRef(null);
   const spectrum = useRef(null);
+  const fadeTimer = useRef(null);
+  const request = useRef(0);
+  const wantsPlayback = useRef(false);
+  const volumePreference = useRef(.2);
   const [analyser, setAnalyser] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [waveActive, setWaveActive] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(.2);
@@ -21,6 +27,8 @@ export function useMusicPlayer() {
     const player = audio.current;
     player.volume = .2;
     return () => {
+      request.current++;
+      stopFade();
       player.pause();
       const graph = spectrum.current;
       spectrum.current = null;
@@ -28,14 +36,53 @@ export function useMusicPlayer() {
     };
   }, []);
 
+  function stopFade() {
+    window.clearInterval(fadeTimer.current);
+    fadeTimer.current = null;
+  }
+
+  function resetPlayback() {
+    request.current++;
+    wantsPlayback.current = false;
+    stopFade();
+    setPlaying(false);
+    setWaveActive(false);
+  }
+
+  function setLevel(level) {
+    const gain = spectrum.current?.gain;
+    if (gain) gain.gain.value = level;
+    else audio.current.volume = level;
+  }
+
+  function fadeTo(level, onComplete) {
+    stopFade();
+    const start = spectrum.current?.gain?.gain.value ?? audio.current.volume;
+    const startTime = performance.now();
+    fadeTimer.current = window.setInterval(() => {
+      const progress = Math.min((performance.now() - startTime) / fadeMs, 1);
+      setLevel(start + (level - start) * progress);
+      if (progress < 1) return;
+      stopFade();
+      onComplete?.();
+    }, 16);
+  }
+
   async function toggle() {
     const player = audio.current;
-    if (!player.paused) {
-      player.pause();
+    const currentRequest = ++request.current;
+    const next = !wantsPlayback.current;
+    wantsPlayback.current = next;
+    setPlaying(next);
+
+    if (!next) {
+      fadeTo(0, () => player.pause());
       return;
     }
+    stopFade();
     setError(false);
     if (player.error) player.load();
+    if (player.paused) setLevel(0);
     const AudioContext = window.AudioContext ?? window.webkitAudioContext;
     if (AudioContext) {
       try {
@@ -60,28 +107,37 @@ export function useMusicPlayer() {
     }
     try {
       await player.play();
+      if (request.current === currentRequest) fadeTo(volumePreference.current);
     } catch (failure) {
+      if (request.current !== currentRequest) return;
+      resetPlayback();
       if (failure.name !== 'AbortError') setError(true);
     }
   }
 
   return {
-    analyser, playing, position, duration, volume, error, toggle,
+    analyser, playing, waveActive, position, duration, volume, error, toggle,
     seek(value) {
       audio.current.currentTime = value;
       setPosition(value);
     },
     changeVolume(value) {
-      const gain = spectrum.current?.gain;
-      if (gain) gain.gain.value = value;
-      else audio.current.volume = value;
-      setVolume(gain ? value : audio.current.volume);
+      volumePreference.current = value;
+      setVolume(value);
+      if (!wantsPlayback.current || !waveActive) return;
+      if (fadeTimer.current !== null) fadeTo(value);
+      else setLevel(value);
     },
     element: <audio ref={audio} loop preload="none" src="/audio/music/camellya-story-ost.m4a"
-      onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+      onPlaying={() => setWaveActive(true)} onPause={event => {
+        if (event.currentTarget.paused) resetPlayback();
+      }}
       onDurationChange={event => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
       onTimeUpdate={event => setPosition(event.currentTarget.currentTime)}
-      onError={() => { setPlaying(false); setError(true); }} />,
+      onError={() => {
+        resetPlayback();
+        setError(true);
+      }} />,
   };
 }
 
@@ -101,7 +157,7 @@ function MusicWave({ analyser, playing, reducedMotion }) {
     function sample() {
       analyser.getByteFrequencyData(frequencies);
       columns.forEach((column, index) => {
-        column.style.transform = `scaleY(${.12 + .88 * Math.max(0, ...bands[index]) / 255})`;
+        column.style.transform = `scaleY(${Math.max(0, ...bands[index]) / 255})`;
       });
       frame = requestAnimationFrame(sample);
     }
@@ -123,7 +179,7 @@ function MusicWave({ analyser, playing, reducedMotion }) {
   }, [analyser, playing, reducedMotion]);
 
   return <div className="music-wave" ref={wave} aria-hidden="true">
-    {bars.map((height, index) => <i key={index} style={{ '--bar-height': analyser && playing && !reducedMotion ? '100%' : `${height}px` }} />)}
+    {Array.from({ length: barCount }, (_, index) => <i key={index} />)}
   </div>;
 }
 
@@ -135,7 +191,7 @@ export function MusicControls({ music, language, desktop = false, reducedMotion 
   const text = labels[language];
   const { playing, position, duration, volume, error } = music;
   return <>
-    {desktop && <MusicWave analyser={music.analyser} playing={playing} reducedMotion={reducedMotion} />}
+    {desktop && <MusicWave analyser={music.analyser} playing={music.waveActive} reducedMotion={reducedMotion} />}
     <h2>{track}</h2>
     <p>Wuthering Waves</p>
     <input className="music-seek" type="range" min="0" max={duration || 1} step=".1" value={position} disabled={!duration}
