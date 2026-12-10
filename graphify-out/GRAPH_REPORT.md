@@ -1,17 +1,17 @@
 # Graph Report - portfolio  (2026-12-11)
 
 ## Corpus Check
-- 86 files · ~81,900 words
+- 86 files · ~81,941 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: .woff2 3, (none) 2, .example 1)
 
 ## Summary
-- 540 nodes · 1070 edges · 17 communities (16 shown, 1 thin omitted)
+- 541 nodes · 1072 edges · 17 communities (16 shown, 1 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 28 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c96cedfa`
+- Built from commit: `cade820f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - common.sh
 - markdown_sections.py
 - terminal.jsx
-- guestbook.jsx
+- main.jsx
 - profile.jsx
 - liquid-glass.tsx
 - vercel.json
@@ -52,10 +52,10 @@
   tests/games-api.test.ts → api/games/[game].ts
 - `drive()` --calls--> `fetch()`  [EXTRACTED]
   tests/drive-api.test.js → api/drive.js
-- `choose()` --calls--> `openApp()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/window-manager.jsx
-- `launch()` --calls--> `openApp()`  [EXTRACTED]
-  src/desktop-shell.jsx → src/window-manager.jsx
+- `BootScreen()` --calls--> `usePreferences()`  [EXTRACTED]
+  src/main.jsx → src/preferences.jsx
+- `LoginScreen()` --calls--> `Avatar()`  [EXTRACTED]
+  src/main.jsx → src/personalization.jsx
 
 ## Import Cycles
 - None detected.
@@ -63,20 +63,20 @@
 ## Communities (17 total, 1 thin omitted)
 
 ### Community 0 - "desktop-shell.jsx"
-Cohesion: 0.05
-Nodes (58): react, AppIcon(), AppLink(), appRegistry, Calendar(), petals, Petals(), Ripples() (+50 more)
+Cohesion: 0.06
+Nodes (55): AppIcon(), AppLink(), DocumentIcon(), ExplorerIcon(), TerminalIcon(), ZzzIcon(), appRegistry, Drive (+47 more)
 
 ### Community 1 - "steps"
 Cohesion: 0.05
 Nodes (37): args, inputs, integration, spec, speckit_review_plan_verdict, speckit_review_spec_verdict, default, prompt (+29 more)
 
 ### Community 2 - "guestbook.js"
-Cohesion: 0.11
-Nodes (28): fetch(), entries, fetch(), publicEntry(), digest(), isModerator(), json(), readJson() (+20 more)
+Cohesion: 0.12
+Nodes (26): fetch(), entries, fetch(), publicEntry(), digest(), isModerator(), json(), readJson() (+18 more)
 
 ### Community 3 - "notepad.jsx"
-Cohesion: 0.09
-Nodes (29): DocumentIcon(), ExplorerIcon(), TerminalIcon(), ZzzIcon(), inline(), Markdown(), Menu(), Notepad() (+21 more)
+Cohesion: 0.12
+Nodes (21): inline(), Markdown(), Menu(), Notepad(), close(), edit(), remember(), replay() (+13 more)
 
 ### Community 4 - "common.sh"
 Cohesion: 0.12
@@ -88,15 +88,15 @@ Nodes (8): _anchor(), _link_labels(), _main(), replace_section(), SectionCandida
 
 ### Community 6 - "terminal.jsx"
 Cohesion: 0.09
-Nodes (42): isDirectory(), listPath(), resolvePath(), virtualFiles(), Link(), Terminal(), execute(), onKeyDown() (+34 more)
+Nodes (43): isDirectory(), listPath(), resolvePath(), virtualFiles(), Link(), Terminal(), execute(), onKeyDown() (+35 more)
 
-### Community 7 - "guestbook.jsx"
-Cohesion: 0.24
-Nodes (12): Guestbook(), load(), send(), syncClock(), updateDraft(), labels, readDraft(), requestGuestbook() (+4 more)
+### Community 7 - "main.jsx"
+Cohesion: 0.10
+Nodes (26): react, editWindowMs, guestbookLimit, Guestbook(), load(), send(), syncClock(), updateDraft() (+18 more)
 
 ### Community 8 - "profile.jsx"
-Cohesion: 0.10
-Nodes (24): GamePanel(), Games(), Tabs(), themes, discSetEffects(), discSlots, AgentDetail(), Agents() (+16 more)
+Cohesion: 0.09
+Nodes (26): GamePanel(), Games(), Tabs(), themes, discSetEffects(), discSlots, AgentDetail(), Agents() (+18 more)
 
 ### Community 9 - "liquid-glass.tsx"
 Cohesion: 0.21
@@ -123,8 +123,8 @@ Cohesion: 0.14
 Nodes (6): request, contrast(), css, luminance(), pairs, tokens
 
 ### Community 21 - "Drive"
-Cohesion: 0.11
-Nodes (30): Artwork(), askDrive(), columns, Drive(), activate(), clearSelection(), closeMenu(), closePreview() (+22 more)
+Cohesion: 0.12
+Nodes (28): Artwork(), askDrive(), columns, Drive(), activate(), clearSelection(), closeMenu(), closePreview() (+20 more)
 
 ## Knowledge Gaps
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -132,17 +132,17 @@ Nodes (30): Artwork(), askDrive(), columns, Drive(), activate(), clearSelection(
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `desktop-shell.jsx` to `notepad.jsx`, `terminal.jsx`, `guestbook.jsx`, `profile.jsx`, `liquid-glass.tsx`, `package.json`, `Drive`?**
+- **Why does `react` connect `main.jsx` to `desktop-shell.jsx`, `notepad.jsx`, `terminal.jsx`, `profile.jsx`, `liquid-glass.tsx`, `package.json`, `Drive`?**
   _High betweenness centrality (0.267) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `Taskbar()` (e.g. with `dismiss()` and `handleOutsidePointer()`) actually correct?**
   _`Taskbar()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `desktop-shell.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.0545308740978348 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05627705627705628 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `_lib/zzz.ts` to `profile.jsx`, `guestbook.js`, `Drive`, `package.json`?**
   _High betweenness centrality (0.136) - this node is a cross-community bridge._
 - **Should `steps` be split into smaller, more focused modules?**
   _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
-- **Why does `usePreferences()` connect `desktop-shell.jsx` to `profile.jsx`, `notepad.jsx`, `Drive`, `terminal.jsx`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+- **Why does `usePreferences()` connect `desktop-shell.jsx` to `notepad.jsx`, `terminal.jsx`, `main.jsx`, `profile.jsx`, `Drive`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Should `guestbook.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.1091753774680604 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12010796221322537 - nodes in this community are weakly interconnected._

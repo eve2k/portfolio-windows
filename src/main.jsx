@@ -6,7 +6,7 @@ import { Clock, Desktop } from './desktop-shell';
 import { useSoundEffects } from './sound-effects';
 import { Avatar, Wallpaper, useReducedMotion } from './personalization';
 import { Petals } from './components/petals';
-import { Ripples } from './components/ripples';
+import { DesktopRipple } from './components/desktop-ripple';
 import './styles.css';
 import { Preferences, usePreferences } from './preferences';
 import { useVisits } from './community';
@@ -141,7 +141,7 @@ function App() {
       {screen === 'boot' && <BootScreen />}
       <Wallpaper posterRef={posterRef} />
       {!reducedMotion && screen !== 'boot' && <Petals />}
-      {!reducedMotion && screen !== 'boot' && <Ripples />}
+      {screen === 'desktop' && values.animations && !reducedMotion && <DesktopRipple />}
       {screen === 'lock' && <LockScreen onContinue={() => changeScreen('login')} />}
       {(screen === 'login' || screen === 'signing-in') && (
         <LoginScreen onLogin={signIn} loginRef={loginRef} isSigningIn={screen === 'signing-in'} avatarSrc={avatarSrc} />
