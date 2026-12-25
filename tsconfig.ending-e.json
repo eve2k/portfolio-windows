@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.liquid-glass.json",
+  "compilerOptions": { "types": ["vite/client"] },
+  "include": ["src/apps/ending-e/**/*.ts", "src/apps/ending-e/**/*.tsx"]
+}

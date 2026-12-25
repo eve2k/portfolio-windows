@@ -1,7 +1,7 @@
 # Drive Explorer for eve2k
 
 * **Author:** longnhx1
-* **Status:** Approved design; implementation depends on the Vercel Preview feasibility checks below
+* **Status:** Draft
 * **Date:** 2026-12-10
 
 ## Overview
@@ -80,7 +80,7 @@ eve2k Drive window
 
 ## Alternatives Considered
 
-The [concepts brief](../../concepts_brief.md#alternatives-weighed) compared ways to list and serve files. The author later chose to keep the API key and access checks on Vercel. This choice does not establish that key-only listing or embedded previews work; both still need testing.
+The [concepts brief](concepts_brief.md#alternatives-weighed) compared ways to list and serve files. The author later chose to keep the API key and access checks on Vercel. This choice does not establish that key-only listing or embedded previews work; both still need testing.
 
 | Alternative | Benefit | Why it was not selected |
 | --- | --- | --- |
@@ -104,4 +104,4 @@ The selected design uses live Drive metadata checked on Vercel, with Google-host
 
 ---
 
-*Drafted with EGM from [the approved concepts brief](../../concepts_brief.md).*
+*Drafted with EGM from [the approved concepts brief](concepts_brief.md).*

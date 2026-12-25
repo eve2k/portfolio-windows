@@ -1,0 +1,37 @@
+{
+  "equivalent": true,
+  "captures": [
+    {
+      "adapter": "canvas",
+      "hash": "d342de31",
+      "tick": 454,
+      "viewport": {
+        "scale": 1.0666666666666667,
+        "cssWidth": 1365.3333333333333,
+        "cssHeight": 768,
+        "dpr": 2,
+        "left": 0.33333333333337123,
+        "top": 0,
+        "pixelWidth": 2731,
+        "pixelHeight": 1536
+      },
+      "gpu": null
+    },
+    {
+      "adapter": "pixi",
+      "hash": "d342de31",
+      "tick": 454,
+      "viewport": {
+        "scale": 1.0666666666666667,
+        "cssWidth": 1365.3333333333333,
+        "cssHeight": 768,
+        "dpr": 2,
+        "left": 0.33333333333337123,
+        "top": 0,
+        "pixelWidth": 2731,
+        "pixelHeight": 1536
+      },
+      "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)"
+    }
+  ]
+}

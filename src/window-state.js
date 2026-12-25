@@ -60,7 +60,7 @@ export function windowReducer(state, action) {
 
   if (type === 'open') {
     const window = entry
-      ? { ...entry, status: 'open', request: action.request }
+      ? { ...entry, status: 'open', request: action.request, openVersion: (entry.openVersion ?? 0) + Number(entry.status === 'closing') }
       : { id, request: action.request, status: 'open', maximized: false, frame: initialFrame(action.limits, action.size, sequence) };
     return { ...state, windows: [...others, window], sequence: sequence + Number(!entry), focus: { target: 'window', id } };
   }

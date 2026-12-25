@@ -1,0 +1,7 @@
+Chrome 158.0.8127.107
+Simple View exact screenshot/text/links and cold network pass desktop
+Simple View exact screenshot/text/links and cold network pass mobile
+start, Escape, minimize/restore, maximize, actual fullscreen enter/exit and close focus pass
+Start pin/search, Terminal and rapid reopen pass
+10 repeated cycles without duplicate shell, residual fullscreen or page errors
+VI touch-only notice and exit pass

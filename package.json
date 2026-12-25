@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.liquid-glass.json",
+    "typecheck": "tsc -p tsconfig.liquid-glass.json && tsc -p tsconfig.ending-e.json",
     "check:api": "node scripts/check-api.mjs",
     "check:contrast": "node scripts/check-contrast.mjs"
   },

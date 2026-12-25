@@ -1,0 +1,4 @@
+9dbf5ca59b95057d89c4b8fafcb25e0f2cdafdfe6afff6a6f856da2055aabfa1  before-desktop-simple.png
+e89147c3f52c57255b5815e8067da6c9404b98f61697f0b96e6b963b2e36e278  before-mobile-simple.png
+9dbf5ca59b95057d89c4b8fafcb25e0f2cdafdfe6afff6a6f856da2055aabfa1  after-desktop-simple.png
+e89147c3f52c57255b5815e8067da6c9404b98f61697f0b96e6b963b2e36e278  after-mobile-simple.png

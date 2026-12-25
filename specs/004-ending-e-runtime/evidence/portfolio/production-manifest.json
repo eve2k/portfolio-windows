@@ -1,0 +1,100 @@
+{
+  "_notepad-state-AKh8WT2w.js": {
+    "file": "assets/notepad-state-AKh8WT2w.js",
+    "name": "notepad-state",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-CMYqcFI2.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/apps/notepad.jsx",
+      "src/apps/terminal.jsx",
+      "src/apps/games.jsx",
+      "src/apps/drive.jsx",
+      "src/apps/ending-e/EndingEShell.tsx",
+      "src/components/terminal-demo.tsx"
+    ],
+    "css": [
+      "assets/index-BandyGE8.css"
+    ]
+  },
+  "src/apps/drive.jsx": {
+    "file": "assets/drive-CONb91W3.js",
+    "name": "drive",
+    "src": "src/apps/drive.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "css": [
+      "assets/drive-CFkcVYN8.css"
+    ]
+  },
+  "src/apps/ending-e/EndingEShell.tsx": {
+    "file": "assets/EndingEShell-DzOAI-yb.js",
+    "name": "EndingEShell",
+    "src": "src/apps/ending-e/EndingEShell.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "src/apps/ending-e/runtime/prepare.ts"
+    ],
+    "css": [
+      "assets/EndingEShell-BSDwD1md.css"
+    ]
+  },
+  "src/apps/ending-e/runtime/prepare.ts": {
+    "file": "assets/prepare-B_hr94as.js",
+    "name": "prepare",
+    "src": "src/apps/ending-e/runtime/prepare.ts",
+    "isDynamicEntry": true
+  },
+  "src/apps/games.jsx": {
+    "file": "assets/games-DSX_Y_-W.js",
+    "name": "games",
+    "src": "src/apps/games.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "css": [
+      "assets/games-BSaYm8AG.css"
+    ]
+  },
+  "src/apps/notepad.jsx": {
+    "file": "assets/notepad-Uo6JHmdD.js",
+    "name": "notepad",
+    "src": "src/apps/notepad.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_notepad-state-AKh8WT2w.js"
+    ]
+  },
+  "src/apps/terminal.jsx": {
+    "file": "assets/terminal-D5SpL3Sc.js",
+    "name": "terminal",
+    "src": "src/apps/terminal.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_notepad-state-AKh8WT2w.js"
+    ]
+  },
+  "src/components/terminal-demo.tsx": {
+    "file": "assets/terminal-demo-C22yQ5on.js",
+    "name": "terminal-demo",
+    "src": "src/components/terminal-demo.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  }
+}

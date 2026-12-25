@@ -1,3 +1,11 @@
+export function EndingEIcon() {
+  return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="10" fill="#e5e0d0" stroke="#29281f" />
+    <path d="M12 5l7 7-7 7-7-7z" fill="none" stroke="#29281f" />
+    <path d="M12 9v6m-3-3h6" stroke="#29281f" />
+  </svg>;
+}
+
 export function DocumentIcon() {
   return <span className="document-icon" aria-hidden="true"><span /></span>;
 }

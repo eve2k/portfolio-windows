@@ -1,0 +1,13 @@
+{
+  "equivalent": false,
+  "captures": [
+    {
+      "adapter": "canvas",
+      "invalid": "Error: browser.newContext: Target page, context or browser has been closed"
+    },
+    {
+      "adapter": "pixi",
+      "invalid": "Error: browser.newContext: Target page, context or browser has been closed"
+    }
+  ]
+}

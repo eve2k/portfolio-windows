@@ -1,0 +1,32 @@
+[
+  {
+    "asset": "browserAll-BhRZYwNN.js",
+    "raw": 43516,
+    "gzip": 11237,
+    "sha256": "70481628232457f1fe90d59967573d574da65475bd28649f14c0981ef0964c3c"
+  },
+  {
+    "asset": "index-CPglNAER.js",
+    "raw": 8776,
+    "gzip": 4139,
+    "sha256": "e9dcc1fd965565e2bfaeb988d675195f0e091aec0752ca10f61901b9606ab0d3"
+  },
+  {
+    "asset": "init-BDFAinF-.js",
+    "raw": 15306,
+    "gzip": 4663,
+    "sha256": "fef13d0866c1cd2c4b807e1cad627d6c13169b434051180dcfabe20ae346cce7"
+  },
+  {
+    "asset": "pixi-renderer-BwTCunrX.js",
+    "raw": 421115,
+    "gzip": 123811,
+    "sha256": "cd165fac4a1ff23d0e969e70245d5e305a452216e068d4a2c7f3ca63542b074b"
+  },
+  {
+    "asset": "webworkerAll-C7CRxjwX.js",
+    "raw": 63,
+    "gzip": 74,
+    "sha256": "c3a7cffc6aff94835d1348593e37b479faec4b34284ba12044f3f485a72d99bc"
+  }
+]

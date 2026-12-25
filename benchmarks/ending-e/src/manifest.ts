@@ -1,0 +1,17 @@
+export const manifest = {
+  version: 1,
+  seed: 0x45e2026,
+  loads: [500, 1000, 2000, 5000],
+  viewports: [[1366, 768], [1920, 1080]],
+  dprs: [1, 2],
+  warmupMs: 10_000,
+  durationMs: 30_000,
+  repetitions: 3,
+  ticksPerSecond: 60,
+  captureTick: 454,
+  trails: 96,
+  sparks: 216,
+  rotatingEntities: 12,
+  labels: 8,
+  burstPeriod: 90,
+} as const;

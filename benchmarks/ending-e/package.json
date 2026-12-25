@@ -1,0 +1,19 @@
+{
+  "name": "ending-e-renderer-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "measure": "node measure.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "8.23.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.ending-e.json",
+  "include": ["src/**/*.ts"],
+  "compilerOptions": { "types": ["vite/client"] }
+}

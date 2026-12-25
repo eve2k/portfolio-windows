@@ -1,6 +1,6 @@
 import { Calendar } from './calendar';
 import { dictionary } from './data/i18n';
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AppIcon, AppLink } from './apps/app-icon';
 import { appRegistry, pinnedApps } from './apps/registry';
 import { Window } from './desktop-window';
@@ -344,10 +344,45 @@ function DesktopContextMenu({ origin, areaRef, onDismiss, onRefresh }) {
   );
 }
 
+const endingELoadText = {
+  en: { loading: 'Loading Ending E…', error: 'Ending E could not load.', retry: 'Retry', reload: 'Reload page' },
+  vi: { loading: 'Đang tải Ending E…', error: 'Không thể tải Ending E.', retry: 'Thử lại', reload: 'Tải lại trang' },
+};
+
+class EndingELoadBoundary extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    const { text, retry, children } = this.props;
+    if (!this.state.failed) return children;
+    return <div>
+      <p role="alert">{text.error}</p>
+      <button type="button" onClick={retry}>{text.retry}</button>
+      <button type="button" onClick={() => window.location.reload()}>{text.reload}</button>
+    </div>;
+  }
+}
+
+function EndingEWindowContent({ load, ...props }) {
+  const [attempt, setAttempt] = useState(() => ({ id: 0, Content: lazy(load) }));
+  const text = endingELoadText[props.language];
+  const { Content } = attempt;
+  return <EndingELoadBoundary key={attempt.id} text={text}
+    retry={() => setAttempt(current => ({ id: current.id + 1, Content: lazy(load) }))}>
+    <Suspense fallback={<p role="status">{text.loading}</p>}>
+      <Content {...props} />
+    </Suspense>
+  </EndingELoadBoundary>;
+}
+
 function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount, reducedMotion }) {
   const { values } = usePreferences();
   const text = dictionary[values.language];
-  const { areaRef, windows, openApp } = useWindowManager();
+  const { areaRef, windows, openApp, focusedId, exitWindow } = useWindowManager();
   const music = useMusicPlayer();
   const [selectedId, setSelectedId] = useState(null);
   const [contextMenu, setContextMenu] = useState(null);
@@ -428,10 +463,16 @@ function DesktopSurface({ onReturnToLogin, desktopRef, avatarSrc, visitCount, re
           const entry = windows[index];
           const Content = app.component;
           return (
-            <Window key={entry.id} app={app} entry={entry} layer={index + 1}>
-              <Suspense fallback={<p role="status">Loading app…</p>}>
-                <Content request={entry.request} openApp={openApp} />
-              </Suspense>
+            <Window key={app.id === 'ending-e' ? `${entry.id}-${entry.openVersion ?? 0}` : entry.id} app={app} entry={entry} layer={index + 1}>
+              {app.id === 'ending-e' ? entry.status !== 'closing' && (
+                <EndingEWindowContent load={app.load} status={entry.status} maximized={entry.maximized}
+                  foreground={focusedId === entry.id} language={values.language} reducedMotion={reducedMotion}
+                  close={() => exitWindow('close', entry.id)} acquireAudio={music.acquireAudio} />
+              ) : (
+                <Suspense fallback={<p role="status">Loading app…</p>}>
+                  <Content request={entry.request} openApp={openApp} />
+                </Suspense>
+              )}
             </Window>
           );
         })}

@@ -1,0 +1,22 @@
+{
+  "version": "158.0.8127.107",
+  "requests": [
+    "/",
+    "/wallpapers/thorn-garden-1600.webp",
+    "/assets/index-Bdk8VUAQ.js",
+    "/assets/index-BandyGE8.css",
+    "/wallpapers/thorn-garden-1024.webp",
+    "/icons/favicon-32.png",
+    "/api/visits"
+  ],
+  "text": "Projects\nSkills\nContact\nDesktop view\neve2k\n\nWelcome to my desktop. Replace this bio with your introduction, interests, and what you are building.\n\nProjects\n[PROJECT 1]\n\nReplace this description with your project summary.\n\nReact · Frontend\n\n[PROJECT 2]\n\nReplace this description with your project summary.\n\nJavaScript · Backend\n\n[PROJECT 3]\n\nReplace this description with your project summary.\n\nReact · Frontend\n\nSkills\nLanguages\n\nJavaScript · TypeScript\n\nFrontend\n\nReact · HTML · CSS\n\nBackend\n\nNode.js\n\nTools\n\nGit · Vite\n\nContact\nreplace-me@example.com\n\ngithubdiscord",
+  "links": [
+    "#projects",
+    "#skills",
+    "#contact",
+    "/",
+    "mailto:replace-me@example.com",
+    "https://github.com/eve2k",
+    "https://discord.gg/cGdxUmAC4"
+  ]
+}

@@ -1,0 +1,2720 @@
+[
+  {
+    "id": "1366x768-dpr1-2000-r1-canvas",
+    "mode": "1366x768-dpr1-2000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 443,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.216555599678316,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "missed": 443,
+      "missedPercent": 24.6384872080089
+    },
+    "initializeMs": 53.30000000074506,
+    "teardownMs": 0.599999999627471,
+    "memory": {
+      "before": 2683660,
+      "peakHeap": 3825139,
+      "after": 3769927
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr1-2000-r1-pixi",
+    "mode": "1366x768-dpr1-2000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 1,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.96611480942916,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 1,
+      "missedPercent": 0.055586436909394105
+    },
+    "initializeMs": 437,
+    "teardownMs": 24.799999998882413,
+    "memory": {
+      "before": 2740544,
+      "peakHeap": 17764690,
+      "after": 9467331
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr1-2000-r2-pixi",
+    "mode": "1366x768-dpr1-2000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 9,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.699501392432495,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 9,
+      "missedPercent": 0.500277932184547
+    },
+    "initializeMs": 447.7999999988824,
+    "teardownMs": 28.300000000745058,
+    "memory": {
+      "before": 2697612,
+      "peakHeap": 17613866,
+      "after": 9586523
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr1-2000-r2-canvas",
+    "mode": "1366x768-dpr1-2000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 436,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.45833541781313,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "missed": 436,
+      "missedPercent": 24.23568649249583
+    },
+    "initializeMs": 46,
+    "teardownMs": 0.7999999988824129,
+    "memory": {
+      "before": 2706572,
+      "peakHeap": 3063111,
+      "after": 3212931
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr1-2000-r3-canvas",
+    "mode": "1366x768-dpr1-2000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 448,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.04970484100791,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 33.400000000001455,
+      "missed": 448,
+      "missedPercent": 24.916573971078975
+    },
+    "initializeMs": 51.20000000111759,
+    "teardownMs": 0.6999999992549419,
+    "memory": {
+      "before": 2714944,
+      "peakHeap": 3325671,
+      "after": 3190231
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr1-2000-r3-pixi",
+    "mode": "1366x768-dpr1-2000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 1,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.96611480942915,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000109,
+      "missed": 1,
+      "missedPercent": 0.055586436909394105
+    },
+    "initializeMs": 427.7999999988824,
+    "teardownMs": 27,
+    "memory": {
+      "before": 2654648,
+      "peakHeap": 17702534,
+      "after": 9517515
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr2-2000-r1-pixi",
+    "mode": "1366x768-dpr2-2000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 5,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.8329080994547,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 5,
+      "missedPercent": 0.27793218454697055
+    },
+    "initializeMs": 443.90000000037253,
+    "teardownMs": 30.299999998882413,
+    "memory": {
+      "before": 2732360,
+      "peakHeap": 17502678,
+      "after": 9721771
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr2-2000-r1-canvas",
+    "mode": "1366x768-dpr2-2000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 433,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.54760491620708,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "missed": 433,
+      "missedPercent": 24.06892718176765
+    },
+    "initializeMs": 48.5,
+    "teardownMs": 0.8000000007450581,
+    "memory": {
+      "before": 2686988,
+      "peakHeap": 4097195,
+      "after": 3395751
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr2-2000-r2-canvas",
+    "mode": "1366x768-dpr2-2000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 177,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 44.1040080601576,
+      "p50": 22,
+      "p95": 37.599999999998545,
+      "p99": 41.599999999998545,
+      "missed": 177,
+      "missedPercent": 11.80787191460974
+    },
+    "initializeMs": 45.69999999925494,
+    "teardownMs": 1.199999999254942,
+    "memory": {
+      "before": 2741112,
+      "peakHeap": 3878891,
+      "after": 3302447
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr2-2000-r2-pixi",
+    "mode": "1366x768-dpr2-2000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 4,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.86645944089062,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "missed": 4,
+      "missedPercent": 0.22234574763757642
+    },
+    "initializeMs": 430.59999999962747,
+    "teardownMs": 27,
+    "memory": {
+      "before": 2710848,
+      "peakHeap": 17454919,
+      "after": 9754231
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr2-2000-r3-pixi",
+    "mode": "1366x768-dpr2-2000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 6,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.79955642269916,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 6,
+      "missedPercent": 0.33351862145636463
+    },
+    "initializeMs": 428.59999999962747,
+    "teardownMs": 27.40000000037253,
+    "memory": {
+      "before": 2713212,
+      "peakHeap": 17744243,
+      "after": 9508719
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr2-2000-r3-canvas",
+    "mode": "1366x768-dpr2-2000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 448,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.05811529674655,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "missed": 448,
+      "missedPercent": 24.90272373540856
+    },
+    "initializeMs": 45.40000000037253,
+    "teardownMs": 0.8000000007450581,
+    "memory": {
+      "before": 2716040,
+      "peakHeap": 3608791,
+      "after": 3549783
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr1-2000-r1-canvas",
+    "mode": "1920x1080-dpr1-2000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 431,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.62509380159088,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 49.900000000001455,
+      "missed": 431,
+      "missedPercent": 23.95775430794886
+    },
+    "initializeMs": 51.69999999925494,
+    "teardownMs": 0.6999999992549419,
+    "memory": {
+      "before": 2713464,
+      "peakHeap": 3755407,
+      "after": 2991115
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr1-2000-r1-pixi",
+    "mode": "1920x1080-dpr1-2000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 3,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.8996114529658,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 3,
+      "missedPercent": 0.16675931072818231
+    },
+    "initializeMs": 390.69999999925494,
+    "teardownMs": 27.5,
+    "memory": {
+      "before": 2724632,
+      "peakHeap": 17671794,
+      "after": 9479879
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr1-2000-r2-pixi",
+    "mode": "1920x1080-dpr1-2000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 3,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.89961145296581,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 3,
+      "missedPercent": 0.16675931072818231
+    },
+    "initializeMs": 419.7000000011176,
+    "teardownMs": 26.5,
+    "memory": {
+      "before": 2728736,
+      "peakHeap": 17768698,
+      "after": 9456499
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr1-2000-r2-canvas",
+    "mode": "1920x1080-dpr1-2000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 420,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.98406908956215,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "missed": 420,
+      "missedPercent": 23.35928809788654
+    },
+    "initializeMs": 47,
+    "teardownMs": 0.7999999988824129,
+    "memory": {
+      "before": 2730664,
+      "peakHeap": 3681615,
+      "after": 3293995
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr1-2000-r3-canvas",
+    "mode": "1920x1080-dpr1-2000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 436,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.45833541781314,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 49.900000000001455,
+      "missed": 436,
+      "missedPercent": 24.23568649249583
+    },
+    "initializeMs": 47.09999999962747,
+    "teardownMs": 0.900000000372529,
+    "memory": {
+      "before": 2730608,
+      "peakHeap": 3784459,
+      "after": 2647895
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr1-2000-r3-pixi",
+    "mode": "1920x1080-dpr1-2000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 1,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.96611480942916,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 1,
+      "missedPercent": 0.055586436909394105
+    },
+    "initializeMs": 417.59999999962747,
+    "teardownMs": 26.199999999254942,
+    "memory": {
+      "before": 2724468,
+      "peakHeap": 17555542,
+      "after": 9479227
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr2-2000-r1-pixi",
+    "mode": "1920x1080-dpr2-2000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 1,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.96611480942915,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 1,
+      "missedPercent": 0.055586436909394105
+    },
+    "initializeMs": 462.40000000037253,
+    "teardownMs": 28.09999999962747,
+    "memory": {
+      "before": 2732644,
+      "peakHeap": 16443111,
+      "after": 9633039
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr2-2000-r1-canvas",
+    "mode": "1920x1080-dpr2-2000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 421,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.95069893782807,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 33.400000000001455,
+      "missed": 421,
+      "missedPercent": 23.414905450500555
+    },
+    "initializeMs": 50.30000000074506,
+    "teardownMs": 0.7000000011175871,
+    "memory": {
+      "before": 2714948,
+      "peakHeap": 3683883,
+      "after": 3303751
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr2-2000-r2-canvas",
+    "mode": "1920x1080-dpr2-2000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 429,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.68389017179012,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 49.900000000001455,
+      "missed": 429,
+      "missedPercent": 23.85984427141268
+    },
+    "initializeMs": 46.5,
+    "teardownMs": 0.8000000007450581,
+    "memory": {
+      "before": 2730700,
+      "peakHeap": 3564975,
+      "after": 3198215
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr2-2000-r2-pixi",
+    "mode": "1920x1080-dpr2-2000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 8,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.73305228893321,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 8,
+      "missedPercent": 0.44469149527515284
+    },
+    "initializeMs": 451.6000000014901,
+    "teardownMs": 23.600000001490116,
+    "memory": {
+      "before": 2731416,
+      "peakHeap": 16109435,
+      "after": 9398971
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr2-2000-r3-pixi",
+    "mode": "1920x1080-dpr2-2000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 2,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.932963129721344,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "missed": 2,
+      "missedPercent": 0.11117287381878821
+    },
+    "initializeMs": 475.69999999925494,
+    "teardownMs": 27.90000000037253,
+    "memory": {
+      "before": 2730576,
+      "peakHeap": 16238427,
+      "after": 9663619
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1920x1080-dpr2-2000-r3-canvas",
+    "mode": "1920x1080-dpr2-2000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 2000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 433,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 45.550409119425495,
+      "p50": 16.700000000000728,
+      "p95": 33.400000000001455,
+      "p99": 50,
+      "missed": 433,
+      "missedPercent": 24.082313681868744
+    },
+    "initializeMs": 47.09999999962747,
+    "teardownMs": 0.900000000372529,
+    "memory": {
+      "before": 2727868,
+      "peakHeap": 3883947,
+      "after": 4122879
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "7516c157"
+  },
+  {
+    "id": "1366x768-dpr1-500-r1-canvas",
+    "mode": "1366x768-dpr1-500",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 12,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.599446362165864,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 12,
+      "missedPercent": 0.6670372429127293
+    },
+    "initializeMs": 22.5,
+    "teardownMs": 1,
+    "memory": {
+      "before": 2350736,
+      "peakHeap": 2350736,
+      "after": 2795027
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr1-500-r1-pixi",
+    "mode": "1366x768-dpr1-500",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 0,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.99966648323245,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.799999999999272,
+      "missed": 0,
+      "missedPercent": 0
+    },
+    "initializeMs": 394.1000000014901,
+    "teardownMs": 21.5,
+    "memory": {
+      "before": 2357036,
+      "peakHeap": 8582591,
+      "after": 6841355
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr1-500-r2-pixi",
+    "mode": "1366x768-dpr1-500",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 0,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.99966648323245,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "missed": 0,
+      "missedPercent": 0
+    },
+    "initializeMs": 393.09999999962747,
+    "teardownMs": 19,
+    "memory": {
+      "before": 2346964,
+      "peakHeap": 8652823,
+      "after": 6792911
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr1-500-r2-canvas",
+    "mode": "1366x768-dpr1-500",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 5,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.833107652901276,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 5,
+      "missedPercent": 0.27793218454697055
+    },
+    "initializeMs": 21.40000000037253,
+    "teardownMs": 1.5,
+    "memory": {
+      "before": 2358044,
+      "peakHeap": 2358044,
+      "after": 2763611
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr1-500-r3-canvas",
+    "mode": "1366x768-dpr1-500",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 3,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.89961145296579,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 3,
+      "missedPercent": 0.16675931072818231
+    },
+    "initializeMs": 28.199999999254942,
+    "teardownMs": 1,
+    "memory": {
+      "before": 2346488,
+      "peakHeap": 2346488,
+      "after": 2839527
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr1-500-r3-pixi",
+    "mode": "1366x768-dpr1-500",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 2,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.93276324390666,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "missed": 2,
+      "missedPercent": 0.11117287381878821
+    },
+    "initializeMs": 388.40000000037253,
+    "teardownMs": 20,
+    "memory": {
+      "before": 2349940,
+      "peakHeap": 8651727,
+      "after": 7334763
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr2-500-r1-pixi",
+    "mode": "1366x768-dpr2-500",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 9,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.69950139243251,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 9,
+      "missedPercent": 0.500277932184547
+    },
+    "initializeMs": 385.90000000037253,
+    "teardownMs": 26.100000001490116,
+    "memory": {
+      "before": 2356660,
+      "peakHeap": 8434279,
+      "after": 7314219
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr2-500-r1-canvas",
+    "mode": "1366x768-dpr2-500",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 12,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.599446362165864,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 12,
+      "missedPercent": 0.6670372429127293
+    },
+    "initializeMs": 21.299999998882413,
+    "teardownMs": 1.400000000372529,
+    "memory": {
+      "before": 2357200,
+      "peakHeap": 2357200,
+      "after": 2921911
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr2-500-r2-canvas",
+    "mode": "1366x768-dpr2-500",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 12,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.599247588681806,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 12,
+      "missedPercent": 0.6670372429127293
+    },
+    "initializeMs": 20.600000001490116,
+    "teardownMs": 1.099999999627471,
+    "memory": {
+      "before": 2357504,
+      "peakHeap": 2357504,
+      "after": 2857139
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr2-500-r2-pixi",
+    "mode": "1366x768-dpr2-500",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 1,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.966314806476895,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 1,
+      "missedPercent": 0.055586436909394105
+    },
+    "initializeMs": 410.19999999925494,
+    "teardownMs": 19.09999999962747,
+    "memory": {
+      "before": 2356684,
+      "peakHeap": 8434399,
+      "after": 7323079
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr2-500-r3-pixi",
+    "mode": "1366x768-dpr2-500",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 4,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.86625977621024,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 4,
+      "missedPercent": 0.22234574763757642
+    },
+    "initializeMs": 393.2000000011176,
+    "teardownMs": 20.300000000745058,
+    "memory": {
+      "before": 2357096,
+      "peakHeap": 8611615,
+      "after": 7269303
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr2-500-r3-canvas",
+    "mode": "1366x768-dpr2-500",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 2,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 2731,
+      "pixelHeight": 1536
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 15,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.49939133189921,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 15,
+      "missedPercent": 0.8337965536409117
+    },
+    "initializeMs": 21.300000000745058,
+    "teardownMs": 0.900000000372529,
+    "memory": {
+      "before": 2357032,
+      "peakHeap": 2357032,
+      "after": 2936975
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr1-500-r1-canvas",
+    "mode": "1920x1080-dpr1-500",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 9,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 71.3690456348545,
+      "p50": 12.900000000001455,
+      "p95": 22.899999999999636,
+      "p99": 24.899999999997817,
+      "missed": 9,
+      "missedPercent": 0.4186046511627907
+    },
+    "initializeMs": 21.40000000037253,
+    "teardownMs": 1,
+    "memory": {
+      "before": 2380392,
+      "peakHeap": 2869131,
+      "after": 2866119
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr1-500-r1-pixi",
+    "mode": "1920x1080-dpr1-500",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 3,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 56.30450436034882,
+      "p50": 16.700000000004366,
+      "p95": 19.900000000001455,
+      "p99": 20.19999999999709,
+      "missed": 3,
+      "missedPercent": 0.1773049645390071
+    },
+    "initializeMs": 398,
+    "teardownMs": 19.899999998509884,
+    "memory": {
+      "before": 2356508,
+      "peakHeap": 8577751,
+      "after": 7425983
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr1-500-r2-pixi",
+    "mode": "1920x1080-dpr1-500",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 6,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.79975586491192,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 6,
+      "missedPercent": 0.33351862145636463
+    },
+    "initializeMs": 392.40000000037253,
+    "teardownMs": 20.40000000037253,
+    "memory": {
+      "before": 2373636,
+      "peakHeap": 8465494,
+      "after": 7315103
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr1-500-r2-canvas",
+    "mode": "1920x1080-dpr1-500",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 6,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.799556422699155,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 6,
+      "missedPercent": 0.33351862145636463
+    },
+    "initializeMs": 21.90000000037253,
+    "teardownMs": 1.200000001117587,
+    "memory": {
+      "before": 2378400,
+      "peakHeap": 2378400,
+      "after": 2836947
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr1-500-r3-canvas",
+    "mode": "1920x1080-dpr1-500",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 1,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.966314806476895,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000109,
+      "missed": 1,
+      "missedPercent": 0.055586436909394105
+    },
+    "initializeMs": 22,
+    "teardownMs": 1.099999999627471,
+    "memory": {
+      "before": 2373684,
+      "peakHeap": 2373684,
+      "after": 2818303
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr1-500-r3-pixi",
+    "mode": "1920x1080-dpr1-500",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 1,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 1920,
+      "pixelHeight": 1080
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 3,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.8996114529658,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 3,
+      "missedPercent": 0.16675931072818231
+    },
+    "initializeMs": 393.69999999925494,
+    "teardownMs": 20.40000000037253,
+    "memory": {
+      "before": 2357404,
+      "peakHeap": 8641046,
+      "after": 7325939
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr2-500-r1-pixi",
+    "mode": "1920x1080-dpr2-500",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 0,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.99966648323245,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 0,
+      "missedPercent": 0
+    },
+    "initializeMs": 429.5,
+    "teardownMs": 19.799999998882413,
+    "memory": {
+      "before": 2350776,
+      "peakHeap": 9628367,
+      "after": 6831151
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr2-500-r1-canvas",
+    "mode": "1920x1080-dpr2-500",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 5,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.832908099454706,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 5,
+      "missedPercent": 0.27793218454697055
+    },
+    "initializeMs": 21,
+    "teardownMs": 1.099999999627471,
+    "memory": {
+      "before": 2374764,
+      "peakHeap": 2374764,
+      "after": 2747645
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr2-500-r2-canvas",
+    "mode": "1920x1080-dpr2-500",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 9,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.69930228524927,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 9,
+      "missedPercent": 0.500277932184547
+    },
+    "initializeMs": 20.90000000037253,
+    "teardownMs": 1.199999999254942,
+    "memory": {
+      "before": 2381984,
+      "peakHeap": 2381984,
+      "after": 2787051
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr2-500-r2-pixi",
+    "mode": "1920x1080-dpr2-500",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 2,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.93276324390668,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000109,
+      "missed": 2,
+      "missedPercent": 0.11117287381878821
+    },
+    "initializeMs": 404.40000000037253,
+    "teardownMs": 20.199999999254942,
+    "memory": {
+      "before": 2374584,
+      "peakHeap": 9640155,
+      "after": 7333727
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr2-500-r3-pixi",
+    "mode": "1920x1080-dpr2-500",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 2,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.93276324390666,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 2,
+      "missedPercent": 0.11117287381878821
+    },
+    "initializeMs": 409.2999999988824,
+    "teardownMs": 20.699999999254942,
+    "memory": {
+      "before": 2380556,
+      "peakHeap": 9671667,
+      "after": 7382163
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1920x1080-dpr2-500-r3-canvas",
+    "mode": "1920x1080-dpr2-500",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 500,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.5,
+      "cssWidth": 1920,
+      "cssHeight": 1080,
+      "dpr": 2,
+      "left": 0,
+      "top": 0,
+      "pixelWidth": 3840,
+      "pixelHeight": 2160
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 7,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.766005416294234,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "p99": 16.80000000000291,
+      "missed": 7,
+      "missedPercent": 0.38910505836575876
+    },
+    "initializeMs": 20.59999999962747,
+    "teardownMs": 1.1000000014901161,
+    "memory": {
+      "before": 2374788,
+      "peakHeap": 2374788,
+      "after": 2937151
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "c8ac5e2e"
+  },
+  {
+    "id": "1366x768-dpr1-1000-r1-canvas",
+    "mode": "1366x768-dpr1-1000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 21,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.29908349897944,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 33.29999999999927,
+      "missed": 21,
+      "missedPercent": 1.1673151750972763
+    },
+    "initializeMs": 31,
+    "teardownMs": 1.299999998882413,
+    "memory": {
+      "before": 2541856,
+      "peakHeap": 3334443,
+      "after": 2995335
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "d342de31"
+  },
+  {
+    "id": "1366x768-dpr1-1000-r1-pixi",
+    "mode": "1366x768-dpr1-1000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 0,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.99966648323244,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999995634,
+      "p99": 16.80000000000291,
+      "missed": 0,
+      "missedPercent": 0
+    },
+    "initializeMs": 405.19999999925494,
+    "teardownMs": 22,
+    "memory": {
+      "before": 2534736,
+      "peakHeap": 11392534,
+      "after": 7701803
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "d342de31"
+  },
+  {
+    "id": "1366x768-dpr1-1000-r2-pixi",
+    "mode": "1366x768-dpr1-1000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 5,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.832908099454706,
+      "p50": 16.69999999999891,
+      "p95": 16.700000000004366,
+      "p99": 16.80000000000291,
+      "missed": 5,
+      "missedPercent": 0.27793218454697055
+    },
+    "initializeMs": 402,
+    "teardownMs": 24.40000000037253,
+    "memory": {
+      "before": 2518068,
+      "peakHeap": 11352694,
+      "after": 7579771
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "d342de31"
+  },
+  {
+    "id": "1366x768-dpr1-1000-r2-canvas",
+    "mode": "1366x768-dpr1-1000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 24,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.19922624109927,
+      "p50": 16.69999999999709,
+      "p95": 16.799999999999272,
+      "p99": 33.29999999999927,
+      "missed": 24,
+      "missedPercent": 1.3340744858254585
+    },
+    "initializeMs": 31.300000000745058,
+    "teardownMs": 0.6999999992549419,
+    "memory": {
+      "before": 3025444,
+      "peakHeap": 3249723,
+      "after": 2808537
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "d342de31"
+  },
+  {
+    "id": "1366x768-dpr1-1000-r3-canvas",
+    "mode": "1366x768-dpr1-1000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": null,
+    "invalid": [],
+    "nominal": 16.69999999999999,
+    "skippedPresentations": 27,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.1,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999995634,
+      "p99": 33.29999999999927,
+      "missed": 27,
+      "missedPercent": 1.5
+    },
+    "initializeMs": 34.29999999888241,
+    "teardownMs": 0.7999999988824129,
+    "memory": {
+      "before": 2542656,
+      "peakHeap": 3390611,
+      "after": 2818873
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "d342de31"
+  },
+  {
+    "id": "1366x768-dpr1-1000-r3-pixi",
+    "mode": "1366x768-dpr1-1000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "view": {
+      "scale": 1.0666666666666667,
+      "cssWidth": 1365.3333333333333,
+      "cssHeight": 768,
+      "dpr": 1,
+      "left": 0.33333333333337123,
+      "top": 0,
+      "pixelWidth": 1365,
+      "pixelHeight": 768
+    },
+    "gpu": "ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT1), OpenGL ES 3.2)",
+    "invalid": [],
+    "nominal": 16.699999999999932,
+    "skippedPresentations": 4,
+    "droppedSimulationTicks": null,
+    "summary": {
+      "fps": 59.8660601128617,
+      "p50": 16.69999999999709,
+      "p95": 16.700000000004366,
+      "p99": 16.799999999999272,
+      "missed": 4,
+      "missedPercent": 0.22234574763757642
+    },
+    "initializeMs": 400.5,
+    "teardownMs": 22.699999999254942,
+    "memory": {
+      "before": 2536244,
+      "peakHeap": 9993898,
+      "after": 7658495
+    },
+    "remainingCanvases": 0,
+    "referenceHash": "d342de31"
+  },
+  {
+    "id": "1366x768-dpr2-1000-r1-pixi",
+    "mode": "1366x768-dpr2-1000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: page.evaluate: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-1000-r1-canvas",
+    "mode": "1366x768-dpr2-1000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: page.evaluate: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-1000-r2-canvas",
+    "mode": "1366x768-dpr2-1000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: page.evaluate: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-1000-r2-pixi",
+    "mode": "1366x768-dpr2-1000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /opt/google/chrome/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --optimization-guide-performance-class=8 --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --no-sandbox --window-size=1920,1080 --user-data-dir=/tmp/playwright_chromiumdev_profile-LKdNQg --remote-debugging-pipe --no-startup-window\n<launched> pid=52221\n[pid=52221][err] [1212/174624.762984:WARNING:chrome/app/chrome_main_linux.cc:84] Read channel stable from /opt/google/chrome/CHROME_VERSION_EXTRA\n[pid=52221][err] [52264:52264:1212/174625.252611:ERROR:media/gpu/vaapi/vaapi_wrapper.cc:1793] vaInitialize failed: unknown libva error\n[pid=52221][err] [52221:52221:1212/174837.052997:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/174918.617310:ERROR:mojo/public/cpp/bindings/lib/interface_endpoint_client.cc:647] Message 2 rejected by interface blink.mojom.Widget\n[pid=52221][err] [52221:52221:1212/175041.631063:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/175254.706701:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/175459.534951:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/175709.681384:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/175914.103159:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/180132.402083:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/180337.102708:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/180543.309961:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/180747.844310:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/180954.669361:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/181159.493575:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/181405.942036:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/181610.411135:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/181818.507918:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/182023.226122:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/182229.588362:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown.\n[pid=52221][err] [52221:52221:1212/182434.128045:ERROR:chrome/browser/ui/views/user_education/impl/browser_user_education_interface_impl.cc:186] Attempting to show IPH IPH_ExtensionsZeroStatePromo before browser initialization complete; IPH will not be shown."
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-1000-r3-pixi",
+    "mode": "1366x768-dpr2-1000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-1000-r3-canvas",
+    "mode": "1366x768-dpr2-1000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-1000-r1-canvas",
+    "mode": "1920x1080-dpr1-1000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-1000-r1-pixi",
+    "mode": "1920x1080-dpr1-1000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-1000-r2-pixi",
+    "mode": "1920x1080-dpr1-1000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-1000-r2-canvas",
+    "mode": "1920x1080-dpr1-1000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-1000-r3-canvas",
+    "mode": "1920x1080-dpr1-1000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-1000-r3-pixi",
+    "mode": "1920x1080-dpr1-1000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-1000-r1-pixi",
+    "mode": "1920x1080-dpr2-1000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-1000-r1-canvas",
+    "mode": "1920x1080-dpr2-1000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-1000-r2-canvas",
+    "mode": "1920x1080-dpr2-1000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-1000-r2-pixi",
+    "mode": "1920x1080-dpr2-1000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-1000-r3-pixi",
+    "mode": "1920x1080-dpr2-1000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-1000-r3-canvas",
+    "mode": "1920x1080-dpr2-1000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 1000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr1-5000-r1-canvas",
+    "mode": "1366x768-dpr1-5000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr1-5000-r1-pixi",
+    "mode": "1366x768-dpr1-5000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr1-5000-r2-pixi",
+    "mode": "1366x768-dpr1-5000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr1-5000-r2-canvas",
+    "mode": "1366x768-dpr1-5000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr1-5000-r3-canvas",
+    "mode": "1366x768-dpr1-5000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr1-5000-r3-pixi",
+    "mode": "1366x768-dpr1-5000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-5000-r1-pixi",
+    "mode": "1366x768-dpr2-5000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-5000-r1-canvas",
+    "mode": "1366x768-dpr2-5000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-5000-r2-canvas",
+    "mode": "1366x768-dpr2-5000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-5000-r2-pixi",
+    "mode": "1366x768-dpr2-5000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-5000-r3-pixi",
+    "mode": "1366x768-dpr2-5000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1366x768-dpr2-5000-r3-canvas",
+    "mode": "1366x768-dpr2-5000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-5000-r1-canvas",
+    "mode": "1920x1080-dpr1-5000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-5000-r1-pixi",
+    "mode": "1920x1080-dpr1-5000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-5000-r2-pixi",
+    "mode": "1920x1080-dpr1-5000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-5000-r2-canvas",
+    "mode": "1920x1080-dpr1-5000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-5000-r3-canvas",
+    "mode": "1920x1080-dpr1-5000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr1-5000-r3-pixi",
+    "mode": "1920x1080-dpr1-5000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-5000-r1-pixi",
+    "mode": "1920x1080-dpr2-5000",
+    "repetition": 1,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-5000-r1-canvas",
+    "mode": "1920x1080-dpr2-5000",
+    "repetition": 1,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-5000-r2-canvas",
+    "mode": "1920x1080-dpr2-5000",
+    "repetition": 2,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-5000-r2-pixi",
+    "mode": "1920x1080-dpr2-5000",
+    "repetition": 2,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-5000-r3-pixi",
+    "mode": "1920x1080-dpr2-5000",
+    "repetition": 3,
+    "adapter": "pixi",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  },
+  {
+    "id": "1920x1080-dpr2-5000-r3-canvas",
+    "mode": "1920x1080-dpr2-5000",
+    "repetition": 3,
+    "adapter": "canvas",
+    "count": 5000,
+    "warmup": 10000,
+    "duration": 30000,
+    "invalid": [
+      "Error: browser.newContext: Target page, context or browser has been closed"
+    ]
+  }
+]

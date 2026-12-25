@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createMusicOwnership } from './desktop-music-ownership';
 
 const track = 'Camellya Story OST 1';
 const barCount = 34;
@@ -13,26 +14,41 @@ export function useMusicPlayer() {
   const spectrum = useRef(null);
   const fadeTimer = useRef(null);
   const request = useRef(0);
+  const ownership = useRef(null);
   const wantsPlayback = useRef(false);
   const volumePreference = useRef(.2);
   const [analyser, setAnalyser] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [playbackRequested, setPlaybackRequested] = useState(false);
   const [waveActive, setWaveActive] = useState(false);
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(.2);
   const [error, setError] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const player = audio.current;
-    player.volume = .2;
+    player.volume = volumePreference.current;
+    const coordinator = createMusicOwnership(() => {
+      request.current++;
+      stopFade();
+      setLevel(0);
+      player.pause();
+      setPlaying(false);
+      setWaveActive(false);
+    }, () => {
+      if (wantsPlayback.current) void playDesktop();
+    });
+    ownership.current = coordinator;
     return () => {
+      ownership.current = null;
       request.current++;
       stopFade();
       player.pause();
       const graph = spectrum.current;
       spectrum.current = null;
       if (graph) void graph.context.close().catch(() => {});
+      coordinator.dispose();
     };
   }, []);
 
@@ -44,6 +60,7 @@ export function useMusicPlayer() {
   function resetPlayback() {
     request.current++;
     wantsPlayback.current = false;
+    setPlaybackRequested(false);
     stopFade();
     setPlaying(false);
     setWaveActive(false);
@@ -68,17 +85,25 @@ export function useMusicPlayer() {
     }, 16);
   }
 
-  async function toggle() {
+  function toggle() {
     const player = audio.current;
-    const currentRequest = ++request.current;
     const next = !wantsPlayback.current;
     wantsPlayback.current = next;
-    setPlaying(next);
-
-    if (!next) {
+    setPlaybackRequested(next);
+    if (ownership.current?.held()) return;
+    if (next) void playDesktop();
+    else {
+      request.current++;
+      setPlaying(false);
       fadeTo(0, () => player.pause());
-      return;
     }
+  }
+
+  async function playDesktop() {
+    const player = audio.current;
+    if (!player || !ownership.current || ownership.current.held()) return;
+    const currentRequest = ++request.current;
+    setPlaying(true);
     stopFade();
     setError(false);
     if (player.error) player.load();
@@ -108,6 +133,7 @@ export function useMusicPlayer() {
     try {
       await player.play();
       if (request.current === currentRequest) fadeTo(volumePreference.current);
+      else if (!ownership.current || ownership.current.held()) player.pause();
     } catch (failure) {
       if (request.current !== currentRequest) return;
       resetPlayback();
@@ -116,7 +142,8 @@ export function useMusicPlayer() {
   }
 
   return {
-    analyser, playing, waveActive, position, duration, volume, error, toggle,
+    analyser, playing, playbackRequested, waveActive, position, duration, volume, error, toggle,
+    acquireAudio: (silence) => ownership.current?.acquire(silence),
     seek(value) {
       audio.current.currentTime = value;
       setPosition(value);
@@ -129,12 +156,16 @@ export function useMusicPlayer() {
       else setLevel(value);
     },
     element: <audio ref={audio} loop preload="none" src="/audio/music/camellya-story-ost.m4a"
-      onPlaying={() => setWaveActive(true)} onPause={event => {
-        if (event.currentTarget.paused) resetPlayback();
+      onPlaying={event => {
+        if (ownership.current?.held()) event.currentTarget.pause();
+        else setWaveActive(true);
+      }} onPause={event => {
+        if (event.currentTarget.paused) setWaveActive(false);
       }}
       onDurationChange={event => setDuration(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
       onTimeUpdate={event => setPosition(event.currentTarget.currentTime)}
       onError={() => {
+        if (ownership.current?.held()) return;
         resetPlayback();
         setError(true);
       }} />,
@@ -189,7 +220,7 @@ function formatTime(seconds) {
 
 export function MusicControls({ music, language, desktop = false, reducedMotion = false }) {
   const text = labels[language];
-  const { playing, position, duration, volume, error } = music;
+  const { playbackRequested, position, duration, volume, error } = music;
   return <>
     {desktop && <MusicWave analyser={music.analyser} playing={music.waveActive} reducedMotion={reducedMotion} />}
     <h2>{track}</h2>
@@ -199,9 +230,9 @@ export function MusicControls({ music, language, desktop = false, reducedMotion 
       onChange={event => music.seek(event.currentTarget.valueAsNumber)} />
     <div className="music-controls">
       <span className="music-time" aria-hidden="true">{formatTime(position)} / {formatTime(duration)}</span>
-      <button type="button" className="music-play" aria-label={playing ? text.pause : text.play} onClick={music.toggle}>
+      <button type="button" className="music-play" aria-label={playbackRequested ? text.pause : text.play} onClick={music.toggle}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d={playing ? 'M6 4h4v16H6zm8 0h4v16h-4z' : 'M8 4v16l12-8z'} />
+          <path d={playbackRequested ? 'M6 4h4v16H6zm8 0h4v16h-4z' : 'M8 4v16l12-8z'} />
         </svg>
       </button>
       <input className="music-volume" type="range" min="0" max="1" step=".05" value={volume}
